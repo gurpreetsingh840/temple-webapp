@@ -2,33 +2,43 @@
   description="Explore a collection of beautiful images showcasing our Gurudwara and various events. Click any image for a larger view."
   icon="M21 19V5a 2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM5 5h14v14H5V5zm3 3h8v8H8V8zm1 1v6h6V9H9zm1 1h4v4h-4v-4z" />
 
-<div class="page-container">
-  <div class="gallery-container">
+<div class="p-5 flex justify-center">
+  <div
+    class="w-full max-w-[1400px] mx-auto p-6 rounded-xl shadow-lg dark:shadow-gray-800 border border-gray-300 dark:border-gray-700 bg-white/90 dark:bg-gray-900/80 backdrop-blur-md transition-shadow duration-500 hover:shadow-2xl dark:hover:shadow-gray-900">
 
     <!-- Masonry Grid -->
-    <div class="masonry-grid">
-      <div *ngFor="let image of images; let i = index" class="masonry-item" [ngClass]="{
+    <div class="columns-2 sm:columns-3 md:columns-4 gap-4">
+      <div *ngFor="let image of images; let i = index"
+        class="mb-4 break-inside-avoid cursor-pointer bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md dark:shadow-gray-900 border border-gray-200 dark:border-gray-700 transition-transform duration-300 hover:scale-105 hover:shadow-lg dark:hover:shadow-orange-400"
+        [ngClass]="{
              'aspect-[4/3]': i % 3 === 0,
              'aspect-square': i % 5 === 0,
              'aspect-[3/4]': i % 7 === 0
            }" (click)="openLightbox(image)">
-        <img [src]="image.src" alt="Gallery image" class="masonry-image">
+        <img [src]="image.src" alt="Gallery image" class="w-full h-full object-cover rounded-lg">
       </div>
     </div>
   </div>
   <div *ngIf="selectedImage" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
     (click)="closeLightbox()">
-    <div class="relative bg-gray-100 p-8 rounded-lg lightbox-container">
+    <div
+      class="relative w-[90vw] sm:w-[70vw] md:w-[50vw] max-h-[80vh] flex items-center justify-center bg-white dark:bg-gray-900 p-8 rounded-lg shadow-xl dark:shadow-gray-800">
       <!-- Close Button -->
-      <button class="close-button" (click)="closeLightbox()">
+      <button
+        class="absolute -top-5 -right-5 bg-gray-200 dark:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center cursor-pointer transition-colors duration-300 shadow-md hover:bg-gray-300 dark:hover:bg-gray-600 hover:shadow-lg"
+        (click)="closeLightbox()">
         <i class="fas fa-close"></i>
       </button>
       <!-- Previous Button -->
-      <button class="prev-button" (click)="prevImage($event)">
+      <button
+        class="absolute text-3xl text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-orange-400 cursor-pointer top-1/2 -translate-y-1/2 left-4"
+        (click)="prevImage($event)">
         <i class="fas fa-chevron-left"></i>
       </button>
       <!-- Next Button - Now Correctly Aligned -->
-      <button class="next-button" (click)="nextImage($event)">
+      <button
+        class="absolute text-3xl text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-orange-400 cursor-pointer top-1/2 -translate-y-1/2 right-4"
+        (click)="nextImage($event)">
         <i class="fas fa-chevron-right"></i>
       </button>
       <img [src]="selectedImage.src" alt="Selected image" class="lightbox-image">

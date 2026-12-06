@@ -14,3 +14,15 @@
   align-items: flex-start;
   line-height: 1.6;
 }
+
+.special-programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 48rem) {
+  .special-programs-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -3,8 +3,8 @@ import { Component, OnInit, inject, input, output, signal } from '@angular/core'
 import { Event, NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { Banner, BannerService } from '../../services/banner.service';
-import { BannerComponent } from '../banner/banner.component';
-import { ContactInfoComponent } from '../contact-info/contact-info.component';
+import { A11yModule } from '@angular/cdk/a11y';
+import { TextSize, ThemeService } from '../../services/theme.service';
 
 interface MenuItem {
   path: string;
@@ -19,8 +19,7 @@ interface MenuItem {
   imports: [
     RouterLink,
     RouterLinkActive,
-    ContactInfoComponent,
-    BannerComponent
+    A11yModule
   ],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css']
@@ -33,6 +32,7 @@ export class HeaderComponent implements OnInit {
   // Inject dependencies using modern inject() function
   private router = inject(Router);
   private bannerService = inject(BannerService);
+  private themeService = inject(ThemeService);
   // Use signals for reactive state
   menuItems: MenuItem[] = [
     {
@@ -43,6 +43,7 @@ export class HeaderComponent implements OnInit {
       path: '/services/religious-services',
       label: 'Services',
       children: [
+        { path: '/services/religious-services', label: 'Services overview' },
         { path: '/services/akhand-path', label: 'Akhand Path' },
         { path: '/services/sehaj-path', label: 'Sehaj Path' },
         { path: '/services/sukhmani-sahib', label: 'Sukhmani Sahib' },
@@ -58,7 +59,10 @@ export class HeaderComponent implements OnInit {
   ];
 
   isMenuOpen = signal(false);
+  servicesMenuOpen = signal(false);
   banners = signal<Banner[]>([]);
+  textSize = this.themeService.textSize;
+  readonly textSizes: TextSize[] = ['small', 'normal', 'large'];
 
   ngOnInit() {
     this.router.events.pipe(
@@ -66,6 +70,7 @@ export class HeaderComponent implements OnInit {
     ).subscribe(() => {
       window.scrollTo(0, 0);
       this.isMenuOpen.set(false);
+      this.servicesMenuOpen.set(false);
     });
 
     this.bannerService.getBanners().subscribe(banners => {
@@ -77,9 +82,44 @@ export class HeaderComponent implements OnInit {
     this.isMenuOpen.update(value => !value);
   }
 
+  closeMenu() {
+    this.isMenuOpen.set(false);
+    this.servicesMenuOpen.set(false);
+  }
+
+  openServicesMenu() {
+    this.servicesMenuOpen.set(true);
+  }
+
+  closeServicesMenuOnPointerLeave(event: MouseEvent) {
+    const dropdown = event.currentTarget;
+    if (dropdown instanceof HTMLElement && !dropdown.contains(document.activeElement)) {
+      this.servicesMenuOpen.set(false);
+    }
+  }
+
+  closeServicesMenuOnFocusLeave(event: FocusEvent) {
+    const dropdown = event.currentTarget;
+    const nextTarget = event.relatedTarget;
+    if (
+      dropdown instanceof HTMLElement &&
+      (!(nextTarget instanceof Node) || !dropdown.contains(nextTarget))
+    ) {
+      this.servicesMenuOpen.set(false);
+    }
+  }
+
+  toggleServicesMenu() {
+    this.servicesMenuOpen.update(value => !value);
+  }
+
+  setTextSize(size: TextSize) {
+    this.themeService.setTextSize(size);
+  }
+
   onToggleDarkMode() {
     this.toggleDarkMode.emit();
-    this.isMenuOpen.set(false);
+    this.closeMenu();
   }
 
   navigateWithFragment(path: string) {

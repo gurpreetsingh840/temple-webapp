@@ -1,47 +1,71 @@
-<app-page-hero title="Image Gallery"
-  description="Explore a collection of beautiful images showcasing our Gurudwara and various events. Click any image for a larger view."
-  icon="M21 19V5a 2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2zM5 5h14v14H5V5zm3 3h8v8H8V8zm1 1v6h6V9H9zm1 1h4v4h-4v-4z" />
+<app-page-hero
+  title="Image Gallery"
+  description="Explore a collection of images showcasing our Gurudwara and community events. Select any photograph to view it larger."
+  icon="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 16l5-5 4 4 3-3 6 6M8.5 8.5h.01" />
 
-<div class="p-5 flex justify-center">
-  <div
-    class="w-full max-w-[1400px] mx-auto p-6 rounded-xl shadow-lg dark:shadow-gray-800 border border-gray-300 dark:border-gray-700 bg-white/90 dark:bg-gray-900/80 backdrop-blur-md transition-shadow duration-500 hover:shadow-2xl dark:hover:shadow-gray-900">
+<section class="gallery-page" aria-label="Gurudwara and community photo gallery">
+  <div class="gallery-grid">
+    @for (image of images; track image.src; let index = $index) {
+      <button
+        class="gallery-item"
+        [class.gallery-landscape]="index % 3 === 0"
+        [class.gallery-portrait]="index % 7 === 0"
+        type="button"
+        [attr.aria-label]="'View ' + image.title + ' in the photo viewer'"
+        (click)="openLightbox(image)">
+        <img [src]="image.src" [alt]="image.title" loading="lazy">
+        <span class="gallery-item-caption">{{ image.title }}</span>
+      </button>
+    }
+  </div>
+</section>
 
-    <!-- Masonry Grid -->
-    <div class="columns-2 sm:columns-3 md:columns-4 gap-4">
-      <div *ngFor="let image of images; let i = index"
-        class="mb-4 break-inside-avoid cursor-pointer bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md dark:shadow-gray-900 border border-gray-200 dark:border-gray-700 transition-transform duration-300 hover:scale-105 hover:shadow-lg dark:hover:shadow-orange-400"
-        [ngClass]="{
-             'aspect-[4/3]': i % 3 === 0,
-             'aspect-square': i % 5 === 0,
-             'aspect-[3/4]': i % 7 === 0
-           }" (click)="openLightbox(image)">
-        <img [src]="image.src" alt="Gallery image" class="w-full h-full object-cover rounded-lg">
+@if (selectedImage) {
+  <div class="lightbox-backdrop" (click)="closeOnBackdrop($event)">
+    <section
+      class="lightbox-dialog"
+      [class.keyboard-navigating]="keyboardNavigationDirection !== null"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+      cdkTrapFocus
+      [cdkTrapFocusAutoCapture]="true">
+      <header class="lightbox-header">
+        <div>
+          <p class="section-eyebrow">Community moments</p>
+          <h2 id="lightbox-title">{{ selectedImage.title }}</h2>
+        </div>
+        <button class="lightbox-close" type="button" aria-label="Close photo viewer" (click)="closeLightbox()"
+          (pointerenter)="clearKeyboardNavigationDirection()">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m6 6 12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="lightbox-stage">
+        <button #previousButton class="lightbox-navigation previous" [class.keyboard-active]="keyboardNavigationDirection === 'previous'"
+          type="button" aria-label="Previous photo" (click)="selectPreviousImage()"
+          (pointerenter)="clearKeyboardNavigationDirection()">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m15 18-6-6 6-6"></path>
+          </svg>
+        </button>
+        <figure>
+          <img class="lightbox-image" [src]="selectedImage.src" [alt]="selectedImage.title">
+        </figure>
+        <button #nextButton class="lightbox-navigation next" [class.keyboard-active]="keyboardNavigationDirection === 'next'"
+          type="button" aria-label="Next photo" (click)="selectNextImage()"
+          (pointerenter)="clearKeyboardNavigationDirection()">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg>
+        </button>
       </div>
-    </div>
+      <p class="lightbox-counter" aria-live="polite">
+        {{ images.indexOf(selectedImage) + 1 }} of {{ images.length }} photos
+        <span class="keyboard-hint">Use the arrow keys to browse; Escape closes.</span>
+      </p>
+    </section>
   </div>
-  <div *ngIf="selectedImage" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70"
-    (click)="closeLightbox()">
-    <div
-      class="relative w-[90vw] sm:w-[70vw] md:w-[50vw] max-h-[80vh] flex items-center justify-center bg-white dark:bg-gray-900 p-8 rounded-lg shadow-xl dark:shadow-gray-800">
-      <!-- Close Button -->
-      <button
-        class="absolute -top-5 -right-5 bg-gray-200 dark:bg-gray-700 rounded-full w-10 h-10 flex items-center justify-center cursor-pointer transition-colors duration-300 shadow-md hover:bg-gray-300 dark:hover:bg-gray-600 hover:shadow-lg"
-        (click)="closeLightbox()">
-        <i class="fas fa-close"></i>
-      </button>
-      <!-- Previous Button -->
-      <button
-        class="absolute text-3xl text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-orange-400 cursor-pointer top-1/2 -translate-y-1/2 left-4"
-        (click)="prevImage($event)">
-        <i class="fas fa-chevron-left"></i>
-      </button>
-      <!-- Next Button - Now Correctly Aligned -->
-      <button
-        class="absolute text-3xl text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-orange-400 cursor-pointer top-1/2 -translate-y-1/2 right-4"
-        (click)="nextImage($event)">
-        <i class="fas fa-chevron-right"></i>
-      </button>
-      <img [src]="selectedImage.src" alt="Selected image" class="lightbox-image">
-    </div>
-  </div>
-</div>
+}

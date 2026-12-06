@@ -1,3 +1,16 @@
+:host {
+  display: block;
+}
+
 .heading-2 {
-    @apply text-2xl font-bold tracking-tight;
+  color: var(--accent-navy);
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.4rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.list-item {
+  align-items: flex-start;
+  line-height: 1.6;
 }

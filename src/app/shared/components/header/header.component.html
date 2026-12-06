@@ -1,139 +1,175 @@
-<header class="fixed left-0 right-0 z-40 bg-gray-100 dark:bg-gray-800 shadow-md top-0">
-  <nav class="container mx-auto px-4">
-    <div class="flex justify-between items-center h-20">
-      <!-- Logo -->
-      <a routerLink="/" class="flex items-center group">
-        <div class="h-12 w-12 text-primary-600 dark:text-primary-500">
-          <img src="assets/khanda.svg" alt="Khanda Symbol" class="h-full w-full">
-        </div>
-        <span class="ml-3 text-xl font-semibold text-gray-800 dark:text-white">
-          Gurudwara Singh Sabha
-        </span>
-      </a>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a class="brand" routerLink="/" aria-label="Gurudwara Singh Sabha Richmond VA home" (click)="closeMenu()">
+      <img src="assets/khanda.svg" alt="" aria-hidden="true">
+      <span>Gurudwara Singh Sabha<span class="brand-location">Richmond, VA</span></span>
+    </a>
 
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-1">
-        @for (item of menuItems; track item.path) {
-          <div class="relative group">
-            @if (!item.children) {
-              <a [routerLink]="item.path" routerLinkActive="text-orange-600 dark:text-orange-500"
-                [routerLinkActiveOptions]="item.path === '/' ? { exact: true } : { exact: false }"
-                class="group px-4 py-2 text-gray-600 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-500 relative">
-                {{ item.label }}
-                <span
-                  class="absolute bottom-1.5 left-4 right-4 h-0.5 bg-orange-500 transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></span>
-              </a>
-            }
-
-            @if (item.children) {
-              <div class="relative">
-                <button [routerLink]="item.path" class="group px-4 py-2 text-gray-600 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-500 
-                           flex items-center relative">
-                  {{ item.label }}
-                  <i class="fa-solid fa-chevron-down ml-1 text-sm"></i>
-                  <span
-                    class="absolute bottom-1.5 left-4 right-4 h-0.5 bg-orange-500 transform scale-x-0 transition-transform duration-300 group-hover:scale-x-100"></span>
-                </button>
-
-                <!-- Submenu with improved positioning -->
-                <div class="absolute left-0 top-full mt-1 w-64 bg-gray-100 dark:bg-gray-800 rounded-md shadow-lg py-1
-                            invisible group-hover:visible opacity-0 group-hover:opacity-100
-                            transition-all duration-200 z-50">
-                  @for (child of item.children; track child.path) {
-                    <button (click)="navigateWithFragment(child.path)" class="block w-full text-left px-4 py-2 text-sm text-gray-600 dark:text-gray-300 
-                               hover:text-orange-600 dark:hover:text-orange-500
-                               hover:bg-orange-50 dark:hover:bg-gray-700">
-                      {{ child.label }}
-                    </button>
-                  }
-                </div>
+    <div class="desktop-navigation">
+      @for (item of menuItems; track item.path) {
+        @if (!item.children) {
+          <a
+            class="nav-link"
+            [routerLink]="item.path"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="item.path === '/' ? { exact: true } : { exact: false }"
+            ariaCurrentWhenActive="page">
+            {{ item.label }}
+          </a>
+        } @else {
+          <div
+            class="nav-dropdown"
+            (mouseenter)="openServicesMenu()"
+            (mouseleave)="closeServicesMenuOnPointerLeave($event)"
+            (focusin)="openServicesMenu()"
+            (focusout)="closeServicesMenuOnFocusLeave($event)">
+            <button
+              class="nav-link nav-service-toggle"
+              type="button"
+              [attr.aria-expanded]="servicesMenuOpen()"
+              aria-controls="desktop-services-menu"
+              (click)="openServicesMenu()">
+              <span>{{ item.label }}</span>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="m5 7.5 5 5 5-5" />
+              </svg>
+            </button>
+            @if (servicesMenuOpen()) {
+              <div class="dropdown-menu" id="desktop-services-menu">
+                @for (child of item.children; track child.path) {
+                  <a
+                    [routerLink]="child.path"
+                    routerLinkActive="is-active"
+                    ariaCurrentWhenActive="page"
+                    (click)="closeMenu()">
+                    {{ child.label }}
+                  </a>
+                }
               </div>
             }
           </div>
         }
-        <app-contact-info [showAddress]="false" [showPhone]="false" [showEmail]="false" class="group relative mr-6" />
-        <!-- Desktop Dark Mode Toggle -->
-        <button (click)="onToggleDarkMode()" class="px-2.5 py-1.5 text-gray-600 dark:text-gray-300 
-                       bg-gray-100 dark:bg-gray-700
-                       hover:bg-orange-100 dark:hover:bg-gray-600
-                       rounded-lg transition-all duration-200
-                       focus:outline-none focus:ring-2 focus:ring-orange-500/50
-                       border border-gray-200 dark:border-gray-600">
-          <span class="material-icons text-xl">
-            {{ darkMode() ? 'light_mode' : 'dark_mode' }}
-          </span>
+      }
+
+      <div class="header-controls">
+        <div class="text-size-control" role="group" aria-label="Text size">
+          @for (size of textSizes; track size; let index = $index) {
+            <button
+              type="button"
+              [class.selected]="textSize() === size"
+              [attr.aria-pressed]="textSize() === size"
+              [attr.aria-label]="size === 'small' ? 'Smaller text' : size === 'large' ? 'Larger text' : 'Default text size'"
+              (click)="setTextSize(size)">
+              {{ index === 0 ? 'A−' : index === 1 ? 'A' : 'A+' }}
+            </button>
+          }
+        </div>
+        <button
+          class="theme-toggle"
+          type="button"
+          [attr.aria-label]="darkMode() ? 'Switch to light theme' : 'Switch to dark theme'"
+          (click)="onToggleDarkMode()">
+          <span aria-hidden="true">{{ darkMode() ? '☀' : '☾' }}</span>
         </button>
       </div>
-
-      <!-- Mobile menu button -->
-      <button class="md:hidden" (click)="toggleMenu()">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          @if (!isMenuOpen()) {
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-          }
-          @if (isMenuOpen()) {
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          }
-        </svg>
-      </button>
     </div>
 
-    <!-- Mobile menu -->
+    <button
+      class="mobile-menu-toggle"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-controls="mobile-navigation"
+      [attr.aria-expanded]="isMenuOpen()"
+      (click)="toggleMenu()">
+      @if (isMenuOpen()) {
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      } @else {
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      }
+    </button>
+
     @if (isMenuOpen()) {
-      <div class="md:hidden">
-        <div class="px-2 pt-2 pb-3 space-y-1">
-          @for (item of menuItems; track item.path) {
-            @if (!item.children) {
-              <!-- Regular menu items -->
-              <a [routerLink]="item.path" routerLinkActive="text-orange-600 dark:text-orange-500"
-                [routerLinkActiveOptions]="item.path === '/' ? { exact: true } : { exact: false }"
-                class="block px-3 py-2 text-gray-600 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-500">
-                {{ item.label }}
-              </a>
-            }
-
-            @if (item.children) {
-              <!-- Menu items with children -->
-              <div class="space-y-1">
-                <button (click)="navigateWithFragment(item.path)" class="w-full text-left px-3 py-2 text-gray-600 dark:text-gray-300 
-                               hover:text-orange-600 dark:hover:text-orange-500 flex items-center justify-between">
-                  {{ item.label }}
-                  <i class="fa-solid fa-chevron-right text-sm"></i>
-                </button>
-
-                <!-- Submenu items -->
-                <div class="pl-4 space-y-1">
+      <div
+        class="mobile-navigation"
+        id="mobile-navigation"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site navigation"
+        cdkTrapFocus
+        [cdkTrapFocusAutoCapture]="true"
+        (keydown.escape)="closeMenu()">
+        <div class="mobile-menu-heading">
+          <span>Explore</span>
+          <button type="button" aria-label="Close navigation menu" (click)="closeMenu()">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        @for (item of menuItems; track item.path) {
+          @if (!item.children) {
+            <a
+              class="mobile-nav-link"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="item.path === '/' ? { exact: true } : { exact: false }"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenu()">
+              {{ item.label }}
+            </a>
+          } @else {
+            <div class="mobile-services">
+              <button
+                class="mobile-service-toggle"
+                type="button"
+                [attr.aria-expanded]="servicesMenuOpen()"
+                aria-controls="mobile-services-menu"
+                (click)="toggleServicesMenu()">
+                <span>{{ item.label }}</span>
+                <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                  <path d="m5 7.5 5 5 5-5" />
+                </svg>
+              </button>
+              @if (servicesMenuOpen()) {
+                <div class="mobile-service-links" id="mobile-services-menu">
                   @for (child of item.children; track child.path) {
-                    <button (click)="navigateWithFragment(child.path)" class="w-full text-left px-3 py-2 text-sm text-gray-600 dark:text-gray-300 
-                                   hover:text-orange-600 dark:hover:text-orange-500">
+                    <a
+                      [routerLink]="child.path"
+                      routerLinkActive="is-active"
+                      ariaCurrentWhenActive="page"
+                      (click)="closeMenu()">
                       {{ child.label }}
-                    </button>
+                    </a>
                   }
                 </div>
-              </div>
-            }
+              }
+            </div>
           }
-
-          <!-- Rest of mobile menu (contact info and theme toggle) -->
-          <app-contact-info [showAddress]="false" [showPhone]="false" [showEmail]="false" />
-          <button (click)="onToggleDarkMode()" class="w-full px-3 py-2 text-left text-gray-600 dark:text-gray-300 
-                       hover:bg-gray-100 dark:hover:bg-gray-700 
-                       rounded-lg border border-gray-200 dark:border-gray-600
-                       transition-all duration-200">
-            <span class="flex items-center">
-              <span class="material-icons mr-2 text-xl">
-                {{ darkMode() ? 'light_mode' : 'dark_mode' }}
-              </span>
-              Toggle Theme
-            </span>
+        }
+        <div class="mobile-menu-controls">
+          <div class="text-size-control" role="group" aria-label="Text size">
+            @for (size of textSizes; track size; let index = $index) {
+              <button
+                type="button"
+                [class.selected]="textSize() === size"
+                [attr.aria-pressed]="textSize() === size"
+                [attr.aria-label]="size === 'small' ? 'Smaller text' : size === 'large' ? 'Larger text' : 'Default text size'"
+                (click)="setTextSize(size)">
+                {{ index === 0 ? 'A−' : index === 1 ? 'A' : 'A+' }}
+              </button>
+            }
+          </div>
+          <button class="theme-toggle" type="button" (click)="onToggleDarkMode()">
+            <span aria-hidden="true">{{ darkMode() ? '☀' : '☾' }}</span>
+            {{ darkMode() ? 'Light theme' : 'Dark theme' }}
           </button>
+          <a class="btn-primary" routerLink="/contact" (click)="closeMenu()">Contact us</a>
         </div>
       </div>
     }
   </nav>
 </header>
-
-<app-banner />
-
-<!-- Spacer to prevent content from going under fixed header -->
-<div class="h-20"></div>

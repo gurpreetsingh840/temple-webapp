@@ -1,4 +1,4 @@
-<div class="flex justify-center space-x-8">
+<div class="social-links">
   <ng-container *ngFor="let link of socialLinks | keyvalue">
     <a [href]="link.value" target="_blank" rel="noopener noreferrer" (click)="trackSocialLinkClick(link.key)"
       class="transition-colors duration-200 group">

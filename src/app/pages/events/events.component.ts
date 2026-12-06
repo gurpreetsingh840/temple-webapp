@@ -4,6 +4,8 @@ import { PageHeroComponent } from '../../shared/components/page-hero/page-hero.c
 import { PageLoaderComponent } from '../../shared/components/page-loader/page-loader.component';
 import { EventData, EventsService, GroupedEvents } from './events.service';
 
+type EventCategory = 'All' | 'Gurpurabs' | 'Sangrand/Masya' | 'Community';
+
 @Component({
     selector: 'app-events',
     templateUrl: './events.component.html',
@@ -17,8 +19,11 @@ export class EventsComponent implements OnInit, AfterViewInit, OnDestroy {
     displayedMonths: string[] = [];
     currentMonth: string = '';
     currentYear: string = new Date().getFullYear().toString();
+    selectedCategory: EventCategory = 'All';
+    readonly categories: EventCategory[] = ['All', 'Gurpurabs', 'Sangrand/Masya', 'Community'];
     private observer: IntersectionObserver | null = null;
     isLoading = true;
+    loadError = false;
 
     readonly CHAR_LIMIT = 250;
     readonly MOBILE_CHAR_LIMIT = 150;
@@ -36,6 +41,7 @@ export class EventsComponent implements OnInit, AfterViewInit, OnDestroy {
             },
             error: () => {
                 this.isLoading = false;
+                this.loadError = true;
                 this.cdr.detectChanges();
             }
         });
@@ -92,6 +98,34 @@ export class EventsComponent implements OnInit, AfterViewInit, OnDestroy {
 
     getDayFromDate(dateString: string): string {
         return this.eventsService.getDayFromDate(dateString);
+    }
+
+    getNanakshahiDate(event: EventData): string | undefined {
+        return event.name.match(/\((\d{1,2}\s+[A-Za-z]+\s+\d{3})\)/)?.[1];
+    }
+
+    getCategory(event: EventData): Exclude<EventCategory, 'All'> {
+        if (/\bsangrand\b|\bmasya\b/i.test(event.name)) {
+            return 'Sangrand/Masya';
+        }
+        if (/\bgurpurab\b/i.test(event.name)) {
+            return 'Gurpurabs';
+        }
+        return 'Community';
+    }
+
+    getFilteredEvents(month: string): EventData[] {
+        return (this.groupedEvents[month] ?? []).filter(event =>
+            this.selectedCategory === 'All' || this.getCategory(event) === this.selectedCategory
+        );
+    }
+
+    getVisibleMonths(): string[] {
+        return this.displayedMonths.filter(month => this.getFilteredEvents(month).length > 0);
+    }
+
+    setCategory(category: EventCategory): void {
+        this.selectedCategory = category;
     }
 
     scrollToMonth(month: string) {

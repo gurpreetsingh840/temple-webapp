@@ -1,3 +1,23 @@
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 2rem);
+}
+
+.social-links > a {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-links .fab {
+  font-size: clamp(1.75rem, 5vw, 3rem);
+}
+
 .fab {
   transition: color 0.2s ease-in-out;
 }

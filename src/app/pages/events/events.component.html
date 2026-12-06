@@ -1,163 +1,148 @@
-<app-page-hero title="Events for {{ currentYear }}"
-    description="Stay informed about our upcoming events and programs. Join us in celebrating our community and faith."
-    icon="M19 3h-1V1h-2v2H8V1H6v2H5C3.9 3 3 3.9 3 5v14c0 1.1 0.9 2 2 2h14c1.1 0 2-0.9 2-2V5c0-1.1-0.9-2-2-2zm0 16H5V10h14v9zm0-11H5V5h14v3z" />
+<app-page-hero
+  title="Events for {{ currentYear }}"
+  description="Stay informed about our upcoming events and programs. Join us in celebrating our community and faith."
+  icon="M19 3h-1V1h-2v2H8V1H6v2H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V10h14v9zm0-11H5V5h14v3z" />
 
-<app-page-loader *ngIf="isLoading"></app-page-loader>
-
-<div class="min-h-screen bg-gray-50 dark:bg-gray-900">
-    <!-- Floating Month Navigation -->
-    <div class="fixed right-4 top-1/2 -translate-y-1/2 z-10">
-        <div class="flex flex-col gap-2 bg-white dark:bg-gray-800 rounded-lg shadow-lg p-2">
-            <button *ngFor="let month of displayedMonths" (click)="scrollToMonth(month)"
-                [class.bg-orange-500]="currentMonth === month" [class.text-white]="currentMonth === month" class="p-2 rounded-md text-sm font-medium transition-all hover:bg-orange-100 dark:hover:bg-orange-900/20
-                       focus:outline-none focus:ring-2 focus:ring-orange-500 min-w-[40px] text-center">
-                {{ getShortMonth(month) }}
+<section class="events-page" aria-label="Events calendar">
+  <div class="events-content">
+    @if (isLoading) {
+      <app-page-loader />
+    } @else if (loadError) {
+      <div class="events-message" role="alert">
+        Events could not be loaded right now. Please try again later or contact the Gurudwara.
+      </div>
+    } @else {
+      <div class="event-controls">
+        <nav class="month-pills" aria-label="Choose event month">
+          @for (month of getVisibleMonths(); track month) {
+            <button
+              type="button"
+              [class.is-current]="currentMonth === month"
+              [attr.aria-current]="currentMonth === month ? 'date' : null"
+              (click)="scrollToMonth(month)">
+              {{ month }}
             </button>
+          }
+        </nav>
+
+        <div class="category-filters" role="group" aria-label="Filter events by category">
+          @for (category of categories; track category) {
+            <button
+              type="button"
+              [class.is-selected]="selectedCategory === category"
+              [attr.aria-pressed]="selectedCategory === category"
+              (click)="setCategory(category)">
+              {{ category }}
+            </button>
+          }
         </div>
-    </div>
+      </div>
 
-    <!-- Events Container -->
-    <div class="max-w-7xl mx-auto px-4 py-8 pr-20">
-        <div *ngFor="let month of displayedMonths" class="mb-16">
-            <!-- Month Header -->
-            <div [id]="'month-' + month.replace(' ', '-')" class="mb-8">
-                <h2 class="text-3xl font-bold text-gray-800 dark:text-white border-b-2 border-orange-500 pb-2">
-                    {{ month }}
-                </h2>
-            </div>
+      @if (getVisibleMonths().length === 0) {
+        <p class="events-message">There are no events in this category for the months currently shown.</p>
+      }
 
-            <!-- Events List -->
-            <div class="space-y-6">
-                <div *ngFor="let event of groupedEvents[month]" class="bg-white dark:bg-gray-800 rounded-lg shadow-lg">
-                    <div class="p-6">
-                        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 relative">
-                            <!-- Date Badge -->
-                            <div class="inline-flex flex-col items-center gap-3">
-                                <div class=" bg-orange-500 text-white rounded-md text-center w-[70px]">
-                                    <div class="text-sm font-medium py-1 border-b border-orange-400">
-                                        {{ getMonthFromDate(event.date) }}
-                                    </div>
-                                    <div class="text-lg font-bold py-1">
-                                        {{ getDayFromDate(event.date) }}
-                                    </div>
-                                </div>
-                                <!-- Calendar Options Dropdown moved here -->
-                                <div class="relative calendar-dropdown">
-                                    <!-- Backdrop overlay for mobile -->
-                                    <div *ngIf="event.showCalendarDropdown" (click)="toggleCalendarDropdown(event)"
-                                        class="fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-20 md:hidden"></div>
+      @for (month of getVisibleMonths(); track month) {
+        <section class="event-month" [id]="'month-' + month.replace(' ', '-')" [attr.aria-labelledby]="'heading-' + month.replace(' ', '-')">
+          <div class="month-heading">
+            <p class="section-eyebrow">Nanakshahi calendar</p>
+            <h2 [id]="'heading-' + month.replace(' ', '-')">{{ month }}</h2>
+          </div>
 
-                                    <button (click)="toggleCalendarDropdown(event)"
-                                        class="inline-flex items-center gap-1.5 text-orange-500 hover:text-orange-600 px-3 py-1.5 rounded-full hover:bg-orange-50 dark:hover:bg-orange-900/20 border border-orange-200 dark:border-orange-800 relative">
-                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                        </svg>
-                                        <span class="text-sm font-medium">Add</span>
-                                    </button>
-
-                                    <div *ngIf="event.showCalendarDropdown"
-                                        class="fixed bottom-0 left-0 right-0 z-30 md:absolute md:bottom-auto md:left-0 md:right-auto md:translate-y-2 bg-white dark:bg-gray-800 rounded-t-lg md:rounded-lg shadow-xl border dark:border-gray-700 md:w-56">
-                                        <div
-                                            class="sticky top-0 px-4 py-3 border-b border-gray-100 dark:border-gray-700 flex justify-between items-center">
-                                            <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-200">Add to
-                                                Calendar</h3>
-                                            <button (click)="toggleCalendarDropdown(event)"
-                                                class="md:hidden text-gray-500 hover:text-gray-700">
-                                                <svg class="w-5 h-5" fill="none" stroke="currentColor"
-                                                    viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                        <div class="max-h-[50vh] overflow-y-auto md:max-h-none">
-                                            <a [href]="getCalendarLinks(event).google" target="_blank"
-                                                class="flex items-center gap-3 px-4 py-4 md:py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                                <img src="assets/icons/google-calendar.png" alt="Google Calendar"
-                                                    class="w-5 h-5">
-                                                Google Calendar
-                                            </a>
-                                            <a [href]="getCalendarLinks(event).outlook" target="_blank"
-                                                class="flex items-center gap-3 px-4 py-4 md:py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                                <img src="assets/icons/outlook.png" alt="Outlook" class="w-5 h-5">
-                                                Outlook Calendar
-                                            </a>
-                                            <a [href]="getCalendarLinks(event).ical" download="event.ics"
-                                                class="flex items-center gap-3 px-4 py-4 md:py-3 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-b-lg">
-                                                <img src="assets/icons/apple-calendar.png" alt="Apple Calendar"
-                                                    class="w-5 h-5">
-                                                iPhone/iCal
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Event Details -->
-                            <div class="flex-grow pl-4">
-                                <!-- Title -->
-                                <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">
-                                    {{ event.name }}
-                                </h3>
-
-                                <!-- Time Display -->
-                                <div *ngIf="event.timeFrom || event.timeTo"
-                                    class="flex items-center gap-2 text-sm mb-3 py-2 rounded-md">
-                                    <svg class="w-5 h-5 text-orange-500" fill="currentColor" viewBox="0 0 24 24">
-                                        <path
-                                            d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8z" />
-                                        <path d="M13 7h-2v5.414l3.293 3.293 1.414-1.414L13 11.586z" />
-                                    </svg>
-                                    <span class="font-medium text-orange-600 dark:text-orange-400">
-                                        {{ eventsService.formatTimeRange(event.timeFrom, event.timeTo) }}
-                                    </span>
-                                </div>
-
-                                <!-- Date Warning if applicable -->
-                                <div *ngIf="event.showDateVariationWarning"
-                                    class="flex items-center gap-1 text-sm text-orange-500 mb-3 bg-orange-50 dark:bg-orange-900/20 px-2 py-2 rounded-md">
-                                    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                                    </svg>
-                                    <span>Date may vary based on the Nanaksahi Calendar and lunar calculations.</span>
-                                </div>
-
-                                <!-- Description -->
-                                <div class="text-gray-600 dark:text-gray-300 mb-4">
-                                    <p *ngIf="!shouldTruncate(event.desc)">{{ event.desc }}</p>
-                                    <p *ngIf="shouldTruncate(event.desc)">
-                                        {{ event.isExpanded ? event.desc : getTruncatedText(event.desc) }}
-                                        <button (click)="toggleExpand(event)"
-                                            class="inline-flex items-center text-orange-500 hover:text-orange-600 text-sm font-medium ml-1 focus:outline-none focus:underline">
-                                            {{ event.isExpanded ? 'Read Less' : 'Read More' }}
-                                        </button>
-                                    </p>
-                                </div>
-
-                                <!-- Location if available -->
-                                <div class="mt-auto pt-3 border-t border-gray-100 dark:border-gray-700">
-                                    <div *ngIf="event.location">
-                                        <a [href]="getGoogleMapsUrl(event.location)" target="_blank"
-                                            class="inline-flex items-center gap-1 text-orange-500 hover:text-orange-600 group">
-                                            <svg class="w-4 h-4 group-hover:scale-110 transition-transform" fill="none"
-                                                stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                                            </svg>
-                                            <span class="text-sm">Get directions to {{ event.location }}</span>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+          <div class="event-list">
+            @for (event of getFilteredEvents(month); track event.id) {
+              <article class="event-card">
+                <div class="event-date-column">
+                  <time class="gregorian-date" [attr.datetime]="event.date">
+                    <span>{{ getMonthFromDate(event.date) }}</span>
+                    <strong>{{ getDayFromDate(event.date) }}</strong>
+                    <small>{{ event.date.slice(0, 4) }}</small>
+                  </time>
+                  <div class="nanakshahi-date">
+                    <span>Nanakshahi</span>
+                    <strong>{{ getNanakshahiDate(event) || 'Date not listed' }}</strong>
+                  </div>
+                  <span class="event-category">{{ getCategory(event) }}</span>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
+
+                <div class="event-details">
+                  <div class="event-title-row">
+                    <h3 [id]="'event-title-' + event.id">{{ event.name }}</h3>
+                    @if (event.timeFrom || event.timeTo) {
+                      <p class="event-time">
+                        <span aria-hidden="true">◷</span>
+                        {{ eventsService.formatTimeRange(event.timeFrom, event.timeTo) }}
+                      </p>
+                    }
+                  </div>
+
+                  @if (event.showDateVariationWarning) {
+                    <p class="date-variation-warning">
+                      Date may vary based on the Nanaksahi Calendar and lunar calculations.
+                    </p>
+                  }
+
+                  <p class="event-description">
+                    {{ shouldTruncate(event.desc) && !event.isExpanded ? getTruncatedText(event.desc) : event.desc }}
+                    @if (shouldTruncate(event.desc)) {
+                      <button
+                        type="button"
+                        class="read-more-button"
+                        [attr.aria-expanded]="!!event.isExpanded"
+                        (click)="toggleExpand(event)">
+                        {{ event.isExpanded ? 'Read less' : 'Read more' }}
+                      </button>
+                    }
+                  </p>
+
+                  @if (event.location) {
+                    <a class="event-location" [href]="getGoogleMapsUrl(event.location)" target="_blank" rel="noopener noreferrer">
+                      <span aria-hidden="true">⌖</span>
+                      Directions to {{ event.location }}
+                    </a>
+                  }
+
+                  <div class="calendar-dropdown">
+                    @if (event.showCalendarDropdown) {
+                      <button
+                        type="button"
+                        class="calendar-backdrop"
+                        aria-label="Close calendar options"
+                        (click)="toggleCalendarDropdown(event)"></button>
+                    }
+                    <button
+                      type="button"
+                      class="calendar-trigger"
+                      [attr.aria-expanded]="!!event.showCalendarDropdown"
+                      [attr.aria-controls]="'calendar-options-' + event.id"
+                      [attr.aria-label]="'Add ' + event.name + ' to calendar'"
+                      (click)="toggleCalendarDropdown(event)">
+                      <span aria-hidden="true">+</span> Add to calendar
+                    </button>
+
+                    @if (event.showCalendarDropdown) {
+                      <div class="calendar-options" [id]="'calendar-options-' + event.id" [attr.aria-labelledby]="'event-title-' + event.id">
+                        <a [href]="getCalendarLinks(event).google" target="_blank" rel="noopener noreferrer">
+                          <img src="assets/icons/google-calendar.png" alt="">
+                          Google Calendar
+                        </a>
+                        <a [href]="getCalendarLinks(event).outlook" target="_blank" rel="noopener noreferrer">
+                          <img src="assets/icons/outlook.png" alt="">
+                          Outlook Calendar
+                        </a>
+                        <a [href]="getCalendarLinks(event).ical" download="event.ics">
+                          <img src="assets/icons/apple-calendar.png" alt="">
+                          Apple Calendar / iCal
+                        </a>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </article>
+            }
+          </div>
+        </section>
+      }
+    }
+  </div>
+</section>

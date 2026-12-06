@@ -1,59 +1,43 @@
-<footer class="bg-gray-900 dark:bg-gray-950 text-white">
-  <div class="container mx-auto px-4 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-      <!-- Contact Info -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
-        <app-contact-info [textClass]="'mb-2 text-white dark:text-gray-300'"
-          [directionsClass]="'inline-flex items-center text-orange-500 hover:text-orange-400 transition-colors duration-200'" />
-      </div>
+<footer class="site-footer">
+  <div class="footer-main">
+    <section class="footer-contact" aria-labelledby="footer-contact-title">
+      <a class="footer-brand" routerLink="/" aria-label="Gurudwara Singh Sabha Richmond VA home">
+        <img src="assets/khanda.svg" alt="" aria-hidden="true">
+        <span>Gurudwara Singh Sabha<small>Richmond, Virginia</small></span>
+      </a>
+      <h2 id="footer-contact-title">Visit our sangat</h2>
+      <app-contact-info
+        [textClass]="'footer-contact-line'"
+        [directionsClass]="'footer-directions'" />
+    </section>
 
-      <!-- Quick Links -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
-        <ul class="space-y-2">
-          <li><a routerLink="/services/religious-services" class="hover:text-orange-500 transition">Services</a></li>
-          <li><a routerLink="/services/weekly-programs" class="hover:text-orange-500 transition">Activities</a></li>
-          <li><a routerLink="/about" class="hover:text-orange-500 transition">About Us</a></li>
-          <li><a routerLink="/contact" class="hover:text-orange-500 transition">Contact</a></li>
-        </ul>
-      </div>
+    <nav class="footer-column" aria-label="Explore">
+      <h2>Explore</h2>
+      <a routerLink="/about">About us</a>
+      <a routerLink="/events">Events & calendar</a>
+      <a routerLink="/gallery">Photo gallery</a>
+      <a routerLink="/contact">Contact</a>
+    </nav>
 
-      <!-- Services -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Services</h3>
-        <ul class="space-y-2">
-          <li><a routerLink="/services/weekly-programs" class="hover:text-orange-500 transition">Weekly Programs</a>
-          </li>
-          <li><a routerLink="/events" class="hover:text-orange-500 transition">Monthly Programs</a></li>
-          <li><a routerLink="/services/religious-services" class="hover:text-orange-500 transition">Religious
-              Services</a></li>
-        </ul>
-      </div>
+    <nav class="footer-column" aria-label="Programs and services">
+      <h2>Programs & services</h2>
+      <a routerLink="/services/weekly-programs">Weekly programs</a>
+      <a routerLink="/services/religious-services">Religious services</a>
+      <a routerLink="/services/akhand-path">Akhand Path</a>
+      <a routerLink="/services/anand-karaj">Anand Karaj</a>
+    </nav>
 
-      <!-- Donate -->
-      <div>
-        <h3 class="text-lg font-semibold mb-4">Support Us</h3>
-        <p class="mb-4">Your contributions help us serve the community better.</p>
-        <app-donation-button
-          buttonClass="inline-block bg-orange-600 text-white px-6 py-2 rounded-lg hover:bg-orange-700 transition"
-          context="footer" />
-      </div>
-    </div>
+    <section class="footer-column footer-support" aria-labelledby="footer-support-title">
+      <h2 id="footer-support-title">Support the community</h2>
+      <p>Your contributions help us serve the community through worship, learning, and seva.</p>
+      <app-donation-button
+        buttonClass="footer-donate"
+        context="footer" />
+    </section>
+  </div>
 
-    <div class="border-t border-gray-800 mt-12 pt-8">
-      <div class="container mx-auto px-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="text-center md:text-left">
-            <p class="text-gray-400">&copy; {{ currentYear }} Gurudwara Singh Sabha Richmond VA. All rights reserved.</p>
-          </div>
-          <div class="text-center md:text-right">
-            <div class="flex justify-center md:justify-end space-x-6 mt-4">
-              <app-social-links location="footer"></app-social-links>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div class="footer-bottom">
+    <p>&copy; {{ currentYear }} Gurudwara Singh Sabha Richmond VA. All rights reserved.</p>
+    <app-social-links location="footer" />
   </div>
 </footer>

@@ -4,9 +4,9 @@
     class="bg-gradient-to-r from-orange-600 to-orange-400">
 </app-page-hero>
 
-<div class="page-container py-8">
-    <div class="max-w-7xl mx-auto px-4">
-        <div class="card mb-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
+<section class="page-container py-8" aria-label="Sehaj Path service information">
+    <div class="service-detail-layout">
+        <div class="card service-detail-content mb-8 bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden">
             <div class="card-gradient p-6 flex items-center">
                 <div class="bg-gray-100/10 rounded-full p-2 mr-3">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white/90" fill="none"
@@ -15,7 +15,7 @@
                             d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
                 </div>
-                <h1 class="heading-2 text-white">Sehaj Path</h1>
+                <h2 class="heading-2 text-white">Sehaj Path</h2>
             </div>
 
             <div class="p-8">
@@ -106,5 +106,11 @@
                 </div>
             </div>
         </div>
+        <aside class="service-inquiry" aria-labelledby="service-inquiry-title">
+            <p class="section-eyebrow">Here to help</p>
+            <h2 id="service-inquiry-title">Request / Inquire About This Service</h2>
+            <p>Speak with our sevadars about scheduling, preparations, and arrangements for Sehaj Path.</p>
+            <a routerLink="/contact" class="btn-primary">Contact the Gurudwara</a>
+        </aside>
     </div>
-</div>
+</section>

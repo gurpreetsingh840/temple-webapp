@@ -1,10 +1,10 @@
 @if (donationSettings) {
     <div class="support-section">
         @if (showTitle()) {
-            <h3 class="text-lg font-semibold text-white mb-3">
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">
                 {{ getSupportMessage().title }}
             </h3>
-            <p class="text-gray-300 mb-4">
+            <p class="text-gray-600 dark:text-gray-300 mb-4">
                 {{ getSupportMessage().description }}
             </p>
         }
@@ -16,7 +16,7 @@
                 Donate Now
             </a>
         } @else {
-            <div class="text-gray-300">
+            <div class="text-gray-600 dark:text-gray-300">
                 <p>{{ contactMessage }}</p>
                 @if (context() !== 'contact') {
                     <a routerLink="/contact" (click)="trackContactManagement()"

@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.page-container .card {
+  overflow: hidden;
+}
+
+.page-container .prose p {
+  max-width: 76ch;
+}
+
+.card-list-container h3 {
+  color: var(--accent-navy);
+}

@@ -105,6 +105,11 @@
   box-shadow: 0 10px 24px rgb(var(--shadow-color) / 0.05);
 }
 
+.event-card.calendar-open {
+  position: relative;
+  z-index: 1;
+}
+
 .event-date-column {
   display: flex;
   flex-direction: column;

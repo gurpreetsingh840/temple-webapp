@@ -51,7 +51,7 @@
 
           <div class="event-list">
             @for (event of getFilteredEvents(month); track event.id) {
-              <article class="event-card" appReveal [revealDelay]="revealDelay($index)">
+              <article class="event-card" [class.calendar-open]="!!event.showCalendarDropdown" appReveal [revealDelay]="revealDelay($index)">
                 <div class="event-date-column">
                   <time class="gregorian-date" [attr.datetime]="event.date">
                     <span>{{ getMonthFromDate(event.date) }}</span>

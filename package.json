@@ -16,6 +16,7 @@
     "lint": "eslint \"src/**/*.{ts,html}\" --fix",
     "format": "prettier --write \"src/**/*.{ts,html,css,scss}\"",
     "deploy:firebase": "node scripts/deploy-firebase.js",
+    "deploy:firebase:preview": "npm run build:prod && firebase hosting:channel:deploy review --expires 7d",
     "deploy:all-opt": "npm run deploy:firebase -- --no-commit && npm run deploy -- --no-version",
     "deploy:all": "npm run deploy:firebase"
   },

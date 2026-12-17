@@ -520,6 +520,11 @@
     color: var(--accent-saffron-strong);
   }
 
+  /* Keep the card-header icon from sitting flush against its heading. */
+  .card-gradient > .icon-circle {
+    margin-right: 0.9rem;
+  }
+
   .icon-circle-icon {
     color: var(--accent-saffron-strong);
   }

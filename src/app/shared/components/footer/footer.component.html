@@ -1,7 +1,7 @@
 <footer class="site-footer">
   <div class="footer-main">
     <section class="footer-contact" aria-labelledby="footer-contact-title">
-      <a class="footer-brand" routerLink="/" aria-label="Gurudwara Singh Sabha Richmond VA home">
+      <a class="footer-brand" routerLink="/">
         <img src="assets/khanda.svg" alt="" aria-hidden="true">
         <span>Gurudwara Singh Sabha<small>Richmond, Virginia</small></span>
       </a>
@@ -9,6 +9,13 @@
       <app-contact-info
         [textClass]="'footer-contact-line'"
         [directionsClass]="'footer-directions'" />
+
+      <div class="footer-hours">
+        <p class="footer-hours-title">Weekly rhythm</p>
+        <p><span>Sunday Deewan</span><strong>10:30 AM</strong></p>
+        <p><span>Guru ka Langar</span><strong>1:15 PM</strong></p>
+        <p><span>Khalsa School</span><strong>Sundays · 11 AM</strong></p>
+      </div>
     </section>
 
     <nav class="footer-column" aria-label="Explore">
@@ -32,12 +39,17 @@
       <p>Your contributions help us serve the community through worship, learning, and seva.</p>
       <app-donation-button
         buttonClass="footer-donate"
+        [showTitle]="false"
         context="footer" />
+      <a routerLink="/services/weekly-programs" class="footer-seva-link">
+        Explore seva opportunities <span aria-hidden="true">→</span>
+      </a>
     </section>
   </div>
 
   <div class="footer-bottom">
     <p>&copy; {{ currentYear }} Gurudwara Singh Sabha Richmond VA. All rights reserved.</p>
+    <p class="footer-blessing">Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh</p>
     <app-social-links location="footer" />
   </div>
 </footer>

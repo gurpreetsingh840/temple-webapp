@@ -56,33 +56,22 @@
   <link rel="icon" type="image/png" href="khanda.png">
   <link rel="icon" type="image/svg+xml" href="assets/khanda.svg">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Manrope:wght@400..800&family=Noto+Serif+Gurmukhi:wght@500;700&display=swap"
+    rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style id="critical-loader">
     #initial-loader {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: #faf8f5;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      inset: 0;
       z-index: 9999;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      #initial-loader {
-        background: #0f141e;
-      }
-
-      .dot {
-        background: #ff9f43;
-      }
-    }
-
-    [data-theme='light'] #initial-loader {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 1.1rem;
       background: #faf8f5;
     }
 
@@ -90,38 +79,64 @@
       background: #0f141e;
     }
 
-    .geometric-loader {
-      display: flex;
-      gap: 12px;
+    .loader-mark {
+      position: relative;
+      display: grid;
+      width: 4.5rem;
+      height: 4.5rem;
+      place-items: center;
     }
 
-    .dot {
-      width: 16px;
-      height: 16px;
+    .loader-ring {
+      position: absolute;
+      inset: 0;
       border-radius: 50%;
-      background: #c85a00;
-      animation: pulse 1.5s ease-in-out infinite;
+      background: conic-gradient(from 0deg, transparent 0 55%, #ffb366 82%, #c85a00);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+      animation: loader-spin 1.1s linear infinite;
     }
 
-    .dot:nth-child(2) {
-      animation-delay: 0.2s;
+    .loader-mark img {
+      width: 2.4rem;
+      height: 2.4rem;
     }
 
-    .dot:nth-child(3) {
-      animation-delay: 0.4s;
+    .loader-text {
+      margin: 0;
+      color: #4a5568;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
     }
 
-    @keyframes pulse {
+    [data-theme='dark'] .loader-text {
+      color: #a8b3c7;
+    }
 
-      0%,
-      100% {
-        transform: scale(0.8);
-        opacity: 0.5;
+    .loader-dots::after {
+      content: '';
+      animation: loader-dots 1.4s steps(4, end) infinite;
+    }
+
+    @keyframes loader-spin {
+      to {
+        transform: rotate(360deg);
       }
+    }
 
-      50% {
-        transform: scale(1.2);
-        opacity: 1;
+    @keyframes loader-dots {
+      0% { content: ''; }
+      25% { content: '.'; }
+      50% { content: '..'; }
+      75% { content: '...'; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-ring,
+      .loader-dots::after {
+        animation: none;
       }
     }
 
@@ -166,12 +181,12 @@
 </head>
 
 <body>
-  <div id="initial-loader">
-    <div class="geometric-loader">
-      <div class="dot"></div>
-      <div class="dot"></div>
-      <div class="dot"></div>
+  <div id="initial-loader" role="status" aria-label="Loading content">
+    <div class="loader-mark" aria-hidden="true">
+      <span class="loader-ring"></span>
+      <img src="assets/khanda.svg" alt="">
     </div>
+    <p class="loader-text">Preparing the sangat<span class="loader-dots" aria-hidden="true"></span></p>
   </div>
   <app-root></app-root>
 </body>

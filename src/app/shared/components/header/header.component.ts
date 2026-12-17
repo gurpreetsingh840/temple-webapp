@@ -1,5 +1,5 @@
 // src/app/header/header.component.ts
-import { Component, OnInit, inject, input, output, signal } from '@angular/core';
+import { Component, HostListener, OnInit, inject, input, output, signal } from '@angular/core';
 import { Event, NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { Banner, BannerService } from '../../services/banner.service';
@@ -63,8 +63,28 @@ export class HeaderComponent implements OnInit {
   banners = signal<Banner[]>([]);
   textSize = this.themeService.textSize;
   readonly textSizes: TextSize[] = ['small', 'normal', 'large'];
+  /** Page scroll progress from 0 to 1, used by the header progress hairline. */
+  scrollProgress = signal(0);
+  isScrolled = signal(false);
+  private scrollFrame = 0;
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    if (this.scrollFrame) {
+      return;
+    }
+
+    this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = 0;
+      const scrollTop = window.scrollY;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      this.isScrolled.set(scrollTop > 12);
+      this.scrollProgress.set(scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0);
+    });
+  }
 
   ngOnInit() {
+    this.onWindowScroll();
     this.router.events.pipe(
       filter((event: Event): event is NavigationEnd => event instanceof NavigationEnd)
     ).subscribe(() => {

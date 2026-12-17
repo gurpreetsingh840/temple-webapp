@@ -1,6 +1,6 @@
-<header class="site-header">
+<header class="site-header" [class.is-scrolled]="isScrolled()">
   <nav class="site-nav" aria-label="Primary navigation">
-    <a class="brand" routerLink="/" aria-label="Gurudwara Singh Sabha Richmond VA home" (click)="closeMenu()">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
       <img src="assets/khanda.svg" alt="" aria-hidden="true">
       <span>Gurudwara Singh Sabha<span class="brand-location">Richmond, VA</span></span>
     </a>
@@ -19,6 +19,7 @@
         } @else {
           <div
             class="nav-dropdown"
+            routerLinkActive="is-active"
             (mouseenter)="openServicesMenu()"
             (mouseleave)="closeServicesMenuOnPointerLeave($event)"
             (focusin)="openServicesMenu()"
@@ -104,11 +105,6 @@
         (keydown.escape)="closeMenu()">
         <div class="mobile-menu-heading">
           <span>Explore</span>
-          <button type="button" aria-label="Close navigation menu" (click)="closeMenu()">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-              <path d="m6 6 12 12M18 6 6 18" />
-            </svg>
-          </button>
         </div>
         @for (item of menuItems; track item.path) {
           @if (!item.children) {
@@ -172,4 +168,8 @@
       </div>
     }
   </nav>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <span [style.transform]="'scaleX(' + scrollProgress() + ')'"></span>
+  </div>
 </header>

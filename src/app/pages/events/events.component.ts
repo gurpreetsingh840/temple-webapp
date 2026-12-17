@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { PageHeroComponent } from '../../shared/components/page-hero/page-hero.component';
 import { PageLoaderComponent } from '../../shared/components/page-loader/page-loader.component';
+import { RevealDirective } from '../../shared/directives/reveal.directive';
 import { EventData, EventsService, GroupedEvents } from './events.service';
 
 type EventCategory = 'All' | 'Gurpurabs' | 'Sangrand/Masya' | 'Community';
@@ -10,7 +11,7 @@ type EventCategory = 'All' | 'Gurpurabs' | 'Sangrand/Masya' | 'Community';
     selector: 'app-events',
     templateUrl: './events.component.html',
     styleUrls: ['./events.component.css'],
-    imports: [CommonModule, PageHeroComponent, PageLoaderComponent],
+    imports: [CommonModule, PageHeroComponent, PageLoaderComponent, RevealDirective],
     standalone: true
 })
 export class EventsComponent implements OnInit, AfterViewInit, OnDestroy {
@@ -188,6 +189,10 @@ export class EventsComponent implements OnInit, AfterViewInit, OnDestroy {
 
     toggleExpand(event: EventData): void {
         event.isExpanded = !event.isExpanded;
+    }
+
+    revealDelay(index: number): number {
+        return Math.min(index * 60, 300);
     }
 
     private isMobileView(): boolean {

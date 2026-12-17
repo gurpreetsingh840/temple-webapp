@@ -11,5 +11,5 @@
 }
 
 .card-list-container h3 {
-  color: var(--accent-navy);
+  color: var(--heading-color);
 }

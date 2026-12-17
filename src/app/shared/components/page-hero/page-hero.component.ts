@@ -85,7 +85,7 @@ import { Component, input } from '@angular/core';
 
     h1 {
       margin: 0;
-      color: var(--accent-navy);
+      color: var(--heading-color);
       font-family: var(--font-display);
       font-size: clamp(2.25rem, 5.3vw, 4rem);
       font-weight: 600;

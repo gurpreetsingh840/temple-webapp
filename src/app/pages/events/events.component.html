@@ -51,7 +51,7 @@
 
           <div class="event-list">
             @for (event of getFilteredEvents(month); track event.id) {
-              <article class="event-card">
+              <article class="event-card" appReveal [revealDelay]="revealDelay($index)">
                 <div class="event-date-column">
                   <time class="gregorian-date" [attr.datetime]="event.date">
                     <span>{{ getMonthFromDate(event.date) }}</span>
@@ -115,7 +115,7 @@
                       class="calendar-trigger"
                       [attr.aria-expanded]="!!event.showCalendarDropdown"
                       [attr.aria-controls]="'calendar-options-' + event.id"
-                      [attr.aria-label]="'Add ' + event.name + ' to calendar'"
+                      [attr.aria-label]="'Add to calendar: ' + event.name"
                       (click)="toggleCalendarDropdown(event)">
                       <span aria-hidden="true">+</span> Add to calendar
                     </button>

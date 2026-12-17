@@ -108,7 +108,7 @@
 
 .lightbox-header h2 {
   margin: 0;
-  color: var(--accent-navy);
+  color: var(--heading-color);
   font-family: var(--font-display);
   font-size: 1.35rem;
 }

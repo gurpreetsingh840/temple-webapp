@@ -1,120 +1,384 @@
-<section
-  class="home-hero"
-  [ngStyle]="{'background-image': 'linear-gradient(90deg, var(--home-hero-overlay-start), var(--home-hero-overlay-end)), url(assets/home_back_ground.jpeg)'}"
-  aria-labelledby="home-title">
+<section class="home-hero grain" aria-labelledby="home-title">
+  <img
+    class="hero-media"
+    src="assets/home-hero.webp"
+    srcset="assets/home-hero-960.webp 960w, assets/home-hero.webp 1749w"
+    sizes="100vw"
+    alt=""
+    aria-hidden="true"
+    fetchpriority="high">
+  <div class="hero-scrim" aria-hidden="true"></div>
+
   <div class="home-hero-content">
-    <img src="assets/khanda.svg" alt="" aria-hidden="true" class="khanda-logo" #khandaLogo>
-    <p class="hero-eyebrow">A place of prayer, learning, and seva</p>
-    <h1 id="home-title">Gurudwara Singh Sabha<br><span>Richmond, Virginia</span></h1>
+    <div class="hero-emblem">
+      <img src="assets/khanda.svg" alt="" aria-hidden="true" class="khanda-logo">
+    </div>
+
+    <p class="hero-eyebrow">
+      <span class="eyebrow-rule" aria-hidden="true"></span>
+      A place of prayer, learning, and seva
+    </p>
+
+    <h1 id="home-title">
+      <span class="hero-line">Gurudwara Singh Sabha</span>
+      <span class="hero-line hero-line--accent">Richmond, Virginia</span>
+    </h1>
+
     <p class="hero-intro">
       Welcome to our spiritual home. Experience the divine teachings of Guru Granth Sahib Ji
       and join our vibrant community in prayer, service, and celebration.
     </p>
+
     <div class="hero-actions">
-      <a routerLink="/services/weekly-programs" class="btn-primary">Explore weekly programs</a>
-      <a routerLink="/about" class="hero-secondary-link">Learn about our sangat</a>
+      <a routerLink="/about" class="btn-primary btn-lg">
+        Plan your visit
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12h14m-5-5 5 5-5 5" />
+        </svg>
+      </a>
+      <a routerLink="/services/weekly-programs" class="hero-secondary-link">
+        This week's programs <span aria-hidden="true">→</span>
+      </a>
     </div>
+
+    <ul class="hero-meta" aria-label="Sunday program highlights">
+      <li><span>Sunday Deewan</span><strong>10:30 AM</strong></li>
+      <li><span>Guru ka Langar</span><strong>1:15 PM</strong></li>
+      <li><span>All are welcome</span></li>
+    </ul>
+  </div>
+
+  <a class="hero-scroll" href="#visit-rail" aria-label="Scroll to visit information">
+    <span aria-hidden="true"></span>
+    Scroll
+  </a>
+</section>
+
+<section id="visit-rail" class="visit-rail" aria-label="Sunday program and visit information">
+  <div class="visit-rail-inner">
+    <article>
+      <span class="rail-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 4v3m0 10v3M5.6 7.6l2.1 2.1m8.6 8.6 2.1 2.1M4 12h3m10 0h3M5.6 16.4l2.1-2.1m8.6-8.6 2.1-2.1" />
+          <circle cx="12" cy="12" r="3.4" />
+        </svg>
+      </span>
+      <div>
+        <h2>Sunday Deewan</h2>
+        <p>Sukhmani Sahib at 10:30 AM, Kirtan at noon, Ardas at 1:15 PM.</p>
+      </div>
+      <a routerLink="/services/weekly-programs" aria-label="View schedule — Sunday Deewan">
+        View schedule <span aria-hidden="true">→</span>
+      </a>
+    </article>
+
+    <article>
+      <span class="rail-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M4 11h16M6 11a6 6 0 0 0 12 0M9 7c0-1 1-1 1-2s-1-1-1-2M13 7c0-1 1-1 1-2s-1-1-1-2" />
+        </svg>
+      </span>
+      <div>
+        <h2>Guru ka Langar</h2>
+        <p>A free community meal, served with love after Ardas. All are welcome.</p>
+      </div>
+      <a routerLink="/services/weekly-programs" aria-label="Join the sangat — langar and seva">
+        Join the sangat <span aria-hidden="true">→</span>
+      </a>
+    </article>
+
+    <article>
+      <span class="rail-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" />
+          <circle cx="12" cy="10" r="2.6" />
+        </svg>
+      </span>
+      <div>
+        <h2>Find our Gurdwara</h2>
+        <p>{{ contact.address.street }}, {{ contact.address.city }}, {{ contact.address.state }}</p>
+      </div>
+      <a
+        [href]="contact.getMapsUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Get directions to the Gurdwara"
+        (click)="trackDirections()">
+        Get directions <span aria-hidden="true">→</span>
+      </a>
+    </article>
   </div>
 </section>
 
-<section class="quick-info" aria-label="Sunday program and Langar information">
-  <article>
-    <span class="quick-info-icon" aria-hidden="true">01</span>
-    <div>
-      <h2>Sunday Deewan</h2>
-      <p>Morning prayers, Sukhmani Sahib, Kirtan, and Ardas</p>
-    </div>
-    <a routerLink="/services/weekly-programs" aria-label="View Sunday Deewan schedule">View schedule <span aria-hidden="true">→</span></a>
-  </article>
-  <article>
-    <span class="quick-info-icon" aria-hidden="true">02</span>
-    <div>
-      <h2>Guru ka Langar</h2>
-      <p>Community meal and seva after Sunday Ardas</p>
-    </div>
-    <a routerLink="/services/weekly-programs" aria-label="Learn about Langar and seva">Join the sangat <span aria-hidden="true">→</span></a>
-  </article>
-</section>
-
 <section class="welcome-section section-default" aria-labelledby="welcome-title">
-  <div class="content-narrow">
-    <p class="section-eyebrow">All are welcome</p>
-    <h2 id="welcome-title" class="heading-2">A spiritual home for our community</h2>
-    <p class="text-body">
-      Welcome, and thank you for visiting Gurudwara Singh Sabha Richmond, VA online.
-      We hope that our website highlights the wide variety of worship, fellowship and
-      service opportunities available. Please feel free to read more about our Gurudwara
-      on this site, or come in for a visit.
-    </p>
+  <div class="section-container welcome-grid">
+    <div class="welcome-copy" appReveal>
+      <p class="section-eyebrow">All are welcome</p>
+      <h2 id="welcome-title" class="heading-2">A spiritual home for our community</h2>
+      <p class="text-body">
+        Welcome, and thank you for visiting Gurudwara Singh Sabha Richmond, VA online.
+        We hope that our website highlights the wide variety of worship, fellowship and
+        service opportunities available. Please feel free to read more about our Gurudwara
+        on this site, or come in for a visit.
+      </p>
+      <p class="welcome-signature">Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh</p>
+      <div class="welcome-actions">
+        <a routerLink="/about" class="link-arrow">
+          Discover our story <span aria-hidden="true">→</span>
+        </a>
+        <a routerLink="/gallery" class="link-arrow link-arrow--muted">
+          See community moments <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="welcome-visual" appReveal [revealDelay]="120">
+      <div class="arch-frame">
+        <img
+          src="assets/images/gallery/gallery-image-1.webp"
+          alt="Sri Guru Granth Sahib Ji beneath a canopy in the darbar sahib"
+          loading="lazy"
+          decoding="async">
+      </div>
+      <figcaption>
+        <span class="caption-mark" aria-hidden="true">ੴ</span>
+        <span><strong>Darbar Sahib</strong> · Sri Guru Granth Sahib Ji</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
 <section id="services" class="services-section section-default" aria-labelledby="services-title">
-  <div class="content-container">
-    <div class="section-heading">
+  <div class="section-container">
+    <div class="section-heading-group" appReveal>
       <div>
         <p class="section-eyebrow">Come together</p>
         <h2 id="services-title" class="heading-2">Ways to take part</h2>
-        <p class="section-heading-copy">Worship, learn, celebrate, and serve alongside our sangat.</p>
+        <p class="text-body">Worship, learn, celebrate, and serve alongside our sangat.</p>
       </div>
+      <a routerLink="/services/weekly-programs" class="link-arrow">
+        All programs <span aria-hidden="true">→</span>
+      </a>
     </div>
 
     <div class="services-grid">
-      <article class="service-card">
-        <span class="service-number">01 / WEEKLY</span>
-        <div class="icon-circle" aria-hidden="true"><span>◷</span></div>
+      <article class="service-card" appReveal>
+        <span class="service-number" aria-hidden="true">01</span>
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="8.5" />
+            <path d="M12 7.5V12l3 2" />
+          </svg>
+        </div>
         <h3 class="heading-3">Weekly Programs</h3>
         <p class="text-body">
-          Join us for Sunday Deewan services, Khalsa School, and community activities.
-          Experience spiritual enlightenment through Kirtan, Katha, and Langar Seva.
+          Join us for Sunday Deewan, Khalsa School, and community activities. Experience
+          spiritual growth through Kirtan, Katha, and Langar Seva.
         </p>
-        <a routerLink="/services/weekly-programs" class="link-primary">Explore programs <span aria-hidden="true">→</span></a>
+        <a routerLink="/services/weekly-programs" class="service-link">
+          Explore programs
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+        </a>
       </article>
 
-      <article class="service-card">
-        <span class="service-number">02 / GATHERINGS</span>
-        <div class="icon-circle" aria-hidden="true"><span>✦</span></div>
+      <article class="service-card" appReveal [revealDelay]="90">
+        <span class="service-number" aria-hidden="true">02</span>
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 20V9.5l8-5 8 5V20M9.5 20v-5.5h5V20" />
+          </svg>
+        </div>
         <h3 class="heading-3">Monthly Events</h3>
         <p class="text-body">
-          Join special monthly events including Sangrand (New Month) celebrations,
-          Masya (No Moon) programs, seasonal festivals, Kirtan Darbars, and youth activities.
+          Join special monthly events including Sangrand, Masya, seasonal festivals,
+          Kirtan Darbars, and youth activities for the whole family.
         </p>
-        <a routerLink="/events" class="link-primary">See upcoming events <span aria-hidden="true">→</span></a>
+        <a routerLink="/events" class="service-link">
+          See upcoming events
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+        </a>
       </article>
 
-      <article class="service-card">
-        <span class="service-number">03 / LIFE MOMENTS</span>
-        <div class="icon-circle" aria-hidden="true"><span>◇</span></div>
+      <article class="service-card" appReveal [revealDelay]="180">
+        <span class="service-number" aria-hidden="true">03</span>
+        <div class="icon-circle" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11Z" />
+            <path d="M12 6.5v5" />
+          </svg>
+        </div>
         <h3 class="heading-3">Religious Services</h3>
         <p class="text-body">
-          We offer Akhand Path, Sehaj Path, and Sukhmani Sahib Path in a peaceful
-          environment for prayer and meditation. Special arrangements can be made for ceremonies.
+          Akhand Path, Sehaj Path, and Sukhmani Sahib Path in a peaceful environment
+          for prayer and meditation, with arrangements for ceremonies.
         </p>
-        <a routerLink="/services/religious-services" class="link-primary">Explore services <span aria-hidden="true">→</span></a>
+        <a routerLink="/services/religious-services" class="service-link">
+          Explore services
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+        </a>
       </article>
     </div>
   </div>
 </section>
 
-<section class="mission-section section-default" aria-labelledby="mission-title">
-  <div class="mission-content">
-    <p class="section-eyebrow">Our mission</p>
-    <h2 id="mission-title">A message of compassion, equality, and service</h2>
-    <p>
-      The objective of Gurudwara Singh Sabha is to Preach Guru Nanak Dev Ji's universal
-      message of brotherhood, learn, practice and promote religious, cultural and social
-      values based on the concept of Guru Nanak Dev Ji's and universal brotherhood as
-      taught by ten Sikh Gurus and Guru Granth Sahib.
-    </p>
-    <a routerLink="/about" class="btn-outline">Discover our community</a>
+@if (upcomingEvents().length > 0) {
+  <section class="events-preview section-default" aria-labelledby="events-preview-title">
+    <div class="section-container">
+      <div class="section-heading-group" appReveal>
+        <div>
+          <p class="section-eyebrow">On the calendar</p>
+          <h2 id="events-preview-title" class="heading-2">Coming up at the Gurdwara</h2>
+          <p class="text-body">Mark these days on your calendar and join us in the sangat.</p>
+        </div>
+        <a routerLink="/events" class="link-arrow">
+          Full calendar <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="events-preview-grid">
+        @for (event of upcomingEvents(); track event.id; let index = $index) {
+          <a
+            class="event-preview-card"
+            routerLink="/events"
+            appReveal
+            [revealDelay]="index * 90">
+            <time class="event-preview-date" [attr.datetime]="event.date">
+              <span>{{ event.month }}</span>
+              <strong>{{ event.day }}</strong>
+            </time>
+            <div class="event-preview-body">
+              <span class="event-preview-category">{{ event.category }}</span>
+              <h3>{{ event.title }}</h3>
+              <span class="event-preview-meta">{{ event.relative }}</span>
+            </div>
+            <svg class="event-preview-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14m-5-5 5 5-5 5" />
+            </svg>
+          </a>
+        }
+      </div>
+    </div>
+  </section>
+}
+
+<section class="mission-section section-default grain" aria-labelledby="mission-title">
+  <div class="mission-inner section-container">
+    <div class="mission-content" appReveal>
+      <p class="section-eyebrow">Our mission</p>
+      <h2 id="mission-title">A message of compassion, equality, and service</h2>
+      <p>
+        The objective of Gurudwara Singh Sabha is to preach Guru Nanak Dev Ji's universal
+        message of brotherhood, and to learn, practice and promote religious, cultural and
+        social values based on the concept of universal brotherhood as taught by the ten
+        Sikh Gurus and Guru Granth Sahib.
+      </p>
+      <a routerLink="/about" class="btn-outline">Discover our community</a>
+    </div>
+    <div class="mission-emblem" aria-hidden="true">ੴ</div>
   </div>
-  <div class="mission-mark" aria-hidden="true">ੴ</div>
+</section>
+
+<section class="visit-guide section-default" aria-labelledby="visit-guide-title">
+  <div class="section-container visit-guide-grid">
+    <div class="visit-guide-intro" appReveal>
+      <p class="section-eyebrow">Your first visit</p>
+      <h2 id="visit-guide-title" class="heading-2">Come as you are</h2>
+      <p class="text-body">
+        If you are visiting for the first time, you are our honoured guest. These simple
+        customs help everyone feel at home in the darbar sahib.
+      </p>
+      <a routerLink="/about" class="link-arrow">
+        Visiting guidelines <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <ul class="visit-guide-list">
+      @for (essential of visitEssentials; track essential.title; let index = $index) {
+        <li appReveal [revealDelay]="index * 70">
+          <span class="visit-guide-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path [attr.d]="essential.icon" />
+            </svg>
+          </span>
+          <div>
+            <h3>{{ essential.title }}</h3>
+            <p>{{ essential.text }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="moments-section" aria-labelledby="moments-title">
+  <div class="section-container moments-heading" appReveal>
+    <div>
+      <p class="section-eyebrow">Life in the sangat</p>
+      <h2 id="moments-title" class="heading-2">Moments from our Gurdwara</h2>
+    </div>
+    <a routerLink="/gallery" class="link-arrow">
+      Open the gallery <span aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="moments-marquee" appReveal [revealDelay]="80" aria-hidden="true">
+    <div class="moments-track">
+      <div class="moments-group">
+        @for (image of moments; track image.src) {
+          <figure class="moment">
+            <img [src]="image.src" alt="" loading="lazy" decoding="async">
+          </figure>
+        }
+      </div>
+      <div class="moments-group moments-clone">
+        @for (image of moments; track image.src) {
+          <figure class="moment">
+            <img [src]="image.src" alt="" loading="lazy" decoding="async">
+          </figure>
+        }
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="visit-section section-default" aria-labelledby="visit-title">
-  <div class="content-narrow">
-    <p class="section-eyebrow">Plan a visit</p>
-    <h2 id="visit-title" class="heading-2">We look forward to welcoming you</h2>
-    <app-contact-info [directionsClass]="'btn-primary'" />
+  <div class="section-container visit-panel grain">
+    <div class="visit-copy" appReveal>
+      <p class="section-eyebrow">Plan a visit</p>
+      <h2 id="visit-title" class="heading-2">We look forward to welcoming you</h2>
+      <p class="visit-address">
+        {{ contact.address.street }}<br>
+        {{ contact.address.city }}, {{ contact.address.state }} {{ contact.address.zip }}
+      </p>
+      <div class="visit-actions">
+        <a
+          [href]="contact.getMapsUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+          (click)="trackDirections()">
+          Get directions
+        </a>
+        <a [href]="'tel:' + contact.phone" class="visit-phone">{{ contact.phone }}</a>
+      </div>
+    </div>
+
+    <div class="visit-details" appReveal [revealDelay]="110">
+      <dl>
+        <div>
+          <dt>Sunday Deewan</dt>
+          <dd>10:30 AM – 1:15 PM</dd>
+        </div>
+        <div>
+          <dt>Guru ka Langar</dt>
+          <dd>1:15 PM · free for all</dd>
+        </div>
+        <div>
+          <dt>Khalsa School</dt>
+          <dd>Sundays · 11:00 AM</dd>
+        </div>
+      </dl>
+      <a [href]="'mailto:' + contact.email" class="visit-email">{{ contact.email }}</a>
+    </div>
   </div>
 </section>

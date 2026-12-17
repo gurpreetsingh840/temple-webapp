@@ -60,10 +60,10 @@
   color: #fff;
 }
 
-[data-theme='dark'] .month-pills button.is-current,
-[data-theme='dark'] .month-pills button:hover,
-[data-theme='dark'] .category-filters button.is-selected,
-[data-theme='dark'] .category-filters button:hover {
+:host-context([data-theme='dark']) .month-pills button.is-current,
+:host-context([data-theme='dark']) .month-pills button:hover,
+:host-context([data-theme='dark']) .category-filters button.is-selected,
+:host-context([data-theme='dark']) .category-filters button:hover {
   color: #0f141e;
 }
 
@@ -84,7 +84,7 @@
 
 .month-heading h2 {
   margin: 0;
-  color: var(--accent-navy);
+  color: var(--heading-color);
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.4rem);
 }
@@ -120,7 +120,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 0.8rem;
-  background: var(--accent-navy);
+  background: linear-gradient(150deg, #24395f, #16233c);
   color: #fff;
   line-height: 1.1;
 }
@@ -150,7 +150,7 @@
 }
 
 .nanakshahi-date strong {
-  color: var(--accent-navy);
+  color: var(--heading-color);
   font-size: 0.8rem;
 }
 
@@ -179,7 +179,7 @@
 
 .event-title-row h3 {
   margin: 0;
-  color: var(--accent-navy);
+  color: var(--heading-color);
   font-family: var(--font-display);
   font-size: clamp(1.2rem, 2.5vw, 1.55rem);
   line-height: 1.3;
@@ -305,13 +305,18 @@
   color: var(--text-secondary);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .event-controls {
-    top: 4.5rem;
+    top: 4.75rem;
   }
 }
 
 @media (max-width: 720px) {
+  .category-filters {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
   .event-card {
     grid-template-columns: 1fr;
     gap: 1rem;

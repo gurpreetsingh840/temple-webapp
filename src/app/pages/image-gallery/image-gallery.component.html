@@ -8,6 +8,8 @@
     @for (image of images; track image.src; let index = $index) {
       <button
         class="gallery-item"
+        appReveal
+        [revealDelay]="revealDelay(index)"
         [class.gallery-landscape]="index % 3 === 0"
         [class.gallery-portrait]="index % 7 === 0"
         type="button"

@@ -1,7 +1,7 @@
 // src/app/app.component.ts
-import { Component, HostListener, OnInit, inject } from '@angular/core';
+import { AfterViewInit, Component, HostListener, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { NavigationEnd, NavigationStart, Router, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { TEMPLE_NAME } from './app.routes';
 import { BannerComponent } from './shared/components/banner/banner.component';
@@ -21,78 +21,99 @@ import { ThemeService } from './shared/services/theme.service';
       <app-header [darkMode]="darkMode()" (toggleDarkMode)="toggleDarkMode()" />
       <app-banner />
       <main id="main-content" class="flex-grow relative" tabindex="-1">
-        <!-- Previous page placeholder -->
-        @if (isNavigating) {
-          <div 
-            class="absolute inset-0 z-10 pointer-events-none"
-            aria-hidden="true"
-            [class.animate-slide-out]="isNavigating">
-            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-slate-100/10 to-slate-100/20 dark:via-slate-900/10 dark:to-slate-900/20"></div>
-          </div>
-        }
-        
-        <!-- Current page content -->
-        <div 
-          class="relative"
-          [class.animate-slide-in]="isNavigating">
+        <div class="route-stage" [class.route-enter]="routeEntering()">
           <router-outlet />
         </div>
       </main>
       <app-footer />
 
-      <!-- Scroll to top button -->
-      @if (showScrollTop) {
-        <button
-          (click)="scrollToTop()"
-          class="scroll-to-top fixed bottom-6 right-6 p-3 rounded-full shadow-lg transition-transform duration-300"
-          aria-label="Scroll to top"
-          type="button">
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            class="h-6 w-6" 
-            fill="none" 
-            viewBox="0 0 24 24" 
-            stroke="currentColor">
-            <path 
-              stroke-linecap="round" 
-              stroke-linejoin="round" 
-              stroke-width="2" 
-              d="M5 15l7-7 7 7" 
-            />
-          </svg>
-        </button>
-      }
+      <button
+        (click)="scrollToTop()"
+        class="scroll-top"
+        [class.is-visible]="showScrollTop() && !footerInView()"
+        [style.--progress]="scrollProgress()"
+        aria-label="Scroll to top"
+        type="button">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          class="h-5 w-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 15l7-7 7 7"
+          />
+        </svg>
+      </button>
     </div>
   `,
   styles: [`
-    .animate-slide-out {
-      animation: slideOut 300ms ease-in-out forwards;
+    .route-enter {
+      animation: route-enter 460ms var(--ease-out) both;
     }
-    
-    .animate-slide-in {
-      animation: slideIn 300ms ease-in-out forwards;
-    }
-    
-    @keyframes slideOut {
-      0% {
-        transform: translateX(0);
-        opacity: 1;
-      }
-      100% {
-        transform: translateX(-20px);
+
+    @keyframes route-enter {
+      from {
         opacity: 0;
+        translate: 0 14px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
       }
     }
-    
-    @keyframes slideIn {
-      0% {
-        transform: translateX(20px);
-        opacity: 0;
-      }
-      100% {
-        transform: translateX(0);
-        opacity: 1;
-      }
+
+    .scroll-top {
+      --progress: 0;
+      position: fixed;
+      z-index: 35;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      display: grid;
+      width: 3.5rem;
+      height: 3.5rem;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(
+        var(--accent-saffron-bright) calc(var(--progress) * 360deg),
+        color-mix(in srgb, var(--border-color) 70%, transparent) 0
+      );
+      box-shadow: 0 14px 32px rgb(var(--shadow-color) / 0.22);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      translate: 0 14px;
+      transition: opacity 320ms var(--ease-out), translate 320ms var(--ease-out),
+        box-shadow 240ms ease;
+    }
+
+    .scroll-top::before {
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      content: '';
+    }
+
+    .scroll-top svg {
+      position: relative;
+      color: var(--heading-color);
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .scroll-top:hover svg {
+      transform: translateY(-2px);
+    }
+
+    .scroll-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      translate: 0 0;
     }
 
     :host {
@@ -102,20 +123,34 @@ import { ThemeService } from './shared/services/theme.service';
     }
   `]
 })
-export class AppComponent implements OnInit {
+export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   // Inject dependencies using modern inject() function
   private router = inject(Router);
   private titleService = inject(Title);
   private analytics = inject(AnalyticsService);
   private themeService = inject(ThemeService);
 
-  isNavigating = false;
-  showScrollTop = false;
+  readonly routeEntering = signal(false);
+  readonly showScrollTop = signal(false);
+  readonly scrollProgress = signal(0);
+  readonly footerInView = signal(false);
   readonly darkMode = this.themeService.darkMode;
+  private scrollFrame = 0;
+  private footerObserver?: IntersectionObserver;
 
-  @HostListener('window:scroll')
+  @HostListener('window:scroll', [])
   onWindowScroll() {
-    this.showScrollTop = window.scrollY > 200;
+    if (this.scrollFrame) {
+      return;
+    }
+
+    this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = 0;
+      const scrollTop = window.scrollY;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      this.showScrollTop.set(scrollTop > 240);
+      this.scrollProgress.set(scrollable > 0 ? Math.min(1, Math.max(0, scrollTop / scrollable)) : 0);
+    });
   }
 
   scrollToTop() {
@@ -126,16 +161,15 @@ export class AppComponent implements OnInit {
    * Get the title of the current page.
    */
   ngOnInit() {
-    // Handle navigation animations
-    this.router.events.subscribe(event => {
-      if (event instanceof NavigationStart) {
-        this.isNavigating = true;
-      }
-      if (event instanceof NavigationEnd) {
-        setTimeout(() => {
-          this.isNavigating = false;
-        }, 300); // Match the animation duration
-      }
+    this.onWindowScroll();
+
+    // Replay a soft page-enter transition after each navigation.
+    this.router.events.pipe(
+      filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      this.routeEntering.set(false);
+      requestAnimationFrame(() => this.routeEntering.set(true));
+      window.setTimeout(() => this.routeEntering.set(false), 520);
     });
 
     // Handle title updates
@@ -147,6 +181,25 @@ export class AppComponent implements OnInit {
       this.titleService.setTitle(finalTitle);
       this.analytics.trackPageView(event.urlAfterRedirects, title);
     });
+  }
+
+  ngAfterViewInit() {
+    const footer = document.querySelector('.site-footer');
+
+    if (!footer || typeof IntersectionObserver === 'undefined') {
+      return;
+    }
+
+    // Keep the floating "back to top" control from covering footer content.
+    this.footerObserver = new IntersectionObserver(
+      ([entry]) => this.footerInView.set(entry.isIntersecting),
+      { rootMargin: '0px 0px -15% 0px' }
+    );
+    this.footerObserver.observe(footer);
+  }
+
+  ngOnDestroy() {
+    this.footerObserver?.disconnect();
   }
 
   /**

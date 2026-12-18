@@ -1,0 +1,40 @@
+schema: spec-driven
+githubCopilot:
+  cloudAgent: false
+skillsScope: project
+
+context: |
+  Follow openspec/architecture.md as the authoritative technical standard for temple-webapp.
+  Every behavioral change in src/ MUST follow Spec First -> Code Second: create/update and validate an OpenSpec change under openspec/changes/<name>/ before editing src/.
+  Pure zero-behavior refactors or tooling updates must set `skip_specs: true` in `<change>/.openspec.yaml`.
+  All UI and feature work must enforce four non-negotiable pillars:
+  1. ADA / WCAG 2.1 AA compliance (semantic HTML, keyboard nav, focus trap & restoration, light/dark contrast, 44x44px touch targets, form labels/errors, aria-hidden on decorative icons, new-tab notices, prefers-reduced-motion).
+  2. Common styling architecture (shared design tokens/themes/primitives in src/styles/; component CSS for layout only; no hardcoded colors or duplicated styles).
+  3. Settings-driven content (all dynamic temple identity, contacts, leadership, timings, links, banners, and flags loaded via AppSettingsService, swappable to a backend API).
+  4. Server-ready i18n (100% of user-facing copy, ARIA labels, page titles, dates, and error/loading/empty states via async locale keys).
+
+rules:
+  proposal:
+    - Explicitly state what is in scope and out of scope.
+    - Identify which capabilities in openspec/specs/ are impacted and confirm alignment with openspec/architecture.md.
+    - List expected impacts on common styles, Settings schema, i18n locale keys, and ADA/WCAG 2.1 AA compliance.
+  specs:
+    - Follow OpenSpec delta spec format (## ADDED/MODIFIED/REMOVED/RENAMED Requirements with #### Scenario: blocks).
+    - Include explicit requirements and testable scenarios for ADA/WCAG 2.1 AA behavior (keyboard, focus, ARIA, contrast/reduced-motion), loading/empty/error states, settings-driven data, and locale-key usage.
+  design:
+    - Reference exact target boundaries in openspec/architecture.md (core/config, core/i18n, core/services, shared/ui, features, src/styles/).
+    - Document CSS token/class changes (confirming zero hardcoded colors or duplicated styles in component CSS).
+    - Document AppSettings schema additions/changes and LocaleService key namespaces.
+    - Include an ADA Verification Checklist covering keyboard flow, focus management, ARIA roles/labels, and light/dark contrast.
+  tasks:
+    - Break work into small, verifiable implementation tasks ordered before any src/ edits are complete.
+    - Include explicit tasks for: (a) common styles/tokens, (b) AppSettings schema/data updates, (c) locale JSON keys & TranslatePipe/LocaleService usage, (d) ADA/WCAG 2.1 AA checks, and (e) running lint, unit tests, and build verification.
+
+operations:
+  apply:
+    guidance:
+      - Confirm the change passes `openspec validate <name>` before modifying any file in src/.
+      - Never introduce hardcoded colors, hardcoded temple details, hardcoded UI strings, or ADA regressions while implementing tasks.
+  archive:
+    guidance:
+      - Verify `openspec validate <name>` and relevant tests/builds pass before archiving and syncing delta specs into openspec/specs/.

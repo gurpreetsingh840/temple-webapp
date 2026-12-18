@@ -1,0 +1,9 @@
+---
+description: Enforce OpenSpec Spec-First workflow and temple-webapp architecture guardrails
+alwaysApply: true
+---
+
+Follow `AGENTS.md` and `openspec/architecture.md` for all work in this repository:
+
+- **Spec First -> Code Second**: Never edit `src/` without an active, validated OpenSpec change in `openspec/changes/<name>/` (or `skip_specs: true` in `.openspec.yaml` for pure zero-behavior refactors/tooling).
+- Enforce `openspec/architecture.md`: ADA / WCAG 2.1 AA compliance, common styles in `src/styles/` (component CSS for layout only), settings-driven temple details (`AppSettingsService`), and async locale keys (`LocaleService`).

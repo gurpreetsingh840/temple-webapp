@@ -1,122 +1,201 @@
 <header class="site-header" [class.is-scrolled]="isScrolled()">
-  <nav class="site-nav" aria-label="Primary navigation">
-    <a class="brand" routerLink="/" (click)="closeMenu()">
-      <img src="assets/khanda.svg" alt="" aria-hidden="true">
-      <span>Gurudwara Singh Sabha<span class="brand-location">Richmond, VA</span></span>
+  <nav class="site-nav" [attr.aria-label]="'a11y.primaryNavigation' | translate">
+    <a
+      class="brand"
+      routerLink="/"
+      [attr.aria-label]="'a11y.homeLink' | translate"
+      (click)="closeMenu()">
+      <img [src]="settings.temple().logoPath" alt="" aria-hidden="true">
+      <span>
+        {{ settings.temple().shortName }}
+        <span class="brand-location">{{ settings.temple().locationSubtitle }}</span>
+      </span>
     </a>
 
     <div class="desktop-navigation">
       @for (item of menuItems; track item.path) {
-      @if (!item.children) {
-      <a class="nav-link" [routerLink]="item.path" routerLinkActive="is-active"
-        [routerLinkActiveOptions]="item.path === '/' ? { exact: true } : { exact: false }" ariaCurrentWhenActive="page">
-        {{ item.label }}
-      </a>
-      } @else {
-      <div class="nav-dropdown" routerLinkActive="is-active" (mouseenter)="openServicesMenu()"
-        (mouseleave)="closeServicesMenuOnPointerLeave($event)" (focusin)="openServicesMenu()"
-        (focusout)="closeServicesMenuOnFocusLeave($event)">
-        <button class="nav-link nav-service-toggle" type="button" [attr.aria-expanded]="servicesMenuOpen()"
-          aria-controls="desktop-services-menu" (click)="openServicesMenu()">
-          <span>{{ item.label }}</span>
-          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-            <path d="m5 7.5 5 5 5-5" />
-          </svg>
-        </button>
-        @if (servicesMenuOpen()) {
-        <div class="dropdown-menu" id="desktop-services-menu">
-          @for (child of item.children; track child.path) {
-          <a [routerLink]="child.path" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">
-            {{ child.label }}
+        @if (!item.children) {
+          <a
+            class="nav-link"
+            [routerLink]="item.path"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="item.path === '/' ? { exact: true } : { exact: false }"
+            ariaCurrentWhenActive="page">
+            {{ item.labelKey | translate }}
           </a>
-          }
-        </div>
+        } @else {
+          <div
+            class="nav-dropdown"
+            routerLinkActive="is-active"
+            (mouseenter)="openServicesMenu()"
+            (mouseleave)="closeServicesMenuOnPointerLeave($event)"
+            (focusout)="closeServicesMenuOnFocusLeave($event)">
+            <button
+              #servicesToggle
+              class="nav-link nav-service-toggle"
+              type="button"
+              [attr.aria-expanded]="servicesMenuOpen()"
+              aria-controls="desktop-services-menu"
+              (click)="toggleServicesMenu()"
+              (keydown)="onServicesToggleKeydown($event)">
+              <span>{{ item.labelKey | translate }}</span>
+              <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none">
+                <path d="m5 7.5 5 5 5-5" />
+              </svg>
+            </button>
+            @if (servicesMenuOpen()) {
+              <div
+                #servicesMenu
+                class="dropdown-menu"
+                id="desktop-services-menu"
+                role="menu"
+                [attr.aria-label]="item.labelKey | translate"
+                (keydown)="onServicesMenuKeydown($event)">
+                @for (child of item.children; track child.path) {
+                  <a
+                    role="menuitem"
+                    [routerLink]="child.path"
+                    routerLinkActive="is-active"
+                    ariaCurrentWhenActive="page"
+                    (click)="closeMenu()">
+                    {{ child.labelKey | translate }}
+                  </a>
+                }
+              </div>
+            }
+          </div>
         }
-      </div>
-      }
       }
 
       <div class="header-controls">
-        <div class="text-size-control" role="group" aria-label="Text size">
+        <div class="text-size-control" role="group" [attr.aria-label]="'a11y.textSizeGroup' | translate">
           @for (size of textSizes; track size; let index = $index) {
-          <button type="button" [class.selected]="textSize() === size" [attr.aria-pressed]="textSize() === size"
-            [attr.aria-label]="size === 'small' ? 'Smaller text' : size === 'large' ? 'Larger text' : 'Default text size'"
-            (click)="setTextSize(size)">
-            {{ index === 0 ? 'A−' : index === 1 ? 'A' : 'A+' }}
-          </button>
+            <button
+              type="button"
+              [class.selected]="textSize() === size"
+              [attr.aria-pressed]="textSize() === size"
+              [attr.aria-label]="textSizeAriaLabelKey(size) | translate"
+              (click)="setTextSize(size)">
+              <span aria-hidden="true">{{ textSizeSymbol(index) }}</span>
+            </button>
           }
         </div>
-        <button class="theme-toggle" type="button"
-          [attr.aria-label]="darkMode() ? 'Switch to light theme' : 'Switch to dark theme'"
+        <button
+          class="theme-toggle"
+          type="button"
+          [attr.aria-label]="(darkMode() ? 'a11y.switchToLight' : 'a11y.switchToDark') | translate"
           (click)="onToggleDarkMode()">
           <span aria-hidden="true">{{ darkMode() ? '☀' : '☾' }}</span>
         </button>
       </div>
     </div>
 
-    <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu"
-      aria-controls="mobile-navigation" [attr.aria-expanded]="isMenuOpen()" (click)="toggleMenu()">
+    <button
+      #mobileToggle
+      class="mobile-menu-toggle"
+      type="button"
+      [attr.aria-label]="'a11y.toggleNavigation' | translate"
+      aria-controls="mobile-navigation"
+      [attr.aria-expanded]="isMenuOpen()"
+      (click)="toggleMenu()">
       @if (isMenuOpen()) {
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-        <path d="m6 6 12 12M18 6 6 18" />
-      </svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
       } @else {
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-        <path d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
       }
     </button>
 
     @if (isMenuOpen()) {
-    <div class="mobile-navigation" id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Site navigation"
-      cdkTrapFocus [cdkTrapFocusAutoCapture]="true" (keydown.escape)="closeMenu()">
-      <div class="mobile-menu-heading">
-        <span>Explore</span>
-      </div>
-      @for (item of menuItems; track item.path) {
-      @if (!item.children) {
-      <a class="mobile-nav-link" [routerLink]="item.path" routerLinkActive="is-active"
-        [routerLinkActiveOptions]="item.path === '/' ? { exact: true } : { exact: false }" ariaCurrentWhenActive="page"
-        (click)="closeMenu()">
-        {{ item.label }}
-      </a>
-      } @else {
-      <div class="mobile-services">
-        <button class="mobile-service-toggle" type="button" [attr.aria-expanded]="servicesMenuOpen()"
-          aria-controls="mobile-services-menu" (click)="toggleServicesMenu()">
-          <span>{{ item.label }}</span>
-          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-            <path d="m5 7.5 5 5 5-5" />
-          </svg>
-        </button>
-        @if (servicesMenuOpen()) {
-        <div class="mobile-service-links" id="mobile-services-menu">
-          @for (child of item.children; track child.path) {
-          <a [routerLink]="child.path" routerLinkActive="is-active" ariaCurrentWhenActive="page" (click)="closeMenu()">
-            {{ child.label }}
-          </a>
-          }
-        </div>
-        }
-      </div>
-      }
-      }
-      <div class="mobile-menu-controls">
-        <div class="text-size-control" role="group" aria-label="Text size">
-          @for (size of textSizes; track size; let index = $index) {
-          <button type="button" [class.selected]="textSize() === size" [attr.aria-pressed]="textSize() === size"
-            [attr.aria-label]="size === 'small' ? 'Smaller text' : size === 'large' ? 'Larger text' : 'Default text size'"
-            (click)="setTextSize(size)">
-            {{ index === 0 ? 'A−' : index === 1 ? 'A' : 'A+' }}
+      <div
+        class="mobile-navigation"
+        id="mobile-navigation"
+        role="dialog"
+        aria-modal="true"
+        [attr.aria-label]="'a11y.mobileNavigation' | translate"
+        cdkTrapFocus
+        [cdkTrapFocusAutoCapture]="true"
+        (keydown.escape)="closeMenu()">
+        <div class="mobile-menu-heading">
+          <span>{{ 'a11y.mobileExplore' | translate }}</span>
+          <button
+            #mobileClose
+            type="button"
+            [attr.aria-label]="'a11y.closeNavigation' | translate"
+            (click)="closeMenu()">
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
           </button>
-          }
         </div>
-        <button class="theme-toggle" type="button" (click)="onToggleDarkMode()">
-          <span aria-hidden="true">{{ darkMode() ? '☀' : '☾' }}</span>
-        </button>
-        <a class="btn-primary" routerLink="/contact" (click)="closeMenu()">Contact us</a>
+        @for (item of menuItems; track item.path) {
+          @if (!item.children) {
+            <a
+              class="mobile-nav-link"
+              [routerLink]="item.path"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="item.path === '/' ? { exact: true } : { exact: false }"
+              ariaCurrentWhenActive="page"
+              (click)="closeMenu()">
+              {{ item.labelKey | translate }}
+            </a>
+          } @else {
+            <div class="mobile-services">
+              <button
+                class="mobile-service-toggle"
+                type="button"
+                [attr.aria-expanded]="servicesMenuOpen()"
+                aria-controls="mobile-services-menu"
+                (click)="toggleServicesMenu()">
+                <span>{{ item.labelKey | translate }}</span>
+                <svg aria-hidden="true" focusable="false" viewBox="0 0 20 20" fill="none">
+                  <path d="m5 7.5 5 5 5-5" />
+                </svg>
+              </button>
+              @if (servicesMenuOpen()) {
+                <div class="mobile-service-links" id="mobile-services-menu">
+                  @for (child of item.children; track child.path) {
+                    <a
+                      [routerLink]="child.path"
+                      routerLinkActive="is-active"
+                      ariaCurrentWhenActive="page"
+                      (click)="closeMenu()">
+                      {{ child.labelKey | translate }}
+                    </a>
+                  }
+                </div>
+              }
+            </div>
+          }
+        }
+        <div class="mobile-menu-controls">
+          <div class="text-size-control" role="group" [attr.aria-label]="'a11y.textSizeGroup' | translate">
+            @for (size of textSizes; track size; let index = $index) {
+              <button
+                type="button"
+                [class.selected]="textSize() === size"
+                [attr.aria-pressed]="textSize() === size"
+                [attr.aria-label]="textSizeAriaLabelKey(size) | translate"
+                (click)="setTextSize(size)">
+                <span aria-hidden="true">{{ textSizeSymbol(index) }}</span>
+              </button>
+            }
+          </div>
+          <button
+            class="theme-toggle"
+            type="button"
+            [attr.aria-label]="(darkMode() ? 'a11y.switchToLight' : 'a11y.switchToDark') | translate"
+            (click)="onToggleDarkMode()">
+            <span aria-hidden="true">{{ darkMode() ? '☀' : '☾' }}</span>
+          </button>
+          <a class="btn-primary" routerLink="/contact" (click)="closeMenu()">
+            {{ 'a11y.contactUs' | translate }}
+          </a>
+        </div>
       </div>
-    </div>
     }
   </nav>
 

@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.service-anchor {
+  scroll-margin-top: 6rem;
+}
+
+.service-lists {
+  margin-top: 1.25rem;
+}
+
+.service-list-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.85rem;
+  color: var(--heading-color);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.service-list-heading i {
+  color: var(--accent-saffron-strong);
+}
+
+.service-more {
+  margin-top: 1rem;
+}
+
+.service-contact-links {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.service-contact-links .quick-link {
+  gap: 0.65rem;
+}
+
+.service-contact-links i {
+  color: var(--accent-saffron-strong);
+}

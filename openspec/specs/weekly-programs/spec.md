@@ -14,6 +14,26 @@ The system SHALL render `WeeklyProgramsComponent` (`src/app/pages/weekly-program
 - **WHEN** a user navigates to `/services/weekly-programs`
 - **THEN** the page displays program schedules, curriculum/grade details, and links to `/contact` and `mailto:ssricva@gmail.com`
 
+### Requirement: Settings-Driven Localized Weekly Programs
+
+The system SHALL render Weekly Programs hero/cards/notices/CTAs via locale keys, schedules from `AppSettingsService.schedules()`, volunteer coordinator contact from `AppSettingsService.volunteer()`, and general contact links/emails from `ContactInfoService`, using shared primitives, localized accessible labels, `aria-hidden` decorative icons, and clean heading hierarchy.
+
+#### Scenario: Programs render from settings without data bugs
+- **WHEN** a visitor opens `/services/weekly-programs`
+- **THEN** Sunday Deewan/Gurmat Music/Khalsa School schedules come from settings (consistent timings), the Khalsa School volunteer email displays the actual configured address without `sssricva` typo, all 41 decorative icons are `aria-hidden="true"`, headings/ARIA/notices/CTA labels are localized, and component CSS contains no duplicated global `.heading-2`, local unused `.list-item`, or raw color utilities
+
+#### Scenario: Settings resolve after initial render
+- **WHEN** `AppSettingsService` resolves after `WeeklyProgramsComponent` initializes
+- **THEN** signals update the rendered schedule/volunteer/contact details reactively without reloading
+
+### Requirement: Weekly Program Time Separators Use Hyphens
+
+The system SHALL separate weekly program schedule times from their labels with a standard hyphen dash (`-`) instead of an em dash.
+
+#### Scenario: Weekly program schedules render
+- **WHEN** the weekly program schedule lists render
+- **THEN** each time/label pair is displayed as `{{time}} - {{label}}` with no em dash
+
 ## Gaps & Issues Found
 
 ### ADA / WCAG 2.1 AA Gaps
@@ -33,6 +53,6 @@ The system SHALL render `WeeklyProgramsComponent` (`src/app/pages/weekly-program
 - `src/app/pages/weekly-programs/weekly-programs.component.html:1-315`: All hero copy, `aria-label`, card titles, schedule descriptions, grade levels, curriculum points, notice text, and CTA labels are hardcoded English.
 
 ### Loading / Empty / Error States & Bugs
-- `src/app/pages/weekly-programs/weekly-programs.component.html:188-190`: **Display typo bug** — `<a href="mailto:ssricva@gmail.com">sssricva&commat;gmail.com</a>` displays three `s`'s (`sssricva@gmail.com`) while linking to `ssricva@gmail.com`.
-- `src/app/pages/weekly-programs/weekly-programs.component.html:90,98,102`: **Schedule inconsistency** — Lists Khalsa School `Class Time: 11:00 AM - 12:00 PM` alongside `Assembly & Announcements: 12:45 PM` (after class ends).
+- `src/app/pages/weekly-programs/weekly-programs.component.html:188-190`: **Display typo bug** - `<a href="mailto:ssricva@gmail.com">sssricva&commat;gmail.com</a>` displays three `s`'s (`sssricva@gmail.com`) while linking to `ssricva@gmail.com`.
+- `src/app/pages/weekly-programs/weekly-programs.component.html:90,98,102`: **Schedule inconsistency** - Lists Khalsa School `Class Time: 11:00 AM - 12:00 PM` alongside `Assembly & Announcements: 12:45 PM` (after class ends).
 - `src/app/pages/weekly-programs/weekly-programs.component.ts:1,9` & `.css:13-16`: Unused `CommonModule` import and unused `.list-item` CSS rule.

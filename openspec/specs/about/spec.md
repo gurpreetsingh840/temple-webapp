@@ -14,6 +14,14 @@ The system SHALL render `AboutComponent` (`src/app/pages/about/about.component.t
 - **WHEN** a user navigates to `/about`
 - **THEN** the page displays the hero title `"About Us"`, the four informational cards with two-column feature/guideline lists, and active social links from `SocialLinksComponent`
 
+### Requirement: Accessible Localized About Content
+
+The system SHALL render About page hero/card copy, list headings/items, and ARIA labels via locale keys with temple name from settings, using semantic shared card/gradient/list primitives and `aria-hidden="true"` on all decorative icons/SVGs.
+
+#### Scenario: About page renders settings-driven localized content
+- **WHEN** a visitor opens `/about`
+- **THEN** the hero description/section label use `AppSettingsService` temple identity and locale keys, four cards use shared `.page-card`/`.card-gradient-header`/`.feature-list` primitives, all 26 FontAwesome icons and inline SVGs are `aria-hidden="true"`, and no hardcoded English copy, raw Tailwind colors, or duplicated `.card-list-container h3` style remains
+
 ## Gaps & Issues Found
 
 ### ADA / WCAG 2.1 AA Gaps

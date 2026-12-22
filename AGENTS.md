@@ -22,11 +22,11 @@ Every change touching `src/` or `public/assets/` MUST comply with [`openspec/arc
    - WCAG AA contrast in both light and dark themes, `>= 44×44px` interactive targets, `aria-hidden="true"` on decorative icons/SVGs, descriptive links (`target="_blank"` announces new tab), `role="status"`/`aria-live` for dynamic states, and `prefers-reduced-motion` support.
 2. **Common Styles (`src/styles/`)**:
    - Put design tokens, theme variables, and reusable component primitives in `src/styles/`.
-   - Component CSS (`*.component.css`) is for **layout only** — no hardcoded hex/rgb colors, no duplicated card/button/heading rules, and no unmapped Tailwind dark-mode color classes.
+   - Component CSS (`*.component.css`) is for **layout only** - no hardcoded hex/rgb colors, no duplicated card/button/heading rules, and no unmapped Tailwind dark-mode color classes.
 3. **Settings-Driven Content (`AppSettingsService`)**:
    - All temple identity, address/phone/email, sevadars directory, weekly hours/timings, social/donation links, banner config, and feature flags MUST come from `AppSettingsService` (backend-swappable via `SettingsDataSource`).
 4. **Server-Ready i18n (`LocaleService`)**:
-   - All user-facing strings — including copy, navigation labels, button text, form labels/errors, `aria-label`s, page titles, loading/empty/error states, and locale-aware dates — MUST be resolved via async locale keys (`LocaleService` / `TranslatePipe`).
+   - All user-facing strings - including copy, navigation labels, button text, form labels/errors, `aria-label`s, page titles, loading/empty/error states, and locale-aware dates - MUST be resolved via async locale keys (`LocaleService` / `TranslatePipe`).
 
 ## 3. Baseline Verification
 

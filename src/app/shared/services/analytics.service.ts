@@ -3,76 +3,89 @@ import { Analytics, getAnalytics, logEvent } from 'firebase/analytics';
 import { AnalyticsEvent } from '../enums/analytics-events.enum';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root',
 })
 export class AnalyticsService {
-    private analytics: Analytics | null = null;
+  private analytics: Analytics | null = null;
 
-    // Initialize Firebase Analytics
-    private getAnalyticsInstance(): Analytics | null {
-        if (this.analytics) {
-            return this.analytics;
-        }
-
-        try {
-            this.analytics = getAnalytics();
-            return this.analytics;
-        } catch (error) {
-            if (isDevMode()) {
-                console.warn('Firebase Analytics not initialized:', error);
-            }
-            return null;
-        }
+  /** Initialize Firebase Analytics lazily. */
+  private getAnalyticsInstance(): Analytics | null {
+    if (this.analytics) {
+      return this.analytics;
     }
 
-    /**
-    * Track page views in Firebase Analytics.
-    * @param pageName - The name of the page being viewed.
-    */
-    trackPageView(pageName: string, title?: string) {
-        const analytics = this.getAnalyticsInstance();
-        if (!analytics) {
+    try {
+      this.analytics = getAnalytics();
+      return this.analytics;
+    } catch (error) {
+      if (isDevMode()) {
+        console.warn('Firebase Analytics not initialized:', error);
+      }
+      return null;
+    }
+  }
 
-            return;
-        }
-        logEvent(analytics, AnalyticsEvent.PAGE_VIEW, { page_name: pageName, page_title: title });
-
-        if (isDevMode()) {
-            console.log(`Page view tracked: ${pageName} - ${title}`);
-        }
+  /**
+   * Track page views in Firebase Analytics.
+   * @param pageName - The name of the page being viewed.
+   */
+  trackPageView(pageName: string, title?: string): void {
+    const analytics = this.getAnalyticsInstance();
+    if (!analytics) {
+      return;
     }
 
-    /**
-     * Track custom events in Firebase Analytics.
-     * @param eventName - The name of the event.
-     * @param params - Optional parameters related to the event.
-     */
-    trackEvent(eventName: string, params?: Record<string, any>) {
-        const analytics = this.getAnalyticsInstance();
-        if (!analytics) {
-            return;
-        }
-        logEvent(analytics, eventName, params);
+    try {
+      logEvent(analytics, AnalyticsEvent.PAGE_VIEW, {
+        page_name: pageName,
+        page_title: title,
+      });
+    } catch (error) {
+      if (isDevMode()) {
+        console.warn('Page view could not be tracked:', error);
+      }
+    }
+  }
 
-        if (isDevMode()) {
-            console.log(`Event tracked: ${eventName}`, params);
-        }
+  /**
+   * Track custom events in Firebase Analytics.
+   * @param eventName - The name of the event.
+   * @param params - Optional parameters related to the event.
+   */
+  trackEvent(eventName: string, params?: Record<string, unknown>): void {
+    const analytics = this.getAnalyticsInstance();
+    if (!analytics) {
+      return;
     }
 
-    /**
-     * Track errors in Firebase Analytics.
-     * @param error - The error message to track.
-     * @param context - Optional context to include with the error.
-     */
-    trackError(error: string, context?: Record<string, any>) {
-        const analytics = this.getAnalyticsInstance();
-        if (!analytics) {
-            return;
-        }
-        logEvent(analytics, AnalyticsEvent.EXCEPTION, {
-            description: error,
-            fatal: true,
-            ...context
-        });
+    try {
+      logEvent(analytics, eventName, params);
+    } catch (error) {
+      if (isDevMode()) {
+        console.warn(`Event "${eventName}" could not be tracked:`, error);
+      }
     }
+  }
+
+  /**
+   * Track errors in Firebase Analytics.
+   * @param error - The error message to track.
+   * @param context - Optional context to include with the error.
+   */
+  trackError(error: string, context?: Record<string, unknown>): void {
+    const analytics = this.getAnalyticsInstance();
+    if (!analytics) {
+      return;
+    }
+
+    try {
+      logEvent(analytics, AnalyticsEvent.EXCEPTION, {
+        description: error,
+        fatal: true,
+        ...context,
+      });
+    } catch {
+      // Swallow analytics failures so error reporting never recurses.
+    }
+  }
 }

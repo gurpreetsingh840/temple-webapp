@@ -1,230 +1,196 @@
-<app-page-hero title="About Our Gurudwara Sahib"
-    description="Welcome to Gurudwara Singh Sabha Richmond - a place of worship, learning, and community service."
-    icon="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+<app-page-hero
+  [title]="'about.heroTitle' | translate"
+  [description]="'about.heroDescription' | translate: { temple: settings.temple().name }"
+  eyebrowKey="about.sectionLabel"
+  icon="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
 
-<section class="page-container" aria-label="About Gurudwara Singh Sabha Richmond">
-    <div class="max-w-7xl mx-auto">
-        <!-- What is Gurudwara -->
-        <div class="card mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-            <div class="card-gradient p-6 flex items-center">
-                <div class="icon-circle bg-gray-100/10">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white/90" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-                    </svg>
-                </div>
-                <h2 class="heading-2 text-white">What is Gurudwara Sahib?</h2>
-            </div>
-            <div class="p-6">
-                <div class="prose dark:prose-invert max-w-none">
-                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
-                        Gurudwara (the door or the gateway to the Guru) is the Sikh place of worship and center of the
-                        Sikh community. The word 'Gurudwara' is composed of two words: 'Guru' (spiritual guide) and
-                        'dwara' (gateway or seat), together meaning 'the gateway to the Guru.'
-                    </p>
-                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-4">
-                        In every Gurudwara, the Guru Granth Sahib (the holy scripture and eternal Guru of the Sikhs) is
-                        placed on a high palanquin under a canopy in the middle of one end of the main hall. The
-                        congregation sits on the floor as a sign of equality, regardless of social status or position.
-                    </p>
-                    <div class="mt-6 grid sm:grid-cols-2 gap-4">
-                        <div class="card-list-container">
-                            <h3 class="text-lg font-semibold mb-3 text-gray-800 dark:text-white flex items-center">
-                                <i class="fa-solid fa-building-columns text-orange-600 dark:text-orange-400 mr-2"></i>
-                                Key Features
-                            </h3>
-                            <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                                <li class="flex items-center">
-                                    <i
-                                        class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                    Nishan Sahib (Sikh flag) at entrance
-                                </li>
-                                <li class="flex items-center">
-                                    <i
-                                        class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                    Darbar Sahib (main prayer hall)
-                                </li>
-                                <li class="flex items-center">
-                                    <i
-                                        class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                    Langar Hall (community kitchen)
-                                </li>
-                            </ul>
-                        </div>
-
-                        <div class="card-list-container">
-                            <h3 class="text-lg font-semibold mb-3 text-gray-800 dark:text-white flex items-center">
-                                <i class="fa-solid fa-hand-holding-heart text-orange-600 dark:text-orange-400 mr-2"></i>
-                                Core Values
-                            </h3>
-                            <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                                <li class="flex items-center">
-                                    <i
-                                        class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                    Equality of all people
-                                </li>
-                                <li class="flex items-center">
-                                    <i
-                                        class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                    Service to humanity
-                                </li>
-                                <li class="flex items-center">
-                                    <i
-                                        class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                    Universal brotherhood
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                    <p class="text-gray-600 dark:text-gray-300 leading-relaxed mt-6">
-                        The Gurudwara serves multiple purposes: it's a place of worship, a community center, a school for
-                        children to learn Sikh history and philosophy, and a place where free meals (langar) are served
-                        to all visitors regardless of their faith, background, or status. It embodies the core Sikh
-                        principles of equality, community service, and spiritual growth.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Core Functions -->
-        <div class="card mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-            <div class="card-gradient p-6 flex items-center">
-                <div class="icon-circle bg-gray-100/10">
-                    <i class="fa-solid fa-hands-holding-circle text-white/90 text-xl"></i>
-                </div>
-                <h2 class="heading-2 text-white">Core Functions</h2>
-            </div>
-            <div class="p-6">
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div class="card-list-container">
-                        <h3 class="text-lg font-semibold mb-3 text-gray-800 dark:text-white flex items-center">
-                            <i class="fa-solid fa-heart text-orange-600 dark:text-orange-400 mr-2"></i>
-                            Spiritual Center
-                        </h3>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Daily Prayers & Kirtan
-                            </li>
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Religious Ceremonies
-                            </li>
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Spiritual Guidance
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="card-list-container">
-                        <h3 class="text-lg font-semibold mb-3 text-gray-800 dark:text-white flex items-center">
-                            <i class="fa-solid fa-users text-orange-600 dark:text-orange-400 mr-2"></i>
-                            Community Hub
-                        </h3>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Cultural Programs
-                            </li>
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Educational Activities
-                            </li>
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Community Support
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Visiting Guidelines -->
-        <div class="card mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-            <div class="card-gradient p-6 flex items-center">
-                <div class="icon-circle bg-gray-100/10">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white/90" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-                    </svg>
-                </div>
-                <h2 class="heading-2 text-white">Visiting Guidelines</h2>
-            </div>
-            <div class="p-6">
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <div class="card-list-container">
-                        <h3 class="text-lg font-semibold mb-3 text-gray-800 dark:text-white flex items-center">
-                            <i class="fa-solid fa-circle-info text-orange-600 dark:text-orange-400 mr-2"></i>
-                            Basic Protocol
-                        </h3>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Remove shoes before entering
-                            </li>
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Cover head with provided scarves
-                            </li>
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Wash hands before entering
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="card-list-container">
-                        <h3 class="text-lg font-semibold mb-3 text-gray-800 dark:text-white flex items-center">
-                            <i class="fa-solid fa-ban text-orange-600 dark:text-orange-400 mr-2"></i>
-                            Important Notes
-                        </h3>
-                        <ul class="space-y-2 text-gray-600 dark:text-gray-300">
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                No tobacco or alcohol
-                            </li>
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Maintain silence in hall
-                            </li>
-                            <li class="flex items-center">
-                                <i
-                                    class="fa-solid fa-circle-check text-orange-600 dark:text-orange-400 mr-2 text-sm"></i>
-                                Show respect to Guru Granth Sahib
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section
+  class="page-container about-page"
+  [attr.aria-label]="'about.sectionLabel' | translate: { temple: settings.temple().name }">
+  <article class="page-card about-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        </svg>
+      </span>
+      <h2 class="heading-2">{{ 'about.whatIsTitle' | translate }}</h2>
     </div>
-    <div class="max-w-7xl mx-auto">
-        <!-- Social Links -->
-        <div class="card mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-            <div class="card-gradient p-6 flex items-center">
-                <div class="icon-circle bg-gray-100/10">
-                    <i class="fa-solid fa-share text-white/90 text-2xl"></i>
-                </div>
-                <h2 class="heading-2 text-white">Connect With Us</h2>
-            </div>
-            <div class="p-6">
-                <app-social-links location="about_page"></app-social-links>
-            </div>
+    <div class="card-body about-prose">
+      <p class="text-body">{{ 'about.whatIsP1' | translate }}</p>
+      <p class="text-body">{{ 'about.whatIsP2' | translate }}</p>
+      <div class="grid-2-cols about-feature-grid">
+        <div class="card-list-container">
+          <h3 class="about-subheading">
+            <i class="fa-solid fa-building-columns" aria-hidden="true"></i>
+            {{ 'about.keyFeaturesTitle' | translate }}
+          </h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.keyFeatures.nishan' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.keyFeatures.darbar' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.keyFeatures.langar' | translate }}</span>
+            </li>
+          </ul>
         </div>
+
+        <div class="card-list-container">
+          <h3 class="about-subheading">
+            <i class="fa-solid fa-hand-holding-heart" aria-hidden="true"></i>
+            {{ 'about.coreValuesTitle' | translate }}
+          </h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.coreValues.equality' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.coreValues.service' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.coreValues.brotherhood' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="text-body">{{ 'about.whatIsP3' | translate }}</p>
     </div>
+  </article>
+
+  <article class="page-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
+        <i class="fa-solid fa-hands-holding-circle" aria-hidden="true"></i>
+      </span>
+      <h2 class="heading-2">{{ 'about.coreFunctionsTitle' | translate }}</h2>
+    </div>
+    <div class="card-body">
+      <div class="grid-2-cols">
+        <div class="card-list-container">
+          <h3 class="about-subheading">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            {{ 'about.spiritualTitle' | translate }}
+          </h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.spiritual.prayers' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.spiritual.ceremonies' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.spiritual.guidance' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-list-container">
+          <h3 class="about-subheading">
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            {{ 'about.communityTitle' | translate }}
+          </h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.community.cultural' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.community.education' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.community.support' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="page-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+      </span>
+      <h2 class="heading-2">{{ 'about.visitingTitle' | translate }}</h2>
+    </div>
+    <div class="card-body">
+      <div class="grid-2-cols">
+        <div class="card-list-container">
+          <h3 class="about-subheading">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            {{ 'about.protocolTitle' | translate }}
+          </h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.protocol.shoes' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.protocol.head' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.protocol.hands' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="card-list-container">
+          <h3 class="about-subheading">
+            <i class="fa-solid fa-ban" aria-hidden="true"></i>
+            {{ 'about.notesTitle' | translate }}
+          </h3>
+          <ul class="feature-list">
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.notes.substances' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.notes.silence' | translate }}</span>
+            </li>
+            <li class="feature-item">
+              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+              <span>{{ 'about.notes.respect' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="page-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
+        <i class="fa-solid fa-share" aria-hidden="true"></i>
+      </span>
+      <h2 class="heading-2">{{ 'about.connectTitle' | translate }}</h2>
+    </div>
+    <div class="card-body">
+      <app-social-links location="about_page" />
+    </div>
+  </article>
 </section>

@@ -1,12 +1,13 @@
 {
-    "banners": [
-        {
-            "id": "spring-2024",
-            "type": "info",
-            "message": "Join us for Vaisakhi celebrations this April!",
-            "link": "/events",
-            "startDate": "2024-03-15",
-            "endDate": "2024-04-30"
-        }
-    ]
+  "banners": [
+    {
+      "id": "winter-programs-2026",
+      "type": "info",
+      "message": "Join us for winter programs and Gurpurab celebrations through January.",
+      "messageKey": "banner.messages.winterPrograms",
+      "link": "/events",
+      "startDate": "2026-12-01T00:00:00",
+      "endDate": "2027-01-31T23:59:59"
+    }
+  ]
 }

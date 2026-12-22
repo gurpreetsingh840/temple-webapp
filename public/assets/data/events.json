@@ -10,7 +10,7 @@
       "id": 2,
       "name": "Jyoti jyot Gurpurab Sri Guru Harirai ji, Gurgaddi Gurpurab Sri Guru Harikrishan ji, Janamdin Mata Sahib Kaur ji (18 Katak 558)",
       "date": "2026-11-03",
-      "desc": "Jyoti jyot Gurpurab Sri Guru Harirai ji, Gurgaddi Gurpurab Sri Guru Harikrishan ji, Janamdin Mata Sahib Kaur ji (18 Katak 558) - Celebrates the birth anniversary of a Sikh saint, martyr, or historic figure."
+      "desc": "Marks the Jyoti Jyot Gurpurab of Sri Guru Harirai Ji, the Gurgaddi Gurpurab of Sri Guru Harikrishan Ji, and the Janamdin of Mata Sahib Kaur Ji."
     },
     {
       "id": 3,
@@ -28,7 +28,7 @@
       "id": 5,
       "name": "Gurgaddi Gurpurab Sri Guru Granth Sahib ji (26 Katak 558)",
       "date": "2026-11-11",
-      "desc": "Gurgaddi Gurpurab Sri Guru Granth Sahib ji (26 Katak 558) - Commemorates the accession anniversary of a Sikh Guru."
+      "desc": "Commemorates the Gurgaddi Gurpurab of Sri Guru Granth Sahib Ji, honored as the eternal Guru."
     },
     {
       "id": 6,
@@ -40,7 +40,7 @@
       "id": 7,
       "name": "Shaheedi Diwas Baba Deep Singh ji, SGPC Foundation Day (30 Katak 558)",
       "date": "2026-11-15",
-      "desc": "Shaheedi Diwas Baba Deep Singh ji, SGPC Foundation Day (30 Katak 558) - Commemorates a Sikh martyrdom or sacrifice remembered in Sikh history."
+      "desc": "Remembers the shaheedi of Baba Deep Singh Ji and the foundation of the Shiromani Gurdwara Parbandhak Committee."
     },
     {
       "id": 8,
@@ -52,25 +52,25 @@
       "id": 9,
       "name": "Dashmi, Janamdin Bhagat Namdev ji (05 Maghar 558)",
       "date": "2026-11-20",
-      "desc": "Dashmi, Janamdin Bhagat Namdev ji (05 Maghar 558) - The tenth day of the lunar fortnight in the Sikh calendar, observed with reverence and prayer."
+      "desc": "Observes Dashmi and the Janamdin of Bhagat Namdev Ji, whose hymns are included in Guru Granth Sahib Ji."
     },
     {
       "id": 10,
       "name": "Puranmashi, Prakash Gurpurab Sri Guru Nanak Dev ji, Gurgaddi Gurpurab Sri Guru Nanak Dev ji (09 Maghar 558)",
       "date": "2026-11-24",
-      "desc": "Puranmashi, Prakash Gurpurab Sri Guru Nanak Dev ji, Gurgaddi Gurpurab Sri Guru Nanak Dev ji (09 Maghar 558) - The full moon day in the Sikh lunar calendar, observed as a time of spiritual reflection and remembrance."
+      "desc": "Observes Puranmashi and the Prakash and Gurgaddi Gurpurabs of Sri Guru Nanak Dev Ji."
     },
     {
       "id": 11,
       "name": "Akal Chalana Bhai Mardana ji (13 Maghar 558)",
       "date": "2026-11-28",
-      "desc": "Akal Chalana Bhai Mardana ji (13 Maghar 558) - Observed in Sikh tradition with cultural and spiritual significance."
+      "desc": "Remembers the Akal Chalana of Bhai Mardana Ji, Guru Nanak Dev Ji's lifelong companion."
     },
     {
       "id": 12,
       "name": "Janamdin Sahibzada Zorawar Singh ji (15 Maghar 558)",
       "date": "2026-11-30",
-      "desc": "Janamdin Sahibzada Zorawar Singh ji (15 Maghar 558) - Celebrates the birth anniversary of a Sikh saint, martyr, or historic figure."
+      "desc": "Celebrates the Janamdin of Sahibzada Zorawar Singh Ji."
     },
     {
       "id": 13,
@@ -88,7 +88,7 @@
       "id": 15,
       "name": "Gurgaddi Gurpurab Sri Guru Gobind Singh ji (27 Maghar 558)",
       "date": "2026-12-12",
-      "desc": "Gurgaddi Gurpurab Sri Guru Gobind Singh ji (27 Maghar 558) - Commemorates the accession anniversary of a Sikh Guru."
+      "desc": "Commemorates the Gurgaddi Gurpurab of Sri Guru Gobind Singh Ji."
     },
     {
       "id": 16,
@@ -100,7 +100,7 @@
       "id": 17,
       "name": "Panchami, Shaheedi Gurpurab Sri Guru Teg Bahadur ji, Janamdin Sahibzada Fateh Singh ji, Shiromani Akali Dal Foundation day (29 Maghar 558)",
       "date": "2026-12-14",
-      "desc": "Panchami, Shaheedi Gurpurab Sri Guru Teg Bahadur ji, Janamdin Sahibzada Fateh Singh ji, Shiromani Akali Dal Foundation day (29 Maghar 558) - The fifth day of the lunar fortnight in the Sikh calendar, observed with remembrance and community prayer."
+      "desc": "Observes Panchami, the Shaheedi Gurpurab of Sri Guru Teg Bahadur Ji, and the Janamdin of Sahibzada Fateh Singh Ji."
     },
     {
       "id": 18,
@@ -112,7 +112,7 @@
       "id": 19,
       "name": "Sees Sanskar Divas Sri Guru Teg Bahadur ji (03 Poh 558)",
       "date": "2026-12-18",
-      "desc": "Sees Sanskar Divas Sri Guru Teg Bahadur ji (03 Poh 558) - Observed in Sikh tradition with cultural and spiritual significance."
+      "desc": "Observes Sees Sanskar Divas of Sri Guru Teg Bahadur Ji."
     },
     {
       "id": 20,
@@ -124,37 +124,37 @@
       "id": 21,
       "name": "Leaving Fort Sri Anandgarh Sahib (06 Poh 558)",
       "date": "2026-12-21",
-      "desc": "Leaving Fort Sri Anandgarh Sahib (06 Poh 558) - Commemorates the historic departure from Fort Sri Anandgarh Sahib during the Sikh struggles of the 18th century."
+      "desc": "Commemorates the departure from Fort Sri Anandgarh Sahib during the Sikh struggle."
     },
     {
       "id": 22,
       "name": "Family Separation (Sarsa Nangal), Shaheedi Diwas Baba Jivan Singh ji (Bhai Jaita ji) (07 Poh 558)",
       "date": "2026-12-22",
-      "desc": "Family Separation (Sarsa Nangal), Shaheedi Diwas Baba Jivan Singh ji (Bhai Jaita ji) (07 Poh 558) - Commemorates a Sikh martyrdom or sacrifice remembered in Sikh history."
+      "desc": "Remembers the family separation at Sarsa Nangal and the shaheedi of Baba Jivan Singh Ji (Bhai Jaita Ji)."
     },
     {
       "id": 23,
       "name": "Puranmashi, Shaheedi Diwas Wadde Sahibzade (Chamkaur Sahib) (08 Poh 558)",
       "date": "2026-12-23",
-      "desc": "Puranmashi, Shaheedi Diwas Wadde Sahibzade (Chamkaur Sahib) (08 Poh 558) - The full moon day in the Sikh lunar calendar, observed as a time of spiritual reflection and remembrance."
+      "desc": "Observes Puranmashi and the shaheedi of the elder Sahibzade at Chamkaur Sahib."
     },
     {
       "id": 24,
       "name": "Shaheedi Diwas Bhai Sangat Singh ji (09 Poh 558)",
       "date": "2026-12-24",
-      "desc": "Shaheedi Diwas Bhai Sangat Singh ji (09 Poh 558) - Commemorates a Sikh martyrdom or sacrifice remembered in Sikh history."
+      "desc": "Remembers the shaheedi of Bhai Sangat Singh Ji."
     },
     {
       "id": 25,
       "name": "Shaheedi Diwas Chhote Sahibzade and Mata Gujari ji (13 Poh 558)",
       "date": "2026-12-28",
-      "desc": "Shaheedi Diwas Chhote Sahibzade and Mata Gujari ji (13 Poh 558) - Commemorates a Sikh martyrdom or sacrifice remembered in Sikh history."
+      "desc": "Remembers the shaheedi of the younger Sahibzade and Mata Gujari Ji."
     },
     {
       "id": 26,
       "name": "Shaheedi Diwas Bhai Kehar Singh Bhai Satwant Singh (22 Poh 558)",
       "date": "2027-01-06",
-      "desc": "Shaheedi Diwas Bhai Kehar Singh Bhai Satwant Singh (22 Poh 558) - Commemorates a Sikh martyrdom or sacrifice remembered in Sikh history."
+      "desc": "Remembers the shaheedi of Bhai Kehar Singh and Bhai Satwant Singh."
     },
     {
       "id": 27,
@@ -172,13 +172,13 @@
       "id": 29,
       "name": "Prakash Gurpurab Sri Guru Gobind Singh ji (02 Magh 558)",
       "date": "2027-01-15",
-      "desc": "Prakash Gurpurab Sri Guru Gobind Singh ji (02 Magh 558) - Celebrates the birth anniversary of a Sikh Guru or saint."
+      "desc": "Celebrates the Prakash Gurpurab of Sri Guru Gobind Singh Ji."
     },
     {
       "id": 30,
       "name": "Chabiyan Da Morcha (Amritsar) (07 Magh 558)",
       "date": "2027-01-20",
-      "desc": "Chabiyan Da Morcha (Amritsar) (07 Magh 558) - Marks a historic protest or festival commemorating Sikh struggle, sacrifice, or sacred memory."
+      "desc": "Marks Chabiyan Da Morcha, a historic Sikh struggle for the release of imprisoned Sikhs."
     },
     {
       "id": 31,
@@ -190,7 +190,7 @@
       "id": 32,
       "name": "Janamdin Baba Deep Singh ji (14 Magh 558)",
       "date": "2027-01-27",
-      "desc": "Janamdin Baba Deep Singh ji (14 Magh 558) - Celebrates the birth anniversary of a Sikh saint, martyr, or historic figure."
+      "desc": "Celebrates the Janamdin of Baba Deep Singh Ji."
     },
     {
       "id": 33,
@@ -202,19 +202,19 @@
       "id": 34,
       "name": "Wadda Ghallughara Kup Rohira (Sangrur) (27 Magh 558)",
       "date": "2027-02-09",
-      "desc": "Wadda Ghallughara Kup Rohira (Sangrur) (27 Magh 558) - Commemorates a tragic historic event in Sikh history and honors those who sacrificed their lives."
+      "desc": "Commemorates the Wadda Ghallughara at Kup Rohira and honors those who sacrificed their lives."
     },
     {
       "id": 35,
       "name": "Basant Panchami, Marriage Day : Sri Guru Gobind Singh ji (Guru ka Lahore) (29 Magh 558)",
       "date": "2027-02-11",
-      "desc": "Basant Panchami, Marriage Day : Sri Guru Gobind Singh ji (Guru ka Lahore) (29 Magh 558)"
+      "desc": "Observes Basant Panchami and the marriage day of Sri Guru Gobind Singh Ji."
     },
     {
       "id": 36,
       "name": "Janamdin Sahibzada Ajit Singh ji (30 Magh 558)",
       "date": "2027-02-12",
-      "desc": "Janamdin Sahibzada Ajit Singh ji (30 Magh 558) - Celebrates the birth anniversary of a Sikh saint, martyr, or historic figure."
+      "desc": "Celebrates the Janamdin of Sahibzada Ajit Singh Ji."
     },
     {
       "id": 37,
@@ -226,7 +226,7 @@
       "id": 38,
       "name": "Puranmashi, Janamdin Bhagat Ravidas ji (08 Phagun 558)",
       "date": "2027-02-20",
-      "desc": "Puranmashi, Janamdin Bhagat Ravidas ji (08 Phagun 558) - The full moon day in the Sikh lunar calendar, observed as a time of spiritual reflection and remembrance."
+      "desc": "Observes Puranmashi and the Janamdin of Bhagat Ravidas Ji."
     },
     {
       "id": 39,
@@ -238,7 +238,7 @@
       "id": 40,
       "name": "Prakash Gurpurab Sri Guru Harirai Sahib ji (17 Phagun 558)",
       "date": "2027-03-01",
-      "desc": "Prakash Gurpurab Sri Guru Harirai Sahib ji (17 Phagun 558) - Celebrates the birth anniversary of a Sikh Guru or saint."
+      "desc": "Celebrates the Prakash Gurpurab of Sri Guru Harirai Sahib Ji."
     },
     {
       "id": 41,
@@ -250,7 +250,7 @@
       "id": 42,
       "name": "Sangrand (Chet), Nanakshahi Punjabi New Year 559 (01 Chet 559)",
       "date": "2027-03-15",
-      "desc": "Sangrand (Chet), Nanakshahi Punjabi New Year 559 (01 Chet 559)"
+      "desc": "Marks Sangrand (Chet) and the Nanakshahi Punjabi New Year 559."
     }
   ]
 }

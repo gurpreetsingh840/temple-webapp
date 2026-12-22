@@ -6,22 +6,25 @@
   gap: clamp(0.75rem, 2vw, 2rem);
 }
 
-.social-links > a {
+.social-link {
   display: inline-flex;
   min-width: 44px;
   min-height: 44px;
   align-items: center;
   justify-content: center;
+  border-radius: 50%;
+  color: var(--social-link-color);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
-.social-links .fab {
+.social-link:hover,
+.social-link:focus-visible {
+  background: var(--social-link-hover-bg);
+  color: var(--social-link-hover-color);
+}
+
+.social-icon {
   font-size: clamp(1.75rem, 5vw, 3rem);
-}
-
-.fab {
-  transition: color 0.2s ease-in-out;
-}
-
-i {
-  cursor: pointer;
 }

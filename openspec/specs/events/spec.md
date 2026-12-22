@@ -8,27 +8,79 @@ Displays the temple events calendar at `/events`, grouping events from `public/a
 
 ### Requirement: Three-Month Event Loading and Grouping
 
-The system SHALL fetch `assets/data/events.json` via `EventsService.getGroupedEvents()`, filter events within the three-month window (`prevMonth`, `currentMonth`, `nextMonth`) matching `currentYear`, group them chronologically by month name, and render `<app-page-loader>` while loading or an error banner if loading fails.
+The system SHALL fetch `assets/data/events.json` via `EventsService.getGroupedEvents()`, filter events within the rolling three-month window (`prevMonth`, `currentMonth`, `nextMonth`) using full `(year, month)` comparison so cross-year events are included, apply settings-backed venue fallback when location is missing, group chronologically by month name, and render `<app-page-loader>` while loading or a localized live-region error banner if loading fails.
 
 #### Scenario: Events load successfully
 - **WHEN** `EventsService.getGroupedEvents()` emits grouped events
-- **THEN** `EventsComponent` renders month jump pills (`displayedMonths`), category filters (`All`, `Gurpurabs`, `Sangrand/Masya`, `Community`), and chronological event cards per month
+- **THEN** `EventsComponent` renders month jump pills (`displayedMonths`), localized category filters (`All`, `Gurpurabs`, `Sangrand/Masya`, `Community`), and chronological event cards per month, with localized calendar/Nanakshahi labels and hero without incorrect single-year assumption
 
 #### Scenario: Events fail to load
 - **WHEN** `EventsService.getGroupedEvents()` errors
-- **THEN** `EventsComponent` sets `isLoading = false` and `loadError = true` and renders the error alert
+- **THEN** `EventsComponent` sets `isLoading = false` and `loadError = true` and renders the error alert with `role="alert"`
+
+#### Scenario: Cross-year window includes January events
+- **WHEN** the current date is in December and `events.json` contains January events of the following year
+- **THEN** `getGroupedEvents()` includes November/December of the current year and January of the next year, sorted chronologically
 
 ### Requirement: Category Filtering, Description Toggle, and Calendar Export
 
-The system SHALL filter displayed events by category (`All`, `Gurpurabs`, `Sangrand/Masya`, `Community`), truncate descriptions over 250 characters (150 below `768px`) with a `"Read more"`/`"Read less"` toggle, extract Nanakshahi date text from event names, and generate Google Calendar, Outlook Calendar, and `.ics` download links via `EventsService.generateCalendarLinks()`.
+The system SHALL filter displayed events by localized category IDs, truncate long descriptions with an accessible `"Read more"`/`"Read less"` toggle with item context, extract Nanakshahi date text, and generate localized Google Calendar, Outlook Calendar, and `.ics` download links via `EventsService.generateCalendarLinks()` using locale-aware dates and RFC-compliant all-day/timed calendar formatting.
 
 #### Scenario: User filters events by category
 - **WHEN** the user activates a category filter button
-- **THEN** `EventsComponent` displays only matching months and events, or an empty-state message when no events match
+- **THEN** `EventsComponent` updates `aria-pressed`, displays only matching months and events, or a localized `role="status"` empty-state message when no events match
 
 #### Scenario: User opens Add to calendar menu
-- **WHEN** the user clicks `"Add to calendar"` on an event card
-- **THEN** `EventsComponent` closes any other open calendar dropdown, displays Google Calendar, Outlook Calendar, and Apple Calendar / iCal links, and closes on outside click or backdrop click
+- **WHEN** the user activates `"Add to calendar"` on an event card
+- **THEN** `EventsComponent` closes other open dropdowns, displays a `role="menu"` with `menuitem` links for Google, Outlook, and Apple/iCal with localized labels and new-tab notices, supports Arrow/Home/End/`Escape` keyboard navigation returning focus to the trigger, and closes on outside click/backdrop without an extra backdrop tab stop
+
+#### Scenario: All-day and timed calendar exports
+- **WHEN** an event has no `timeFrom`/`timeTo` or has timing/location values
+- **THEN** all-day events generate `VALUE=DATE` ICS entries with an exclusive next-day DTEND (no UTC timezone shift), timed events generate UTC timestamps, ICS fields are properly escaped, blank LOCATION lines are omitted, and download filenames are event-specific
+
+### Requirement: Accessible Localized Events Page and Async Navigation Initialization
+
+The system SHALL localize all Events page copy/ARIA/category/provider/date labels via locale keys and `LocaleService`, use shared date-badge/token primitives without hardcoded colors, remove unused fields/methods, and initialize month scrolling/IntersectionObserver after both HTTP data and view initialization regardless of load duration.
+
+#### Scenario: Events load slower than view init
+- **WHEN** `EventsComponent` view initializes before `getGroupedEvents()` resolves after any delay
+- **THEN** once data arrives the component scrolls to the current month and observes month sections exactly once without racing a fixed timeout
+
+#### Scenario: Repeated controls announce context and new tabs
+- **WHEN** event cards render calendar links and read-more toggles
+- **THEN** external calendar links announce `(opens in new tab)`, toggles include the event title in their accessible name, date badges use shared `.gregorian-date` tokens, event cards render no directions links, and loading/error/empty states use appropriate live regions
+
+### Requirement: Event Cards Omit Directions Links
+
+The system SHALL NOT render Google Maps directions links or venue location links inside event cards on `/events`, while continuing to resolve settings-backed venue locations for calendar exports.
+
+#### Scenario: Event cards render without directions links
+- **WHEN** the Events page renders event cards for any month
+- **THEN** no `.event-location` element or `events.directionsTo` link is rendered inside event cards, and each card's actions contain only the Add-to-Calendar control
+
+#### Scenario: Calendar exports still use configured venue location
+- **WHEN** an event without an explicit `location` generates Google Calendar, Outlook, or `.ics` links
+- **THEN** `EventsService.getEventLocation()` still supplies the settings-backed temple address for calendar `LOCATION`/location parameters
+
+### Requirement: Calendar Menu Renders Without Overlay Backdrop
+
+The system SHALL render the Add-to-Calendar menu as a dropdown without a backdrop overlay element or dimming layer over event cards, while preserving the existing dropdown styling, keyboard navigation, Escape/focus restoration, and outside-click dismissal.
+
+#### Scenario: Visitor opens Add to Calendar menu
+- **WHEN** the visitor activates the Add to Calendar trigger on an event card
+- **THEN** the calendar options menu opens beneath the trigger with no `.calendar-backdrop` element rendered, and the event card keeps its standard background, border, and shadow without an overlay covering it
+
+#### Scenario: Visitor dismisses Add to Calendar menu
+- **WHEN** the visitor clicks outside the dropdown or presses Escape
+- **THEN** the menu closes, and when dismissed with Escape focus returns to the calendar trigger
+
+### Requirement: Calendar Menu Anchors Directly Below Trigger
+
+The system SHALL position the Add-to-Calendar menu directly beneath its trigger button, left-aligned with the button, rather than at the bottom of the event card.
+
+#### Scenario: Visitor opens Add to Calendar menu
+- **WHEN** the visitor activates the Add to Calendar trigger on an event card
+- **THEN** the `.calendar-options` menu is anchored to `.calendar-dropdown` directly below the trigger button with its top offset relative to the button and its left edge aligned to the trigger's left edge
 
 ## Gaps & Issues Found
 
@@ -52,9 +104,9 @@ The system SHALL filter displayed events by category (`All`, `Gurpurabs`, `Sangr
 - `public/assets/data/events.json`: All 42 event titles and descriptions are English-only.
 
 ### Loading / Empty / Error States & Bugs
-- `src/app/pages/events/events.service.ts:69-74`: **Cross-year bug** — `eventYear === currentYear && validMonths.includes(eventMonth)` drops January `2027` events during December `2026` (and drops December `2026` events during January `2027`).
-- `src/app/pages/events/events.component.ts:51-59`: **Race condition** — `ngAfterViewInit()` checks `if (!this.isLoading)` once after a 100ms timeout; when HTTP loading takes >100ms, `scrollToMonth()` and `setupIntersectionObserver()` never run.
-- `src/app/pages/events/events.service.ts:151-196`: **Calendar export bug** — When `timeFrom`/`timeTo` are absent (true for all 42 events), `.toISOString()` shifts local midnight to UTC (producing a 1-hour UTC event instead of an all-day event), `generateICalendarFile()` emits a blank line inside `VEVENT` when `location` is empty (`line 191`) without ICS escaping, and `events.component.html:133` hardcodes `download="event.ics"`.
+- `src/app/pages/events/events.service.ts:69-74`: **Cross-year bug** - `eventYear === currentYear && validMonths.includes(eventMonth)` drops January `2027` events during December `2026` (and drops December `2026` events during January `2027`).
+- `src/app/pages/events/events.component.ts:51-59`: **Race condition** - `ngAfterViewInit()` checks `if (!this.isLoading)` once after a 100ms timeout; when HTTP loading takes >100ms, `scrollToMonth()` and `setupIntersectionObserver()` never run.
+- `src/app/pages/events/events.service.ts:151-196`: **Calendar export bug** - When `timeFrom`/`timeTo` are absent (true for all 42 events), `.toISOString()` shifts local midnight to UTC (producing a 1-hour UTC event instead of an all-day event), `generateICalendarFile()` emits a blank line inside `VEVENT` when `location` is empty (`line 191`) without ICS escaping, and `events.component.html:133` hardcodes `download="event.ics"`.
 - `public/assets/data/events.json:13,37,61,103,139,211,253`: Multiple events have mismatched descriptions or duplicate `name` as `desc`.
 - `src/app/pages/events/events.component.ts:18,88-94` & `events.service.ts:17`: Unused `events` array, `getFormattedDate()`, `getShortMonth()`, and `showFullDescription`.
 - `src/app/pages/events/events.component.ts:22`: Hero title displays `new Date().getFullYear()` even when `events.json` spans multiple years.

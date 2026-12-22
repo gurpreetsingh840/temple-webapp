@@ -1,209 +1,232 @@
-<app-page-hero title="Contact Us"
-  description="Get in touch with Gurudwara Singh Sabha Richmond. We're here to help and welcome your inquiries."
+<app-page-hero
+  [title]="'contact.heroTitle' | translate"
+  [description]="'contact.heroDescription' | translate: { temple: settings.temple().name }"
+  eyebrowKey="contact.sectionLabel"
   icon="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
 
-<section class="page-container" aria-label="Contact Gurudwara Singh Sabha Richmond">
-  <div class="max-w-7xl mx-auto">
-    <div class="card mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-      <div class="card-gradient p-6 flex items-center">
-        <div class="icon-circle bg-gray-100/10">
-          <i class="fa-solid fa-address-card text-white/90 text-xl"></i>
+<section
+  class="page-container contact-page"
+  [attr.aria-label]="'contact.sectionLabel' | translate: { temple: settings.temple().name }">
+  <article class="page-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
+        <i class="fa-solid fa-address-card" aria-hidden="true"></i>
+      </span>
+      <h2 class="heading-2">{{ 'contact.infoTitle' | translate }}</h2>
+    </div>
+
+    <div class="card-body contact-info-grid">
+      <div class="card-list-container contact-details">
+        <div class="contact-row">
+          <span class="icon-circle" aria-hidden="true">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h3 class="contact-heading">{{ 'contact.addressTitle' | translate }}</h3>
+            <p class="text-body">
+              {{ contactInfo.address.street }}<br />
+              {{ contactInfo.address.city }}, {{ contactInfo.address.state }}
+              {{ contactInfo.address.zip }}
+            </p>
+            <a
+              [href]="contactInfo.getMapsUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-base contact-directions">
+              <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
+              {{ 'contact.directions' | translate }}
+              <span class="sr-only">{{ 'a11y.opensInNewTab' | translate }}</span>
+            </a>
+          </div>
         </div>
-        <h2 class="heading-2 text-white">Contact Information</h2>
+
+        <div class="contact-row">
+          <span class="icon-circle" aria-hidden="true">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h3 class="contact-heading">{{ 'contact.phoneTitle' | translate }}</h3>
+            <a [href]="contactInfo.getTelHref()" class="link-base">
+              {{ contactInfo.phone }}
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="icon-circle" aria-hidden="true">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          </span>
+          <div>
+            <h3 class="contact-heading">{{ 'contact.emailTitle' | translate }}</h3>
+            <a [href]="'mailto:' + contactInfo.email" class="link-base">
+              {{ contactInfo.email }}
+            </a>
+          </div>
+        </div>
       </div>
 
-      <div class="p-6">
-        <div class="grid md:grid-cols-2 gap-8">
-          <!-- Address Section -->
-          <div class="space-y-4 card-list-container">
-            <div class="flex items-start">
-              <div class="flex-shrink-0">
-                <div class="icon-circle">
-                  <i class="fa-solid fa-location-dot icon-circle-icon"></i>
-                </div>
-              </div>
-              <div class="ml-4">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Address</h3>
-                <p class="text-gray-600 dark:text-gray-300">
-                  {{ contactInfo.address.street }}<br>
-                  {{ contactInfo.address.city }}, {{ contactInfo.address.state }} {{ contactInfo.address.zip }}
-                  <br>
-                  <a [href]="contactInfo.getMapsUrl()" target="_blank" rel="noopener noreferrer" class="link-base">
-                    Get Directions
-                    <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i>
-                  </a>
-                </p>
-              </div>
-            </div>
+      <div class="card-list-container contact-quick">
+        <h3 class="contact-heading">{{ 'contact.quickLinksTitle' | translate }}</h3>
+        <nav class="quick-link-list" [attr.aria-label]="'contact.quickLinksTitle' | translate">
+          <a routerLink="/about" class="quick-link">
+            <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
+            {{ 'contact.aboutLink' | translate }}
+          </a>
+          <a routerLink="/services/religious-services" class="quick-link">
+            <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
+            {{ 'contact.religiousLink' | translate }}
+          </a>
+          <a routerLink="/services/weekly-programs" class="quick-link">
+            <i class="fa-solid fa-circle-arrow-right" aria-hidden="true"></i>
+            {{ 'contact.weeklyLink' | translate }}
+          </a>
+        </nav>
 
-            <!-- Contact links section -->
-            <div class=" flex items-start">
-              <div class="flex-shrink-0">
-                <div class="icon-circle">
-                  <i class="fa-solid fa-phone icon-circle-icon"></i>
-                </div>
-              </div>
-              <div class="ml-4">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Phone</h3>
-                <a [href]="'tel:' + contactInfo.phone" class="link-base">
-                  <span class="border-b border-current">{{ contactInfo.phone }}</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i>
-                </a>
-              </div>
-            </div>
-
-            <div class="flex items-start">
-              <div class="flex-shrink-0">
-                <div class="icon-circle">
-                  <i class="fa-solid fa-envelope icon-circle-icon"></i>
-                </div>
-              </div>
-              <div class="ml-4">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Email</h3>
-                <a [href]="'mailto:' + contactInfo.email" class="link-base">
-                  <span class="border-b border-current">{{ contactInfo.email }}</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Quick Links -->
-          <div class="card-list-container">
-            <h3 class="text-xl font-semibold text-gray-800 dark:text-white mb-4">Quick Links</h3>
-            <div class="space-y-4">
-              <a routerLink="/about"
-                class="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400">
-                <i class="fa-solid fa-circle-arrow-right text-orange-600 dark:text-orange-400 mr-2"></i>
-                About Us
-              </a>
-              <a routerLink="/services/religious-services"
-                class="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400">
-                <i class="fa-solid fa-circle-arrow-right text-orange-600 dark:text-orange-400 mr-2"></i>
-                Religious Services
-              </a>
-              <a routerLink="/services/weekly-programs"
-                class="flex items-center text-gray-600 dark:text-gray-300 hover:text-orange-600 dark:hover:text-orange-400">
-                <i class="fa-solid fa-circle-arrow-right text-orange-600 dark:text-orange-400 mr-2"></i>
-                Weekly Programs
-              </a>
-            </div>
-
-            <!-- Donation Button -->
-            <div class="mt-8">
-              <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">Support Our Mission</h3>
-              <p class="text-gray-600 dark:text-gray-300 mb-4">
-                You can make a direct contribution to support our religious services, educational programs,
-                and community initiatives. For assistance with donations, please contact our Sewadar-in-Chief
-                or Head Granthi listed below.
-              </p>
-              <app-donation-button
-                buttonClass="inline-flex items-center justify-center px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-lg transition-colors duration-200 w-full"
-                context="contact" />
-            </div>
-          </div>
+        <div class="support-block">
+          <h3 class="contact-heading">{{ 'donation.contact.title' | translate }}</h3>
+          <p class="text-body">{{ 'donation.contact.description' | translate }}</p>
+          <app-donation-button [showTitle]="false" context="contact" />
         </div>
       </div>
     </div>
+  </article>
 
-    <!-- Temple Officials Contact Card -->
-    <div class="card mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-      <div class="card-gradient p-6 flex items-center">
-        <div class="icon-circle bg-gray-100/10">
-          <i class="fa-solid fa-users text-white/90 text-xl"></i>
-        </div>
-        <h2 class="heading-2 text-white">Management & Sevadars</h2>
+  <article class="page-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
+        <i class="fa-solid fa-users" aria-hidden="true"></i>
+      </span>
+      <h2 class="heading-2">{{ 'contact.managementTitle' | translate }}</h2>
+    </div>
+
+    <div class="card-body">
+      <div class="grid-2-cols contact-management-grid">
+        @for (member of settings.management(); track member.id) {
+          <div class="card-list-container contact-row">
+            <span class="icon-circle" aria-hidden="true">
+              <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+            </span>
+            <div>
+              <h3 class="contact-heading">{{ roleLabel(member) }}</h3>
+              <p class="text-body">{{ member.name }}</p>
+              <a [href]="telHref(member.phone)" class="link-base">
+                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                {{ member.phone }}
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </article>
+
+  @if (showInquiryForm()) {
+    <article class="page-card contact-form-card">
+      <div class="card-gradient-header">
+        <span class="icon-badge" aria-hidden="true">
+          <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+        </span>
+        <h2 class="heading-2">{{ 'contact.inquiryTitle' | translate }}</h2>
       </div>
 
-      <div class="p-6">
-        <div class="grid md:grid-cols-2 gap-8">
-          <!-- Officials List -->
-          <div class="space-y-6">
-            <!-- President -->
-            <div class="flex items-start">
-              <div class="flex-shrink-0">
-                <div class="icon-circle">
-                  <i class="fa-solid fa-user-tie icon-circle-icon"></i>
-                </div>
-              </div>
-              <div class="ml-4">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Sewadar-in-Chief</h3>
-                <p class="text-gray-600 dark:text-gray-300">Surinder Singh</p>
-                <a href="tel:8045142506" class="link-base">
-                  <span class="border-b border-current">(804) 514-2506</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i>
-                </a>
-              </div>
+      <div class="card-body">
+        <p class="text-body contact-form-intro">{{ 'contact.inquiryIntro' | translate }}</p>
+
+        <form [formGroup]="inquiryForm" (ngSubmit)="submitInquiry()" novalidate>
+          <div class="grid-2-cols form-grid">
+            <div class="form-field">
+              <label for="inquiry-name">{{ 'contact.nameLabel' | translate }}</label>
+              <input
+                id="inquiry-name"
+                type="text"
+                formControlName="name"
+                autocomplete="name"
+                [placeholder]="'contact.namePlaceholder' | translate"
+                aria-required="true"
+                [attr.aria-invalid]="isInvalid('name') ? 'true' : null"
+                [attr.aria-describedby]="isInvalid('name') ? 'inquiry-name-error' : null" />
+              @if (isInvalid('name')) {
+                <p class="form-error" id="inquiry-name-error">{{ fieldError('name') }}</p>
+              }
             </div>
 
-            <!-- Head Granthi -->
-            <div class="flex items-start">
-              <div class="flex-shrink-0">
-                <div class="icon-circle">
-                  <i class="fa-solid fa-book icon-circle-icon"></i>
-                </div>
-              </div>
-              <div class="ml-4">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Head Granthi</h3>
-                <p class="text-gray-600 dark:text-gray-300">Balvinder Singh</p>
-                <a href="tel:8042921546" class="link-base">
-                  <span class="border-b border-current">(804) 292-1546</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i>
-                </a>
-              </div>
+            <div class="form-field">
+              <label for="inquiry-email">{{ 'contact.emailLabel' | translate }}</label>
+              <input
+                id="inquiry-email"
+                type="email"
+                formControlName="email"
+                autocomplete="email"
+                [placeholder]="'contact.emailPlaceholder' | translate"
+                aria-required="true"
+                [attr.aria-invalid]="isInvalid('email') ? 'true' : null"
+                [attr.aria-describedby]="isInvalid('email') ? 'inquiry-email-error' : null" />
+              @if (isInvalid('email')) {
+                <p class="form-error" id="inquiry-email-error">{{ fieldError('email') }}</p>
+              }
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="inquiry-phone">{{ 'contact.phoneLabel' | translate }}</label>
+              <input
+                id="inquiry-phone"
+                type="tel"
+                formControlName="phone"
+                autocomplete="tel"
+                [placeholder]="'contact.phonePlaceholder' | translate"
+                [attr.aria-invalid]="isInvalid('phone') ? 'true' : null"
+                [attr.aria-describedby]="isInvalid('phone') ? 'inquiry-phone-error' : null" />
+              @if (isInvalid('phone')) {
+                <p class="form-error" id="inquiry-phone-error">{{ fieldError('phone') }}</p>
+              }
+            </div>
+
+            <div class="form-field form-field--full">
+              <label for="inquiry-message">{{ 'contact.messageLabel' | translate }}</label>
+              <textarea
+                id="inquiry-message"
+                formControlName="message"
+                rows="5"
+                [placeholder]="'contact.messagePlaceholder' | translate"
+                aria-required="true"
+                [attr.aria-invalid]="isInvalid('message') ? 'true' : null"
+                [attr.aria-describedby]="isInvalid('message') ? 'inquiry-message-error' : null"></textarea>
+              @if (isInvalid('message')) {
+                <p class="form-error" id="inquiry-message-error">{{ fieldError('message') }}</p>
+              }
             </div>
           </div>
 
-          <!-- Ragi List -->
-          <div class="space-y-6">
-            <!-- Ragi 1 -->
-            <div class="flex items-start">
-              <div class="flex-shrink-0">
-                <div class="icon-circle">
-                  <i class="fa-solid fa-music icon-circle-icon"></i>
-                </div>
-              </div>
-              <div class="ml-4">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Ragi</h3>
-                <p class="text-gray-600 dark:text-gray-300">Swaranjit Singh</p>
-                <a href="tel:8046160314" class="link-base">
-                  <span class="border-b border-current">(804) 616-0314</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i>
-                </a>
-              </div>
-            </div>
-
-            <!-- Ragi 2 -->
-            <div class="flex items-start">
-              <div class="flex-shrink-0">
-                <div class="icon-circle">
-                  <i class="fa-solid fa-music icon-circle-icon"></i>
-                </div>
-              </div>
-              <div class="ml-4">
-                <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-1">Ragi</h3>
-                <p class="text-gray-600 dark:text-gray-300">Rajbir Singh</p>
-                <a href="tel:8046139231" class="link-base">
-                  <span class="border-b border-current">(804) 613-9231</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square ml-2 text-sm"></i>
-                </a>
-              </div>
-            </div>
+          <div class="contact-form-actions">
+            <button type="submit" class="btn-primary">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+              {{ 'contact.submit' | translate }}
+            </button>
           </div>
-        </div>
+        </form>
+
+        @if (status() === 'success') {
+          <p class="form-status form-status--success" role="status" aria-live="polite">
+            {{ 'contact.success' | translate }}
+          </p>
+        } @else if (status() === 'error') {
+          <p class="form-status form-status--error" role="alert">
+            {{ 'contact.error' | translate }}
+          </p>
+        }
       </div>
+    </article>
+  }
+
+  <article class="page-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
+        <i class="fa-solid fa-share" aria-hidden="true"></i>
+      </span>
+      <h2 class="heading-2">{{ 'contact.socialTitle' | translate }}</h2>
     </div>
-    <!-- Social Links -->
-    <div class="card mb-8 bg-white dark:bg-gray-800 rounded-lg shadow-md overflow-hidden">
-      <div class="card-gradient p-6 flex items-center">
-        <div class="icon-circle bg-gray-100/10">
-          <i class="fa-solid fa-share text-white/90 text-2xl"></i>
-        </div>
-        <h2 class="heading-2 text-white">Connect With Us</h2>
-      </div>
-      <div class="p-6">
-        <app-social-links location="contact_page"></app-social-links>
-      </div>
+    <div class="card-body">
+      <app-social-links location="contact_page" />
     </div>
-  </div>
+  </article>
 </section>

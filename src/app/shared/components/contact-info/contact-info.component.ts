@@ -1,12 +1,13 @@
 import { Component, inject, input } from '@angular/core';
 import { AnalyticsEvent } from '../../enums/analytics-events.enum';
-import { AnalyticsService } from '../../services/analytics.service ';
+import { TranslatePipe } from '../../pipes/translate.pipe';
+import { AnalyticsService } from '../../services/analytics.service';
 import { ContactInfoService } from '../../services/contact-info.service';
 
 @Component({
   selector: 'app-contact-info',
   standalone: true,
-  imports: [],
+  imports: [TranslatePipe],
   template: `
     <div [class]="containerClass()">
       @if (showAddress()) {
@@ -19,8 +20,8 @@ import { ContactInfoService } from '../../services/contact-info.service';
 
       @if (showPhone()) {
         <p [class]="textClass()">
-          <i class="fa-solid fa-phone w-6 text-center mr-2 text-orange-600 dark:text-orange-400"></i>
-          <a [href]="'tel:' + contactInfo.phone" class="link-base">
+          <i class="fa-solid fa-phone contact-icon" aria-hidden="true"></i>
+          <a [href]="contactInfo.getTelHref()" class="link-base">
             {{ contactInfo.phone }}
           </a>
         </p>
@@ -28,7 +29,7 @@ import { ContactInfoService } from '../../services/contact-info.service';
 
       @if (showEmail()) {
         <p [class]="textClass()">
-          <i class="fa-solid fa-envelope w-6 text-center mr-2 text-orange-600 dark:text-orange-400"></i>
+          <i class="fa-solid fa-envelope contact-icon" aria-hidden="true"></i>
           <a [href]="'mailto:' + contactInfo.email" class="link-base">
             {{ contactInfo.email }}
           </a>
@@ -36,35 +37,43 @@ import { ContactInfoService } from '../../services/contact-info.service';
       }
 
       @if (showDirections()) {
-        <a [href]="contactInfo.getMapsUrl()"
-           target="_blank"
-           rel="noopener noreferrer"
-           [class]="directionsClass()"
-           (click)="trackDirections()">
-          <i class="fa-solid fa-location-dot w-6 text-center mr-2"></i>
-          Get Directions
+        <a
+          [href]="contactInfo.getMapsUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+          [class]="directionsClass()"
+          (click)="trackDirections()">
+          <i class="fa-solid fa-location-dot contact-icon" aria-hidden="true"></i>
+          {{ 'contactInfo.getDirections' | translate }}
+          <span class="sr-only">{{ 'a11y.opensInNewTab' | translate }}</span>
         </a>
       }
     </div>
   `,
+  styles: [
+    `
+      .contact-icon {
+        width: 1.5rem;
+        margin-right: 0.5rem;
+        color: var(--accent-saffron-strong);
+        text-align: center;
+      }
+    `,
+  ],
 })
 export class ContactInfoComponent {
-  // Modern Angular 21 input() function
   showAddress = input<boolean>(true);
   showPhone = input<boolean>(true);
   showEmail = input<boolean>(true);
   showDirections = input<boolean>(true);
   containerClass = input<string>('');
-  textClass = input<string>('mb-2 text-gray-600 dark:text-gray-300');
-  directionsClass = input<string>(
-    'inline-flex items-center text-orange-500 hover:text-orange-400 transition-colors duration-200'
-  );
+  textClass = input<string>('text-body');
+  directionsClass = input<string>('link-base');
 
-  // Inject services using modern inject() function
   public contactInfo = inject(ContactInfoService);
   private analytics = inject(AnalyticsService);
 
-  trackDirections() {
+  trackDirections(): void {
     this.analytics.trackEvent(AnalyticsEvent.GET_DIRECTIONS, {});
   }
 }

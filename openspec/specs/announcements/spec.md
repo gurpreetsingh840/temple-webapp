@@ -8,27 +8,39 @@ Displays dismissible, time-windowed announcement banners across the application 
 
 ### Requirement: Banner Loading and Caching
 
-The system SHALL load announcement banners from the configured `banners.dataUrl` (`public/assets/data/banners.json` via `AppSettingsService`) and cache the payload in `localStorage` (`bannerData`, `bannerCacheTime`) for `banners.cacheTimeoutSeconds`.
+The system SHALL await `AppSettingsService.loadSettings()` before loading announcement banners from the configured `banners.dataUrl` (`public/assets/data/banners.json`) and caching the payload in `localStorage` (`bannerData`, `bannerCacheTime`) for `banners.cacheTimeoutSeconds`.
 
 #### Scenario: Cache hit within cache timeout
-- **WHEN** `BannerService` initializes and `bannerData` exists in `localStorage` with age less than `cacheTimeoutSeconds`
+- **WHEN** `BannerService` initializes after settings load and `bannerData` exists in `localStorage` with age less than configured `banners.cacheTimeoutSeconds`
 - **THEN** the service emits cached banners without issuing an HTTP request
 
 #### Scenario: Cache miss or expiration
-- **WHEN** `bannerData` is missing or older than `cacheTimeoutSeconds`
-- **THEN** the service fetches JSON from `banners.dataUrl`, stores `bannerData` and `bannerCacheTime` in `localStorage`, and emits the loaded banners
+- **WHEN** `bannerData` is missing or older than configured `banners.cacheTimeoutSeconds`
+- **THEN** the service awaits settings, fetches JSON from configured `banners.dataUrl`, stores `bannerData` and `bannerCacheTime` in `localStorage`, and emits the loaded banners
 
 ### Requirement: Active Date Filtering and Dismissal Persistence
 
-The system SHALL emit only banners whose `startDate` through `endDate` window includes the current timestamp and whose dismissal timestamp in `localStorage` (`dismissedBanners`) is absent or older than `banners.dismissTimeoutSeconds`.
+The system SHALL emit only banners whose `startDate` through `endDate` window includes the current timestamp and whose dismissal timestamp in `localStorage` (`dismissedBanners`) is absent or older than `banners.dismissTimeoutSeconds`, and `BannerComponent` SHALL render them in a live-region banner region docked beneath the sticky header without overlapping header controls.
 
 #### Scenario: Active non-dismissed banner displays in shell
 - **WHEN** `BannerService.getBanners()` emits at least one active banner
-- **THEN** `BannerComponent` renders a fixed top banner displaying `banner.message`, an optional `"Learn More →"` `routerLink` when `banner.link` is set, and a dismiss button
+- **THEN** `BannerComponent` renders a dismissible banner with localized message/link text, optional localized `"Learn More"` `routerLink` when `banner.link` is set, a type-appropriate semantic style, and an accessible dismiss button
 
 #### Scenario: User dismisses a banner
 - **WHEN** the user clicks the banner dismiss button
 - **THEN** `BannerService.dismissBanner(banner.id)` records the current Unix timestamp in `localStorage['dismissedBanners']` and `BannerComponent` removes that banner from the rendered list
+
+### Requirement: Accessible, Localized, and Reactive Banner Rendering
+
+The system SHALL style banners from configured `type` (`info`, `primary`, `warning`), translate banner labels/messages via locale keys, clean up subscriptions, refresh expired cached feeds, and remove unused shell subscriptions.
+
+#### Scenario: Banner type styling and localization
+- **WHEN** active banners include `info`, `primary`, and `warning` types with message keys or fallback messages
+- **THEN** each renders with its corresponding shared banner modifier class, localized Learn More/dismiss labels, `role="status"`/`aria-live` semantics, decorative icons `aria-hidden="true"`, and an accessible dismiss name including the banner message
+
+#### Scenario: Cache expiry and dismissed state refresh
+- **WHEN** cached banner data is older than `banners.cacheTimeoutSeconds` or all cached banners are expired/dismissed
+- **THEN** `BannerService` fetches the configured URL after settings load and emits updated active banners, and destroying `BannerComponent` unsubscribes
 
 ## Gaps & Issues Found
 

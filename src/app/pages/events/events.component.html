@@ -1,19 +1,21 @@
 <app-page-hero
-  title="Events for {{ currentYear }}"
-  description="Stay informed about our upcoming events and programs. Join us in celebrating our community and faith."
+  [title]="'events.heroTitle' | translate: { year: currentYear }"
+  [description]="'events.heroDescription' | translate"
+  eyebrowKey="nav.events"
   icon="M19 3h-1V1h-2v2H8V1H6v2H5C3.9 3 3 3.9 3 5v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V10h14v9zm0-11H5V5h14v3z" />
 
-<section class="events-page" aria-label="Events calendar">
+<section class="events-page" [attr.aria-label]="'events.sectionLabel' | translate">
   <div class="events-content">
     @if (isLoading) {
       <app-page-loader />
     } @else if (loadError) {
-      <div class="events-message" role="alert">
-        Events could not be loaded right now. Please try again later or contact the Gurudwara.
+      <div class="status-alert status-alert--error events-message" role="alert">
+        {{ 'events.loadError' | translate }}
+        <a routerLink="/contact" class="link-base">{{ 'common.contactUs' | translate }}</a>
       </div>
     } @else {
       <div class="event-controls">
-        <nav class="month-pills" aria-label="Choose event month">
+        <nav class="month-pills" [attr.aria-label]="'events.monthNav' | translate">
           @for (month of getVisibleMonths(); track month) {
             <button
               type="button"
@@ -25,44 +27,63 @@
           }
         </nav>
 
-        <div class="category-filters" role="group" aria-label="Filter events by category">
+        <div
+          class="category-filters"
+          role="group"
+          [attr.aria-label]="'events.filterLabel' | translate">
           @for (category of categories; track category) {
             <button
               type="button"
               [class.is-selected]="selectedCategory === category"
               [attr.aria-pressed]="selectedCategory === category"
               (click)="setCategory(category)">
-              {{ category }}
+              {{ getCategoryLabelKey(category) | translate }}
             </button>
           }
         </div>
       </div>
 
       @if (getVisibleMonths().length === 0) {
-        <p class="events-message">There are no events in this category for the months currently shown.</p>
+        <p class="status-alert events-message" role="status" aria-live="polite">
+          {{ 'events.empty' | translate }}
+        </p>
       }
 
       @for (month of getVisibleMonths(); track month) {
-        <section class="event-month" [id]="'month-' + month.replace(' ', '-')" [attr.aria-labelledby]="'heading-' + month.replace(' ', '-')">
+        <section
+          class="event-month"
+          [id]="monthId(month)"
+          [attr.data-month]="month"
+          [attr.aria-labelledby]="monthHeadingId(month)">
           <div class="month-heading">
-            <p class="section-eyebrow">Nanakshahi calendar</p>
-            <h2 [id]="'heading-' + month.replace(' ', '-')">{{ month }}</h2>
+            <p class="section-eyebrow">{{ 'events.nanakshahi' | translate }}</p>
+            <h2 [id]="monthHeadingId(month)">{{ month }}</h2>
           </div>
 
           <div class="event-list">
             @for (event of getFilteredEvents(month); track event.id) {
-              <article class="event-card" [class.calendar-open]="!!event.showCalendarDropdown" appReveal [revealDelay]="revealDelay($index)">
+              <article
+                class="event-card"
+                [class.calendar-open]="openCalendarEventId === event.id"
+                appReveal
+                [revealDelay]="revealDelay($index)">
                 <div class="event-date-column">
-                  <time class="gregorian-date" [attr.datetime]="event.date">
+                  <time class="gregorian-date event-date-badge" [attr.datetime]="event.date">
                     <span>{{ getMonthFromDate(event.date) }}</span>
                     <strong>{{ getDayFromDate(event.date) }}</strong>
-                    <small>{{ event.date.slice(0, 4) }}</small>
+                    <small>{{ getYearFromDate(event.date) }}</small>
                   </time>
                   <div class="nanakshahi-date">
-                    <span>Nanakshahi</span>
-                    <strong>{{ getNanakshahiDate(event) || 'Date not listed' }}</strong>
+                    <span>{{ 'events.nanakshahi' | translate }}</span>
+                    @if (getNanakshahiDate(event); as nanakshahiDate) {
+                      <strong>{{ nanakshahiDate }}</strong>
+                    } @else {
+                      <strong>{{ 'events.dateNotListed' | translate }}</strong>
+                    }
                   </div>
-                  <span class="event-category">{{ getCategory(event) }}</span>
+                  <span class="event-category">
+                    {{ getCategoryLabelKey(getCategory(event)) | translate }}
+                  </span>
                 </div>
 
                 <div class="event-details">
@@ -78,61 +99,84 @@
 
                   @if (event.showDateVariationWarning) {
                     <p class="date-variation-warning">
-                      Date may vary based on the Nanaksahi Calendar and lunar calculations.
+                      {{ 'events.dateVariation' | translate }}
                     </p>
                   }
 
                   <p class="event-description">
-                    {{ shouldTruncate(event.desc) && !event.isExpanded ? getTruncatedText(event.desc) : event.desc }}
+                    {{
+                      shouldTruncate(event.desc) && !event.isExpanded
+                        ? getTruncatedText(event.desc)
+                        : event.desc
+                    }}
                     @if (shouldTruncate(event.desc)) {
                       <button
                         type="button"
                         class="read-more-button"
                         [attr.aria-expanded]="!!event.isExpanded"
+                        [attr.aria-label]="
+                          (event.isExpanded ? 'events.readLess' : 'events.readMore')
+                            | translate: { event: event.name }
+                        "
                         (click)="toggleExpand(event)">
-                        {{ event.isExpanded ? 'Read less' : 'Read more' }}
+                        {{ (event.isExpanded ? 'common.readLess' : 'common.readMore') | translate }}
                       </button>
                     }
                   </p>
 
-                  @if (event.location) {
-                    <a class="event-location" [href]="getGoogleMapsUrl(event.location)" target="_blank" rel="noopener noreferrer">
-                      <span aria-hidden="true">⌖</span>
-                      Directions to {{ event.location }}
-                    </a>
-                  }
-
-                  <div class="calendar-dropdown">
-                    @if (event.showCalendarDropdown) {
-                      <button
-                        type="button"
-                        class="calendar-backdrop"
-                        aria-label="Close calendar options"
-                        (click)="toggleCalendarDropdown(event)"></button>
-                    }
+                  <div class="calendar-dropdown" [attr.data-calendar-dropdown]="event.id">
                     <button
                       type="button"
                       class="calendar-trigger"
-                      [attr.aria-expanded]="!!event.showCalendarDropdown"
+                      [id]="'calendar-trigger-' + event.id"
+                      aria-haspopup="menu"
+                      [attr.aria-expanded]="openCalendarEventId === event.id"
                       [attr.aria-controls]="'calendar-options-' + event.id"
-                      [attr.aria-label]="'Add to calendar: ' + event.name"
-                      (click)="toggleCalendarDropdown(event)">
-                      <span aria-hidden="true">+</span> Add to calendar
+                      [attr.aria-label]="
+                        'events.addToCalendar' | translate: { event: event.name }
+                      "
+                      (click)="toggleCalendarDropdown(event)"
+                      (keydown)="onCalendarTriggerKeydown(event, $event)">
+                      <span aria-hidden="true">+</span>
+                      {{ 'events.addToCalendarShort' | translate }}
                     </button>
 
-                    @if (event.showCalendarDropdown) {
-                      <div class="calendar-options" [id]="'calendar-options-' + event.id" [attr.aria-labelledby]="'event-title-' + event.id">
-                        <a [href]="getCalendarLinks(event).google" target="_blank" rel="noopener noreferrer">
-                          <img src="assets/icons/google-calendar.png" alt="">
-                          Google Calendar
+                    @if (openCalendarEventId === event.id) {
+                      <div
+                        class="calendar-options"
+                        role="menu"
+                        [id]="'calendar-options-' + event.id"
+                        [attr.aria-label]="
+                          'events.calendarMenu' | translate: { event: event.name }
+                        "
+                        (keydown)="onCalendarMenuKeydown(event, $event)">
+                        <a
+                          role="menuitem"
+                          [href]="getCalendarLinks(event).google"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          <img src="assets/icons/google-calendar.png" alt="" aria-hidden="true" />
+                          {{ 'events.google' | translate }}
+                          <span class="sr-only">{{ 'a11y.opensInNewTab' | translate }}</span>
                         </a>
-                        <a [href]="getCalendarLinks(event).outlook" target="_blank" rel="noopener noreferrer">
-                          <img src="assets/icons/outlook.png" alt="">
-                          Outlook Calendar
+                        <a
+                          role="menuitem"
+                          [href]="getCalendarLinks(event).outlook"
+                          target="_blank"
+                          rel="noopener noreferrer">
+                          <img src="assets/icons/outlook.png" alt="" aria-hidden="true" />
+                          {{ 'events.outlook' | translate }}
+                          <span class="sr-only">{{ 'a11y.opensInNewTab' | translate }}</span>
                         </a>
-                        <a [href]="getCalendarLinks(event).ical" download="event.ics">
-                          <img src="assets/icons/apple-calendar.png" alt="">
-                          Apple Calendar / iCal
+                        <a
+                          role="menuitem"
+                          [href]="getCalendarLinks(event).ical"
+                          [attr.download]="getCalendarLinks(event).filename">
+                          <img
+                            src="assets/icons/apple-calendar.png"
+                            alt=""
+                            aria-hidden="true" />
+                          {{ 'events.apple' | translate }}
                         </a>
                       </div>
                     }

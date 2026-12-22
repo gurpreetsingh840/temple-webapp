@@ -44,12 +44,12 @@ src/app/
 ### Shared Styles Folder (`src/styles/`)
 `src/styles.css` MUST act as the composition entrypoint importing focused partial stylesheets from `src/styles/`:
 
-- `src/styles/tokens.css` — Design tokens: font stacks, fluid spacing/type scales, border radii, shadows, z-index layers, and easing curves.
-- `src/styles/themes.css` — Semantic color tokens for `[data-theme='light']` and `[data-theme='dark']` (`--bg-primary`, `--bg-surface`, `--bg-subtle`, `--text-primary`, `--text-secondary`, `--heading-color`, `--accent-saffron*`, `--border-color`, `--footer-*`, `--banner-*`, etc.).
-- `src/styles/base.css` — Base resets, typography (`h1`–`h6`, `p`, `a`), `:focus-visible` ring, `44×44px` minimum interactive target sizing, and `.skip-link`.
-- `src/styles/layout.css` — Page/section containers (`.page-container`, `.content-container`, `.section-container`, `.grid-2-cols`, `.grid-3-cols`, `.service-detail-layout`).
-- `src/styles/components.css` — Shared UI primitives (`.card`, `.card-gradient`, `.card-list-container`, `.btn-primary`, `.btn-outline`, `.link-arrow`, `.link-base`, `.icon-circle`, `.pill`, `.section-eyebrow`, `.gregorian-date`, `.callout-quote`).
-- `src/styles/motion.css` — Scroll reveal (`.reveal`), route transitions, and `@media (prefers-reduced-motion: reduce)` overrides.
+- `src/styles/tokens.css` - Design tokens: font stacks, fluid spacing/type scales, border radii, shadows, z-index layers, and easing curves.
+- `src/styles/themes.css` - Semantic color tokens for `[data-theme='light']` and `[data-theme='dark']` (`--bg-primary`, `--bg-surface`, `--bg-subtle`, `--text-primary`, `--text-secondary`, `--heading-color`, `--accent-saffron*`, `--border-color`, `--footer-*`, `--banner-*`, etc.).
+- `src/styles/base.css` - Base resets, typography (`h1`–`h6`, `p`, `a`), `:focus-visible` ring, `44×44px` minimum interactive target sizing, and `.skip-link`.
+- `src/styles/layout.css` - Page/section containers (`.page-container`, `.content-container`, `.section-container`, `.grid-2-cols`, `.grid-3-cols`, `.service-detail-layout`).
+- `src/styles/components.css` - Shared UI primitives (`.card`, `.card-gradient`, `.card-list-container`, `.btn-primary`, `.btn-outline`, `.link-arrow`, `.link-base`, `.icon-circle`, `.pill`, `.section-eyebrow`, `.gregorian-date`, `.callout-quote`).
+- `src/styles/motion.css` - Scroll reveal (`.reveal`), route transitions, and `@media (prefers-reduced-motion: reduce)` overrides.
 
 ### Component Styling Rules
 - **Layout Only**: Component stylesheets (`*.component.css`) MUST contain only component-local layout, grid/flex positioning, sticky offsets, and responsive breakpoints.

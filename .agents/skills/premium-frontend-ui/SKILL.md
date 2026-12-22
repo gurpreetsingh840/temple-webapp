@@ -37,7 +37,7 @@ When scaffolding a page or generating core components, include the following arc
 ### 2.1 The Entry Sequence (Preloading & Initialization)
 A blank screen is unacceptable. The user's first interaction must set expectations.
 - **Implementation**: Generate a lightweight preloader component that handles asset resolution (fonts, initial images, 3D models).
-- **Animation**: Output code that transitions the preloader away fluidly—such as a split-door reveal, a scale-up zoom, or a staggered text sweep.
+- **Animation**: Output code that transitions the preloader away fluidly-such as a split-door reveal, a scale-up zoom, or a staggered text sweep.
 
 ### 2.2 The Hero Architecture
 The top fold must command attention immediately.

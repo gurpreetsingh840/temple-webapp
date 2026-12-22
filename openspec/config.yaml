@@ -28,7 +28,7 @@ rules:
     - Include an ADA Verification Checklist covering keyboard flow, focus management, ARIA roles/labels, and light/dark contrast.
   tasks:
     - Break work into small, verifiable implementation tasks ordered before any src/ edits are complete.
-    - Include explicit tasks for: (a) common styles/tokens, (b) AppSettings schema/data updates, (c) locale JSON keys & TranslatePipe/LocaleService usage, (d) ADA/WCAG 2.1 AA checks, and (e) running lint, unit tests, and build verification.
+    - "Include explicit tasks for: (a) common styles/tokens, (b) AppSettings schema/data updates, (c) locale JSON keys & TranslatePipe/LocaleService usage, (d) ADA/WCAG 2.1 AA checks, and (e) running lint, unit tests, and build verification."
 
 operations:
   apply:

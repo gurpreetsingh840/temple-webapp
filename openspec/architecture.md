@@ -88,6 +88,7 @@ All user-facing text MUST be externalized to locale keys so the application can 
 - **Reactive Consumption**: Templates bind keys via `TranslatePipe` (`{{ 'home.hero.title' | translate }}` or with interpolation params) and TypeScript consumers read `LocaleService.instant(...)` / reactive signals.
 - **Locale-Aware Formatting**: All `Intl.DateTimeFormat` / `toLocaleString` / `toLocaleDateString` calls MUST pass the active locale from `LocaleService` (never hardcoded `'en-US'` or `'default'`).
 - **Dynamic Data Localization**: JSON feeds (`events.json`, `banners.json`, `gallery.json`) MUST support localized fields or locale-keyed bundles when served from static assets or a backend API.
+- **No Em Dashes**: User-facing copy, templates, locale files, data, and documentation MUST NOT use em dash characters (Unicode U+2014). Always use a standard hyphen dash (`-`) instead.
 
 ---
 

@@ -7,11 +7,12 @@ context: |
   Follow openspec/architecture.md as the authoritative technical standard for temple-webapp.
   Every behavioral change in src/ MUST follow Spec First -> Code Second: create/update and validate an OpenSpec change under openspec/changes/<name>/ before editing src/.
   Pure zero-behavior refactors or tooling updates must set `skip_specs: true` in `<change>/.openspec.yaml`.
-  All UI and feature work must enforce four non-negotiable pillars:
+  All UI and feature work must enforce five non-negotiable pillars:
   1. ADA / WCAG 2.1 AA compliance (semantic HTML, keyboard nav, focus trap & restoration, light/dark contrast, 44x44px touch targets, form labels/errors, aria-hidden on decorative icons, new-tab notices, prefers-reduced-motion).
   2. Common styling architecture (shared design tokens/themes/primitives in src/styles/; component CSS for layout only; no hardcoded colors or duplicated styles).
   3. Settings-driven content (all dynamic temple identity, contacts, leadership, timings, links, banners, and flags loaded via AppSettingsService, swappable to a backend API).
   4. Server-ready i18n (100% of user-facing copy, ARIA labels, page titles, dates, and error/loading/empty states via async locale keys).
+  5. Copy punctuation: never use em dashes (Unicode U+2014) in code, templates, locale files, data, or docs; always use a standard hyphen dash (-) instead.
 
 rules:
   proposal:

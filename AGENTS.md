@@ -27,6 +27,8 @@ Every change touching `src/` or `public/assets/` MUST comply with [`openspec/arc
    - All temple identity, address/phone/email, sevadars directory, weekly hours/timings, social/donation links, banner config, and feature flags MUST come from `AppSettingsService` (backend-swappable via `SettingsDataSource`).
 4. **Server-Ready i18n (`LocaleService`)**:
    - All user-facing strings - including copy, navigation labels, button text, form labels/errors, `aria-label`s, page titles, loading/empty/error states, and locale-aware dates - MUST be resolved via async locale keys (`LocaleService` / `TranslatePipe`).
+5. **Punctuation**:
+   - Never use em dashes (Unicode U+2014) in code, templates, locale files, data, or documentation. Always use a standard hyphen dash (`-`) instead.
 
 ## 3. Baseline Verification
 

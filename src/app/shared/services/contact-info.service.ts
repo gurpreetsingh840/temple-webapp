@@ -41,6 +41,10 @@ export class ContactInfoService implements ContactInfo {
     return this.contact().phone;
   }
 
+  hasPhoneNumber(phone: unknown): phone is string {
+    return typeof phone === 'string' && phone.trim().length > 0;
+  }
+
   get email(): string {
     return this.contact().email;
   }

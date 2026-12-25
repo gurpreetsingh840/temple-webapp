@@ -18,7 +18,7 @@ import { ContactInfoService } from '../../services/contact-info.service';
         </p>
       }
 
-      @if (showPhone()) {
+      @if (showPhone() && contactInfo.hasPhoneNumber(contactInfo.phone)) {
         <p [class]="textClass()">
           <i class="fa-solid fa-phone contact-icon" aria-hidden="true"></i>
           <a [href]="contactInfo.getTelHref()" class="link-base">

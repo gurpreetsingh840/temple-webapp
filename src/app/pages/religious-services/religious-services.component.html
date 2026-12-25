@@ -86,13 +86,15 @@
     <div class="card-body">
       <p class="text-body">{{ 'services.bookingBody' | translate }}</p>
       <div class="service-contact-links">
-        <a [href]="contactInfo.getTelHref()" class="quick-link">
-          <i class="fa-solid fa-phone" aria-hidden="true"></i>
-          <span>
-            <strong>{{ 'services.phoneLabel' | translate }}:</strong>
-            {{ contactInfo.phone }}
-          </span>
-        </a>
+        @if (contactInfo.hasPhoneNumber(contactInfo.phone)) {
+          <a [href]="contactInfo.getTelHref()" class="quick-link">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span>
+              <strong>{{ 'services.phoneLabel' | translate }}:</strong>
+              {{ contactInfo.phone }}
+            </span>
+          </a>
+        }
         <a [href]="'mailto:' + contactInfo.email" class="quick-link">
           <i class="fa-solid fa-envelope" aria-hidden="true"></i>
           <span>

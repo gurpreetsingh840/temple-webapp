@@ -4,6 +4,7 @@ import { AppSettingsService } from '../../core/config/app-settings.service';
 import { SETTINGS_DATA_SOURCE, SettingsDataSource } from '../../core/config/settings-data-source';
 import { LOCALE_LOADER, LocaleLoader } from '../../core/i18n/locale-loader';
 import { LocaleService } from '../../core/i18n/locale.service';
+import { DEFAULT_APP_SETTINGS } from '../../core/models/app-settings.model';
 import { AnalyticsService } from '../../shared/services/analytics.service';
 import { ContactComponent } from './contact.component';
 
@@ -62,11 +63,19 @@ const localeLoader: LocaleLoader = {
 describe('ContactComponent', () => {
   let fixture: ComponentFixture<ContactComponent> | undefined;
 
-  async function createComponent(features?: Record<string, boolean>): Promise<void> {
+  async function createComponent(
+    features?: Record<string, boolean>,
+    contactPhone = DEFAULT_APP_SETTINGS.contact.phone,
+    management = DEFAULT_APP_SETTINGS.management
+  ): Promise<void> {
     const dataSource: SettingsDataSource = {
       loadSettings: jasmine
         .createSpy('loadSettings')
-        .and.resolveTo(features ? { features } : {}),
+        .and.resolveTo({
+          ...(features ? { features } : {}),
+          contact: { ...DEFAULT_APP_SETTINGS.contact, phone: contactPhone },
+          management,
+        }),
     };
 
     TestBed.configureTestingModule({
@@ -166,11 +175,34 @@ describe('ContactComponent', () => {
   });
 
   it('normalizes management phone links and derives contact details from settings', async () => {
-    await createComponent();
+    const management = [
+      { ...DEFAULT_APP_SETTINGS.management[0], phone: '(804) 292-1546' },
+      ...DEFAULT_APP_SETTINGS.management.slice(1),
+    ];
+    await createComponent(undefined, undefined, management);
     const component = fixture!.componentInstance;
     expect(component.telHref('(804) 292-1546')).toBe('tel:8042921546');
-    expect(fixture!.nativeElement.querySelector('a[href^="tel:"]')).not.toBeNull();
+    expect(
+      fixture!.nativeElement.querySelector('.contact-management-grid a[href="tel:8042921546"]')
+    ).not.toBeNull();
     expect(fixture!.nativeElement.querySelector('a[href^="mailto:"]')).not.toBeNull();
+  });
+
+  it('omits unavailable contact and management phones while retaining directory details', async () => {
+    await createComponent(undefined, ' \t ');
+    const root = fixture!.nativeElement as HTMLElement;
+
+    expect(root.querySelector('.contact-details .fa-phone')).toBeNull();
+    expect(root.querySelector('.contact-details a[href^="tel:"]')).toBeNull();
+    expect(root.querySelector('.contact-management-grid .fa-phone')).toBeNull();
+    expect(root.querySelector('.contact-management-grid a[href^="tel:"]')).toBeNull();
+    expect(root.querySelector('.contact-management-grid')?.textContent).toContain(
+      'Surinder Singh'
+    );
+    expect(root.querySelector('.contact-management-grid')?.textContent).toContain(
+      'Sewadar-in-Chief'
+    );
+    expect(root.querySelector('a[href^="mailto:"]')).not.toBeNull();
   });
 
   it('shows a format error for an invalid email address', async () => {

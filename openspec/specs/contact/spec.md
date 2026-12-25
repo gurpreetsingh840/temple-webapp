@@ -59,12 +59,12 @@ The system SHALL render contact address/phone/email, directions, quick links, su
 - `src/app/pages/contact/contact.component.html:7,101,110,197` & `contact-info.component.ts:58-60`: Duplicates Tailwind card/gradient/color utilities (`bg-white dark:bg-gray-800`, `text-orange-600 dark:text-orange-400`, `text-gray-600 dark:text-gray-300`, `hover:bg-orange-700`, `border-b border-current` instead of `.link-base` / `.btn-primary`).
 
 ### Hardcoded Temple Details
-- `src/app/shared/services/contact-info.service.ts:20-28`: Primary address (`6611 Elkhart Road, N. Chesterfield, VA 23235`), phone (`804-514-2506`), and email (`ssricva@gmail.com`) are hardcoded in `ContactInfoService` instead of `AppSettingsService`.
+- `src/app/shared/services/contact-info.service.ts:20-28`: Primary address (`6611 Elkhart Road, N. Chesterfield, VA 23235`), phone (`804-674-0718`), and email (`ssricva@gmail.com`) are hardcoded in `ContactInfoService` instead of `AppSettingsService`.
 - `src/app/pages/contact/contact.component.html:2,5,122-192`: Temple name and the entire Management & Sevadars roster (`Surinder Singh`, `Balvinder Singh`, `Swaranjit Singh`, `Rajbir Singh`, and their phone numbers) are hardcoded in HTML.
 
 ### Hardcoded UI Strings & i18n
 - `src/app/pages/contact/contact.component.html:1-208` & `contact-info.component.ts:45`: All hero copy, `aria-label`s, field headings (`Address`, `Phone`, `Email`, `Quick Links`, `Support Our Mission`, `Management & Sevadars`, `Connect With Us`), role titles, and `"Get Directions"` are hardcoded English.
 
 ### Loading / Empty / Error States & Bugs
-- `src/app/pages/contact/contact.component.html:48,132,149,169,186`: Inconsistent `tel:` href formatting (`tel:804-514-2506` vs `tel:8045142506`).
+- `src/app/pages/contact/contact.component.html:48,132,149,169,186`: Inconsistent `tel:` href formatting (`tel:804-674-0718` vs `tel:8046740718`).
 - `src/app/pages/contact/contact.component.html`: No interactive contact/inquiry form exists (despite `.page-container > .contact-form-card` styling in `src/styles.css:255`).

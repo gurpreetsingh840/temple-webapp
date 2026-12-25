@@ -55,4 +55,16 @@ describe('ContactInfoService', () => {
     const service = await createService({ phone: '(804) 292-1546' });
     expect(service.getTelHref()).toBe('tel:8042921546');
   });
+
+  it('detects available phone values without accepting blank or non-string values', async () => {
+    const service = await createService({});
+
+    expect(service.hasPhoneNumber('+1 (804) 555-0123')).toBe(true);
+    expect(service.hasPhoneNumber('  804-555-0123  ')).toBe(true);
+    expect(service.hasPhoneNumber('')).toBe(false);
+    expect(service.hasPhoneNumber(' \t\n ')).toBe(false);
+    expect(service.hasPhoneNumber(null)).toBe(false);
+    expect(service.hasPhoneNumber(undefined)).toBe(false);
+    expect(service.hasPhoneNumber(8045550123)).toBe(false);
+  });
 });

@@ -426,7 +426,9 @@
           {{ 'common.getDirections' | translate }}
           <span class="sr-only">{{ 'a11y.opensInNewTab' | translate }}</span>
         </a>
-        <a [href]="contact.getTelHref()" class="visit-phone">{{ contact.phone }}</a>
+        @if (contact.hasPhoneNumber(contact.phone)) {
+          <a [href]="contact.getTelHref()" class="visit-phone">{{ contact.phone }}</a>
+        }
       </div>
     </div>
 

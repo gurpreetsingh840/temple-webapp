@@ -117,6 +117,23 @@ describe('SeoService', () => {
     expect(
       parsed['@graph'].some((item: { '@type': string }) => item['@type'] === 'BreadcrumbList')
     ).toBe(false);
+
+    const place = parsed['@graph'].find(
+      (item: { '@type': string }) => item['@type'] === 'PlaceOfWorship'
+    );
+    expect(place.geo).toEqual({
+      '@type': 'GeoCoordinates',
+      latitude: 37.479098,
+      longitude: -77.517181,
+    });
+    expect(place.openingHoursSpecification).toEqual([
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Sunday'],
+        opens: '05:30',
+        closes: '17:00',
+      },
+    ]);
   });
 
   it('adds normalized canonical and 3-level breadcrumbs for service detail pages', async () => {

@@ -1,7 +1,6 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { AppSettings } from '../../core/models/app-settings.model';
 import { SETTINGS_DATA_SOURCE, SettingsDataSource } from '../../core/config/settings-data-source';
 import { LOCALE_LOADER, LocaleLoader } from '../../core/i18n/locale-loader';
 import { LocaleService } from '../../core/i18n/locale.service';

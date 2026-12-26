@@ -96,6 +96,78 @@
   <article class="page-card">
     <div class="card-gradient-header">
       <span class="icon-badge" aria-hidden="true">
+        <i class="fa-solid fa-clock" aria-hidden="true"></i>
+      </span>
+      <h2 class="heading-2">{{ 'contact.hoursFaqTitle' | translate }}</h2>
+    </div>
+
+    <div class="card-body hours-faq-grid">
+      <div class="card-list-container">
+        <h3 class="contact-heading">{{ 'contact.hoursHeading' | translate }}</h3>
+        <dl class="hours-list">
+          @for (entry of settings.schedules().weeklyRhythm; track entry.id) {
+            <div class="hours-row">
+              <dt>{{ entry.label }}</dt>
+              <dd>{{ entry.time }}</dd>
+            </div>
+          }
+        </dl>
+        <p class="text-body hours-note">{{ 'contact.hoursNote' | translate }}</p>
+        <a routerLink="/services/weekly-programs" class="link-base hours-link">
+          <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+          {{ 'contact.fullScheduleLink' | translate }}
+        </a>
+      </div>
+
+      <div class="card-list-container">
+        <h3 class="contact-heading">{{ 'contact.faqHeading' | translate }}</h3>
+        <div class="faq-list">
+          @for (key of faqKeys; track key) {
+            <details class="faq-item">
+              <summary>
+                <span>{{ 'contact.faqItems.' + key + '.question' | translate }}</span>
+                <i class="fa-solid fa-chevron-down faq-chevron" aria-hidden="true"></i>
+              </summary>
+              <p class="text-body">{{ 'contact.faqItems.' + key + '.answer' | translate }}</p>
+            </details>
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="page-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
+        <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+      </span>
+      <h2 class="heading-2">{{ 'contact.mapHeading' | translate }}</h2>
+    </div>
+    <div class="card-body map-card-body">
+      <div class="map-frame">
+        <iframe
+          class="map-embed"
+          [src]="safeMapEmbedUrl()"
+          [title]="'contact.mapTitle' | translate: { temple: settings.temple().name }"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
+      <a
+        [href]="contactInfo.getMapsUrl()"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-base map-directions">
+        <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
+        {{ 'contact.mapDirections' | translate }}
+        <span class="sr-only">{{ 'a11y.opensInNewTab' | translate }}</span>
+      </a>
+    </div>
+  </article>
+
+  <article class="page-card">
+    <div class="card-gradient-header">
+      <span class="icon-badge" aria-hidden="true">
         <i class="fa-solid fa-users" aria-hidden="true"></i>
       </span>
       <h2 class="heading-2">{{ 'contact.managementTitle' | translate }}</h2>

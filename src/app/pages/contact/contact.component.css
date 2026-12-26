@@ -84,8 +84,125 @@
   margin-top: 1rem;
 }
 
+.hours-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.hours-list {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.hours-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.5rem;
+}
+
+.hours-row dt {
+  color: var(--heading-color);
+  font-weight: 600;
+}
+
+.hours-row dd {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.hours-note {
+  margin-bottom: 0.5rem;
+}
+
+.hours-link,
+.map-directions {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.faq-list {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.faq-item {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  padding: 0 0.85rem;
+}
+
+.faq-item summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  color: var(--heading-color);
+  font-weight: 600;
+  list-style: none;
+  padding: 0.6rem 0;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-chevron {
+  flex-shrink: 0;
+  color: var(--accent-saffron-strong);
+  transition: transform 200ms var(--ease-out);
+}
+
+.faq-item[open] .faq-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-item p {
+  margin: 0 0 0.85rem;
+}
+
+.map-card-body {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.map-frame {
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+
+.map-embed {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-chevron {
+    transition: none;
+  }
+}
+
 @media (max-width: 768px) {
-  .contact-info-grid {
+  .contact-info-grid,
+  .hours-faq-grid {
     grid-template-columns: 1fr;
+  }
+
+  .map-embed {
+    height: 280px;
   }
 }

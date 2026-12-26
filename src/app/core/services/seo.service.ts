@@ -146,6 +146,23 @@ export class SeoService {
       placeOfWorship['telephone'] = contact.phone.trim();
     }
 
+    if (seo.geo) {
+      placeOfWorship['geo'] = {
+        '@type': 'GeoCoordinates',
+        latitude: seo.geo.latitude,
+        longitude: seo.geo.longitude,
+      };
+    }
+
+    if (seo.openingHours && seo.openingHours.length > 0) {
+      placeOfWorship['openingHoursSpecification'] = seo.openingHours.map(entry => ({
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: entry.dayOfWeek,
+        opens: entry.opens,
+        closes: entry.closes,
+      }));
+    }
+
     if (socialLinks.length > 0) {
       placeOfWorship['sameAs'] = socialLinks;
     }

@@ -86,6 +86,16 @@ function generateSeoPages(docsPath) {
   }
 
   console.log(`✓ Generated SEO HTML for ${ROUTES.length} routes`);
+
+  const sitemapPath = path.join(docsPath, 'sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    const today = new Date().toISOString().slice(0, 10);
+    const sitemap = fs
+      .readFileSync(sitemapPath, 'utf8')
+      .replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${today}</lastmod>`);
+    fs.writeFileSync(sitemapPath, sitemap, 'utf8');
+    console.log(`✓ Updated sitemap.xml <lastmod> to ${today}`);
+  }
 }
 
 if (require.main === module) {

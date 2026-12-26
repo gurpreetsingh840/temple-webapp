@@ -351,7 +351,33 @@
     "messagePlaceholder": "How can we help?",
     "submit": "Send message",
     "success": "Thank you - your message has been recorded. A sevadar will follow up soon.",
-    "error": "Your message could not be sent. Please call or email us instead."
+    "error": "Your message could not be sent. Please call or email us instead.",
+    "hoursFaqTitle": "Gurdwara Hours & Visitor Guide",
+    "hoursHeading": "Sunday Diwan & Program Hours",
+    "hoursNote": "For weekday visits or private ceremonies (Akhand Path, Sehaj Path, Anand Karaj, or Antim Ardas), please call or email ahead.",
+    "fullScheduleLink": "View full Sunday schedule",
+    "faqHeading": "Frequently Asked Questions",
+    "faqItems": {
+      "welcome": {
+        "question": "Is everyone welcome at the Gurudwara?",
+        "answer": "Yes. Everyone is warmly welcome regardless of background, faith, or culture to attend Diwan, listen to Kirtan, and share Guru ka Langar."
+      },
+      "dress": {
+        "question": "What should I wear when visiting?",
+        "answer": "Modest, comfortable clothing is recommended. Visitors are asked to remove shoes and cover their heads before entering the Darbar Hall; head coverings are available at the entrance."
+      },
+      "langar": {
+        "question": "Is Guru ka Langar free?",
+        "answer": "Yes. A freshly prepared vegetarian community meal (Guru ka Langar) is served free to all visitors following Sunday Diwan."
+      },
+      "ceremonies": {
+        "question": "How do I schedule a ceremony or visit during the week?",
+        "answer": "Please call or email the Gurudwara office using the contact details above to coordinate Akhand Path, Sehaj Path, Sukhmani Sahib, Anand Karaj, or Antim Ardas."
+      }
+    },
+    "mapHeading": "Location & Map",
+    "mapTitle": "Map showing {{temple}} location",
+    "mapDirections": "Open in Google Maps"
   },
   "gallery": {
     "heroTitle": "Image Gallery",

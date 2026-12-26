@@ -41,6 +41,20 @@ const localeLoader: LocaleLoader = {
       submit: 'Send message',
       success: 'Thank you - your message has been recorded.',
       error: 'Your message could not be sent.',
+      hoursFaqTitle: 'Gurdwara Hours & Visitor Guide',
+      hoursHeading: 'Sunday Diwan & Program Hours',
+      hoursNote: 'Call ahead for weekday visits.',
+      fullScheduleLink: 'View full Sunday schedule',
+      faqHeading: 'Frequently Asked Questions',
+      faqItems: {
+        welcome: { question: 'Is everyone welcome?', answer: 'Yes.' },
+        dress: { question: 'What should I wear?', answer: 'Modest clothing.' },
+        langar: { question: 'Is Langar free?', answer: 'Yes.' },
+        ceremonies: { question: 'How do I schedule?', answer: 'Call or email us.' },
+      },
+      mapHeading: 'Location & Map',
+      mapTitle: 'Map showing {{temple}} location',
+      mapDirections: 'Open in Google Maps',
     },
     forms: {
       required: '{{field}} is required.',
@@ -225,5 +239,19 @@ describe('ContactComponent', () => {
       'Enter a valid email address.'
     );
     expect(document.activeElement).toBe(emailInput);
+  });
+
+  it('renders Sunday hours, accessible FAQ disclosures, and lazy-loaded map embed', async () => {
+    await createComponent();
+    const root = fixture!.nativeElement as HTMLElement;
+
+    expect(root.textContent).toContain('Gurdwara Hours & Visitor Guide');
+    expect(root.querySelectorAll('details.faq-item').length).toBe(4);
+
+    const iframe = root.querySelector<HTMLIFrameElement>('iframe.map-embed');
+    expect(iframe).not.toBeNull();
+    expect(iframe!.getAttribute('loading')).toBe('lazy');
+    expect(iframe!.getAttribute('title')).toContain('Gurudwara Singh Sabha Richmond VA');
+    expect(root.querySelector('.map-directions')?.textContent).toContain('(opens in new tab)');
   });
 });

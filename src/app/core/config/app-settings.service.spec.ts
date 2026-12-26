@@ -184,8 +184,13 @@ describe('AppSettingsService', () => {
 
     expect(service.seo().siteUrl).toBe('https://custom-gurudwara.org');
     expect(service.seo().alternateNames).toEqual(DEFAULT_APP_SETTINGS.seo.alternateNames);
-    expect(service.seo().defaultImageWidth).toBe(2880);
-    expect(service.seo().defaultImageHeight).toBe(1920);
+    expect(service.seo().defaultImageWidth).toBe(1200);
+    expect(service.seo().defaultImageHeight).toBe(630);
+    expect(service.seo().geo).toEqual({
+      latitude: 37.479098,
+      longitude: -77.517181,
+    });
+    expect(service.seo().openingHours?.[0]?.dayOfWeek).toEqual(['Sunday']);
   });
 
 });

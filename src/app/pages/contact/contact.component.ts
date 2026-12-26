@@ -4,6 +4,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
+import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { AppSettingsService } from '../../core/config/app-settings.service';
 import { LocaleService } from '../../core/i18n/locale.service';
@@ -36,10 +37,21 @@ export class ContactComponent {
   readonly settings = inject(AppSettingsService);
   private readonly locale = inject(LocaleService);
   private readonly fb = inject(FormBuilder);
+  private readonly sanitizer = inject(DomSanitizer);
 
   readonly submitted = signal(false);
   readonly status = signal<InquiryStatus>('idle');
   readonly showInquiryForm = computed(() => this.settings.features()['contactInquiryForm'] === true);
+  readonly faqKeys = ['welcome', 'dress', 'langar', 'ceremonies'];
+  readonly safeMapEmbedUrl = computed(() => {
+    const addr = this.settings.contact();
+    const query = encodeURIComponent(
+      `${addr.street}, ${addr.city}, ${addr.state} ${addr.zip}`.trim()
+    );
+    return this.sanitizer.bypassSecurityTrustResourceUrl(
+      `https://maps.google.com/maps?q=${query}&t=&z=15&ie=UTF8&iwloc=&output=embed`
+    );
+  });
 
   readonly inquiryForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],

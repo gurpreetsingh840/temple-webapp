@@ -5,7 +5,6 @@ import { AppSettingsService } from '../../core/config/app-settings.service';
 import { SETTINGS_DATA_SOURCE, SettingsDataSource } from '../../core/config/settings-data-source';
 import { LocaleService } from '../../core/i18n/locale.service';
 import { AnalyticsService } from '../../shared/services/analytics.service';
-import { ContactInfoService } from '../../shared/services/contact-info.service';
 import { EventsService } from '../events/events.service';
 import { HomeComponent } from './home.component';
 

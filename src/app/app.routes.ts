@@ -1,14 +1,9 @@
 import { Routes } from '@angular/router';
-import { AboutComponent } from './pages/about/about.component';
-import { EventsComponent } from './pages/events/events.component';
-import { HomeComponent } from './pages/home/home.component';
-import { ImageGalleryComponent } from './pages/image-gallery/image-gallery.component';
-import { NotFoundComponent } from './pages/not-found/not-found.component';
 
 export const routes: Routes = [
   {
     path: '',
-    component: HomeComponent,
+    loadComponent: () => import('./pages/home/home.component').then(m => m.HomeComponent),
     data: {
       titleKey: 'meta.home.title',
       descriptionKey: 'meta.home.description',
@@ -17,17 +12,18 @@ export const routes: Routes = [
   },
   {
     path: 'about',
-    component: AboutComponent,
+    loadComponent: () => import('./pages/about/about.component').then(m => m.AboutComponent),
     data: { titleKey: 'meta.about.title', descriptionKey: 'meta.about.description' },
   },
   {
     path: 'gallery',
-    component: ImageGalleryComponent,
+    loadComponent: () =>
+      import('./pages/image-gallery/image-gallery.component').then(m => m.ImageGalleryComponent),
     data: { titleKey: 'meta.gallery.title', descriptionKey: 'meta.gallery.description' },
   },
   {
     path: 'events',
-    component: EventsComponent,
+    loadComponent: () => import('./pages/events/events.component').then(m => m.EventsComponent),
     data: { titleKey: 'meta.events.title', descriptionKey: 'meta.events.description' },
   },
   {
@@ -120,7 +116,8 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    component: NotFoundComponent,
+    loadComponent: () =>
+      import('./pages/not-found/not-found.component').then(m => m.NotFoundComponent),
     data: {
       titleKey: 'meta.notFound.title',
       descriptionKey: 'meta.notFound.description',

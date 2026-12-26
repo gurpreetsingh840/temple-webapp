@@ -7,12 +7,25 @@ export interface TempleSettings {
   logoPath: string;
 }
 
+export interface SeoGeoSettings {
+  latitude: number;
+  longitude: number;
+}
+
+export interface SeoOpeningHoursEntry {
+  dayOfWeek: string[];
+  opens: string;
+  closes: string;
+}
+
 export interface SeoSettings {
   siteUrl: string;
   alternateNames: string[];
   defaultImagePath: string;
   defaultImageWidth: number;
   defaultImageHeight: number;
+  geo?: SeoGeoSettings;
+  openingHours?: SeoOpeningHoursEntry[];
 }
 
 export interface ContactSettings {
@@ -108,8 +121,19 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
       'Sikh Temple Richmond VA',
     ],
     defaultImagePath: 'assets/golden-temple-dawn.jpg',
-    defaultImageWidth: 2880,
-    defaultImageHeight: 1920,
+    defaultImageWidth: 1200,
+    defaultImageHeight: 630,
+    geo: {
+      latitude: 37.479098,
+      longitude: -77.517181,
+    },
+    openingHours: [
+      {
+        dayOfWeek: ['Sunday'],
+        opens: '05:30',
+        closes: '17:00',
+      },
+    ],
   },
   contact: {
     street: '6611 Elkhart Road',

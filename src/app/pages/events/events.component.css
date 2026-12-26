@@ -9,7 +9,7 @@
 }
 
 .events-content {
-  width: min(100% - 2rem, 72rem);
+  width: min(calc(100% - var(--content-gutter) * 2), var(--content-max-width));
   margin-inline: auto;
 }
 
@@ -57,14 +57,7 @@
 .category-filters button:hover {
   border-color: var(--accent-saffron);
   background: var(--accent-saffron-strong);
-  color: #fff;
-}
-
-:host-context([data-theme='dark']) .month-pills button.is-current,
-:host-context([data-theme='dark']) .month-pills button:hover,
-:host-context([data-theme='dark']) .category-filters button.is-selected,
-:host-context([data-theme='dark']) .category-filters button:hover {
-  color: #0f141e;
+  color: var(--accent-contrast);
 }
 
 .event-month {
@@ -102,12 +95,12 @@
   border-radius: 1rem;
   background: var(--bg-surface);
   padding: clamp(1rem, 3vw, 1.6rem);
-  box-shadow: 0 10px 24px rgb(var(--shadow-color) / 0.05);
+  box-shadow: var(--event-card-shadow);
 }
 
 .event-card.calendar-open {
   position: relative;
-  z-index: 1;
+  z-index: 30;
 }
 
 .event-date-column {
@@ -117,33 +110,28 @@
   gap: 0.55rem;
 }
 
-.gregorian-date {
-  display: flex;
+.event-date-badge {
   width: 5.2rem;
   min-height: 6rem;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 0.8rem;
-  background: linear-gradient(150deg, #24395f, #16233c);
-  color: #fff;
   line-height: 1.1;
 }
 
-.gregorian-date span {
+.event-date-badge span {
+  color: var(--date-badge-accent);
   font-size: 0.85rem;
   font-weight: 600;
   text-transform: uppercase;
 }
 
-.gregorian-date strong {
+.event-date-badge strong {
   margin-block: 0.15rem;
   font-size: 2rem;
   font-weight: 700;
 }
 
-.gregorian-date small {
-  color: #f3f1ec;
+.event-date-badge small {
+  color: var(--date-badge-muted);
   font-size: 0.75rem;
 }
 
@@ -227,24 +215,16 @@
   text-underline-offset: 0.18em;
 }
 
-.event-location {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--accent-saffron-strong);
-  font-size: 0.88rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
 .calendar-dropdown {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   margin-top: 0.75rem;
 }
 
 .calendar-trigger {
+  position: relative;
+  z-index: 22;
   display: inline-flex;
   min-height: 44px;
   align-items: center;
@@ -259,17 +239,9 @@
   padding: 0.55rem 0.8rem;
 }
 
-.calendar-backdrop {
-  position: fixed;
-  z-index: 20;
-  inset: 0;
-  border: 0;
-  background: rgb(15 20 30 / 0.42);
-}
-
 .calendar-options {
   position: absolute;
-  z-index: 21;
+  z-index: 22;
   top: calc(100% + 0.45rem);
   left: 0;
   display: grid;
@@ -278,7 +250,7 @@
   border-radius: 0.8rem;
   background: var(--bg-surface);
   padding: 0.4rem;
-  box-shadow: 0 16px 36px rgb(var(--shadow-color) / 0.18);
+  box-shadow: var(--shadow-lift);
 }
 
 .calendar-options a {
@@ -293,7 +265,8 @@
   text-decoration: none;
 }
 
-.calendar-options a:hover {
+.calendar-options a:hover,
+.calendar-options a:focus-visible {
   background: var(--bg-subtle);
 }
 
@@ -303,11 +276,7 @@
 }
 
 .events-message {
-  border: 1px solid var(--border-color);
-  border-radius: 0.8rem;
-  background: var(--bg-surface);
-  padding: 1.25rem;
-  color: var(--text-secondary);
+  margin: 0;
 }
 
 @media (max-width: 1120px) {
@@ -333,18 +302,27 @@
     align-items: center;
   }
 
-  .gregorian-date {
+  .event-date-badge {
     width: 4.3rem;
     min-height: 5.1rem;
     grid-row: span 2;
   }
 
-  .gregorian-date strong {
+  .event-date-badge strong {
     font-size: 1.7rem;
   }
 
   .event-title-row {
     flex-direction: column;
     gap: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .month-pills button,
+  .category-filters button,
+  .event-card,
+  .read-more-button {
+    transition: none;
   }
 }

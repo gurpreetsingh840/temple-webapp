@@ -1,23 +1,154 @@
 {
-    "donation": {
-        "enabled": false,
-        "paypalLink": "https://www.paypal.com/donate"
+  "temple": {
+    "name": "Gurudwara Singh Sabha Richmond VA",
+    "shortName": "Gurudwara Singh Sabha",
+    "locationSubtitle": "Richmond, Virginia",
+    "logoPath": "assets/khanda.svg"
+  },
+  "contact": {
+    "street": "6611 Elkhart Road",
+    "city": "N. Chesterfield",
+    "state": "VA",
+    "zip": "23235",
+    "phone": "804-674-0718",
+    "email": "ssricva@gmail.com",
+    "mapsBaseUrl": "https://www.google.com/maps/dir/?api=1"
+  },
+  "management": [
+    {
+      "id": "sewadar-in-chief",
+      "role": "Sewadar-in-Chief",
+      "name": "Surinder Singh",
+      "phone": ""
     },
-    "banners": {
-        "cacheTimeoutSeconds": 18000,
-        "dismissTimeoutSeconds": 432000,
-        "dataUrl": "/assets/data/banners.json"
+    {
+      "id": "head-granthi",
+      "role": "Head Granthi",
+      "name": "Balvinder Singh",
+      "phone": ""
     },
-    "firebase": {
-        "apiKey": "AIzaSyCYsCeeExRWBaTu5e9qt_oqrdHZvc__Ny4",
-        "authDomain": "tample-webapp.firebaseapp.com",
-        "projectId": "tample-webapp",
-        "storageBucket": "tample-webapp.firebasestorage.app",
-        "messagingSenderId": "1079933305594",
-        "appId": "1:1079933305594:web:125be2c3d1cc99e0083f43",
-        "measurementId": "G-GTTZJW7SP9"
+    {
+      "id": "ragi-swaranjit",
+      "role": "Ragi",
+      "name": "Swaranjit Singh",
+      "phone": ""
     },
-    "socialLinks": {
-        "facebook": "https://www.facebook.com/share/1ABppx2QkK/?mibextid=wwXIfr"
+    {
+      "id": "ragi-rajbir",
+      "role": "Ragi",
+      "name": "Rajbir Singh",
+      "phone": ""
     }
+  ],
+  "schedules": {
+    "weeklyRhythm": [
+      {
+        "id": "sunday-deewan",
+        "label": "Sunday Deewan",
+        "time": "10:30 AM"
+      },
+      {
+        "id": "guru-ka-langar",
+        "label": "Guru ka Langar",
+        "time": "1:15 PM"
+      },
+      {
+        "id": "khalsa-school",
+        "label": "Khalsa School",
+        "time": "Sundays · 11 AM"
+      }
+    ],
+    "sundayDeewan": [
+      {
+        "id": "prakash",
+        "label": "Prakash Guru Granth Sahib ji",
+        "time": "5:30 AM"
+      },
+      {
+        "id": "nitnem",
+        "label": "Nitnem Panj Baniyan",
+        "time": "6:00 AM"
+      },
+      {
+        "id": "sukhmani-sahib",
+        "label": "Paath Sri Sukhmani Sahib",
+        "time": "10:30 AM"
+      },
+      {
+        "id": "kirtan",
+        "label": "Kirtan",
+        "time": "12:00 PM - 1:00 PM"
+      },
+      {
+        "id": "ardas",
+        "label": "Ardas te Samapti",
+        "time": "1:15 PM"
+      },
+      {
+        "id": "langar",
+        "label": "Guru ka Langar",
+        "time": "1:15 PM"
+      }
+    ],
+    "khalsaSchool": [
+      {
+        "id": "khalsa-school-assembly",
+        "label": "Assembly & Attendance",
+        "time": "10:55 AM"
+      },
+      {
+        "id": "khalsa-school-class",
+        "label": "Class Time",
+        "time": "11:00 AM - 12:00 PM"
+      },
+      {
+        "id": "khalsa-school-announcements",
+        "label": "Assembly & Announcements",
+        "time": "12:45 PM"
+      }
+    ],
+    "gurmatMusic": [
+      {
+        "id": "gurmat-music-classes",
+        "label": "Gurmat Music Classes",
+        "time": "Sundays · 3:00 PM - 5:00 PM"
+      }
+    ]
+  },
+  "volunteer": {
+    "name": "Sandeep Kaur",
+    "email": "ssricva@gmail.com"
+  },
+  "gallery": {
+    "dataUrl": "/assets/data/gallery.json"
+  },
+  "donation": {
+    "enabled": false,
+    "paypalLink": "https://www.paypal.com/donate"
+  },
+  "banners": {
+    "cacheTimeoutSeconds": 18000,
+    "dismissTimeoutSeconds": 432000,
+    "dataUrl": "/assets/data/banners.json"
+  },
+  "firebase": {
+    "apiKey": "AIzaSyCYsCeeExRWBaTu5e9qt_oqrdHZvc__Ny4",
+    "authDomain": "tample-webapp.firebaseapp.com",
+    "projectId": "tample-webapp",
+    "storageBucket": "tample-webapp.firebasestorage.app",
+    "messagingSenderId": "1079933305594",
+    "appId": "1:1079933305594:web:125be2c3d1cc99e0083f43",
+    "measurementId": "G-GTTZJW7SP9"
+  },
+  "socialLinks": {
+    "facebook": "https://www.facebook.com/share/1ABppx2QkK/?mibextid=wwXIfr",
+    "github": "https://github.com/gurpreetsingh840/temple-webapp"
+  },
+  "features": {
+    "donations": true,
+    "events": true,
+    "gallery": true,
+    "announcements": true,
+    "contactInquiryForm": false
+  }
 }

@@ -2,8 +2,10 @@ import { HttpClient, provideHttpClient } from '@angular/common/http';
 import { ApplicationConfig, ErrorHandler, inject, provideAppInitializer } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
+import { AppSettingsService } from './core/config/app-settings.service';
+import { JsonSettingsDataSource, SETTINGS_DATA_SOURCE } from './core/config/settings-data-source';
+import { LocaleService } from './core/i18n/locale.service';
 import { VersionService } from './services/version.service';
-import { AppSettingsService } from './shared/services/app-settings.service';
 import { GlobalErrorHandler } from './shared/services/global-error-handler.service';
 
 import { getAnalytics } from 'firebase/analytics';
@@ -13,32 +15,34 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
     provideHttpClient(),
+    {
+      provide: SETTINGS_DATA_SOURCE,
+      useClass: JsonSettingsDataSource,
+    },
     provideAppInitializer(() => {
-
       // create local promise
       const appSettingsService = inject(AppSettingsService);
+      const localeService = inject(LocaleService);
       const http = inject(HttpClient);
       const versionService = new VersionService(http);
 
-      const promise = new Promise<boolean>((resolve, reject) => {
-        appSettingsService.loadSettings().then(() => {
+      return Promise.all([appSettingsService.loadSettings(), localeService.loadLocale()]).then(
+        async () => {
           loadFireBase(appSettingsService);
-          versionService.checkVersion().finally(() => {
-            resolve(true);
-          });
-        }, (error) => {
-          console.error('Failed to check version:', error);
-          reject(false);
-        });
-      });
-
-      return promise;
+          try {
+            await versionService.checkVersion();
+          } catch (error) {
+            console.error('Failed to check version:', error);
+          }
+          return true;
+        }
+      );
     }),
     {
       provide: ErrorHandler,
-      useClass: GlobalErrorHandler
-    }
-  ]
+      useClass: GlobalErrorHandler,
+    },
+  ],
 };
 
 function loadFireBase(appSettingsService: AppSettingsService) {

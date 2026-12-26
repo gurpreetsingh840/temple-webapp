@@ -1,26 +1,81 @@
-import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { PageHeroComponent } from "../../shared/components/page-hero/page-hero.component";
+import { HttpClient } from '@angular/common/http';
+import { ChangeDetectorRef, Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { A11yModule } from '@angular/cdk/a11y';
+import { firstValueFrom } from 'rxjs';
+import { AppSettingsService } from '../../core/config/app-settings.service';
+import { LocaleService } from '../../core/i18n/locale.service';
+import { PageHeroComponent } from '../../shared/components/page-hero/page-hero.component';
 import { RevealDirective } from '../../shared/directives/reveal.directive';
+import { TranslatePipe } from '../../shared/pipes/translate.pipe';
+
+interface GalleryManifestImage {
+  id?: number;
+  src: string;
+  titleKey?: string;
+  title?: string;
+}
+
+interface GalleryManifest {
+  images: GalleryManifestImage[];
+}
+
+export interface GalleryImage {
+  id?: number;
+  src: string;
+  titleKey?: string;
+  title?: string;
+}
 
 @Component({
   selector: 'app-image-gallery',
   standalone: true,
   templateUrl: './image-gallery.component.html',
   styleUrls: ['./image-gallery.component.css'],
-  imports: [CommonModule, PageHeroComponent, A11yModule, RevealDirective]
+  imports: [A11yModule, PageHeroComponent, RevealDirective, TranslatePipe],
 })
 export class ImageGalleryComponent implements OnDestroy, OnInit {
-  @ViewChild('previousButton') private previousButton?: ElementRef<HTMLButtonElement>;
-  @ViewChild('nextButton') private nextButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('previousButton', { read: ElementRef })
+  private previousButton?: ElementRef<HTMLButtonElement>;
+  @ViewChild('nextButton', { read: ElementRef })
+  private nextButton?: ElementRef<HTMLButtonElement>;
 
-  selectedImage?: GalleryImage = undefined;
+  private readonly http = inject(HttpClient);
+  private readonly settings = inject(AppSettingsService);
+  private readonly locale = inject(LocaleService);
+  private readonly cdr = inject(ChangeDetectorRef);
+
+  selectedImage?: GalleryImage;
   images: GalleryImage[] = [];
   keyboardNavigationDirection: 'previous' | 'next' | null = null;
+  isLoading = true;
+  loadError = false;
   private previousBodyOverflow: string | null = null;
+  private triggerElement: HTMLElement | null = null;
+  private destroyed = false;
+  private readonly imageErrors = new Set<string>();
 
-  openLightbox(image: GalleryImage): void {
+  async ngOnInit(): Promise<void> {
+    await this.loadGallery();
+  }
+
+  imageTitle(image: GalleryImage): string {
+    if (image.titleKey) {
+      const translated = this.locale.instant(image.titleKey);
+      if (translated !== image.titleKey) {
+        return translated;
+      }
+    }
+    return image.title ?? image.src;
+  }
+
+  openLightbox(image: GalleryImage, trigger?: EventTarget | null): void {
+    if (trigger instanceof HTMLElement) {
+      this.triggerElement = trigger;
+    } else if (typeof document !== 'undefined') {
+      const active = document.activeElement;
+      this.triggerElement = active instanceof HTMLElement ? active : null;
+    }
+
     if (!this.selectedImage) {
       this.previousBodyOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
@@ -33,6 +88,10 @@ export class ImageGalleryComponent implements OnDestroy, OnInit {
     this.keyboardNavigationDirection = null;
     this.selectedImage = undefined;
     this.restoreBodyOverflow();
+
+    const trigger = this.triggerElement;
+    this.triggerElement = null;
+    trigger?.focus({ preventScroll: true });
   }
 
   closeOnBackdrop(event: MouseEvent): void {
@@ -42,7 +101,7 @@ export class ImageGalleryComponent implements OnDestroy, OnInit {
   }
 
   nextImage(): void {
-    if (this.selectedImage) {
+    if (this.selectedImage && this.images.length > 0) {
       const currentIndex = this.images.indexOf(this.selectedImage);
       const nextIndex = (currentIndex + 1) % this.images.length;
       this.selectedImage = this.images[nextIndex];
@@ -50,7 +109,7 @@ export class ImageGalleryComponent implements OnDestroy, OnInit {
   }
 
   prevImage(): void {
-    if (this.selectedImage) {
+    if (this.selectedImage && this.images.length > 0) {
       const currentIndex = this.images.indexOf(this.selectedImage);
       const prevIndex = (currentIndex - 1 + this.images.length) % this.images.length;
       this.selectedImage = this.images[prevIndex];
@@ -95,49 +154,55 @@ export class ImageGalleryComponent implements OnDestroy, OnInit {
     }
   }
 
-  ngOnInit(): void {
-    const imagesFolder = 'assets/images/gallery';
+  markImageError(src: string): void {
+    this.imageErrors.add(src);
+  }
 
-    // Curated order: lead with the darbar sahib and the sangat, then the grounds.
-    const gallery: Array<{ id: number; title: string }> = [
-      { id: 1, title: 'Sri Guru Granth Sahib Ji beneath the canopy in the darbar sahib' },
-      { id: 15, title: 'The darbar sahib adorned with flowers' },
-      { id: 21, title: 'The congregation gathered for Sunday deewan' },
-      { id: 23, title: 'The darbar sahib during Sunday deewan' },
-      { id: 20, title: 'Sangat seated for kirtan and katha' },
-      { id: 19, title: 'The sangat gathered before the darbar sahib' },
-      { id: 7, title: 'The Gurudwara Singh Sabha Richmond roadside sign' },
-      { id: 5, title: 'The gurdwara building beside the Nishan Sahib' },
-      { id: 6, title: 'The Nishan Sahib flying above the gurdwara grounds' },
-      { id: 3, title: 'The exterior of Gurudwara Singh Sabha Richmond' },
-      { id: 9, title: 'The parking area and grounds' },
-      { id: 17, title: 'The gurdwara building on a clear day' },
-      { id: 14, title: 'The darbar hall during a program' },
-      { id: 22, title: 'The darbar hall during a kirtan program' },
-      { id: 16, title: 'The darbar hall before the sangat arrives' },
-      { id: 10, title: 'The west wing of the gurdwara' },
-      { id: 18, title: 'The hallway toward the darbar sahib' },
-      { id: 12, title: 'The hallway leading into the darbar sahib' },
-      { id: 13, title: 'A carpeted hallway inside the gurdwara' },
-      { id: 2, title: 'The darbar sahib prepared for a deewan' },
-      { id: 24, title: 'The darbar hall with screens for the congregation' },
-      { id: 8, title: 'The gurdwara entrance sign' },
-      { id: 11, title: 'The blue entrance doors of the gurdwara' },
-      { id: 4, title: 'The gurdwara parking and entrance' }
-    ];
-
-    this.images = gallery.map((image) => ({
-      src: `${imagesFolder}/gallery-image-${image.id}.webp`,
-      title: image.title
-    }));
+  hasImageError(src: string): boolean {
+    return this.imageErrors.has(src);
   }
 
   ngOnDestroy(): void {
+    this.destroyed = true;
     this.restoreBodyOverflow();
   }
 
   revealDelay(index: number): number {
     return Math.min(index * 45, 360);
+  }
+
+  private async loadGallery(): Promise<void> {
+    this.isLoading = true;
+    this.loadError = false;
+
+    try {
+      await this.settings.loadSettings();
+      const dataUrl = this.settings.gallery().dataUrl || '/assets/data/gallery.json';
+      const manifest = await firstValueFrom(this.http.get<GalleryManifest>(dataUrl));
+      if (this.destroyed) {
+        return;
+      }
+      this.images = Array.isArray(manifest?.images)
+        ? manifest.images
+            .filter(image => image && typeof image.src === 'string')
+            .map(image => ({
+              id: image.id,
+              src: image.src,
+              titleKey: image.titleKey,
+              title: image.title,
+            }))
+        : [];
+      this.isLoading = false;
+    } catch (error) {
+      if (this.destroyed) {
+        return;
+      }
+      console.error('Failed to load gallery manifest:', error);
+      this.loadError = true;
+      this.isLoading = false;
+    }
+
+    this.cdr.detectChanges();
   }
 
   private restoreBodyOverflow(): void {
@@ -146,9 +211,4 @@ export class ImageGalleryComponent implements OnDestroy, OnInit {
       this.previousBodyOverflow = null;
     }
   }
-}
-
-interface GalleryImage {
-  src: string,
-  title: string
 }

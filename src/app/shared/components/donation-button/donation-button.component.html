@@ -1,30 +1,30 @@
-@if (donationSettings) {
-    <div class="support-section">
-        @if (showTitle()) {
-            <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-3">
-                {{ getSupportMessage().title }}
-            </h3>
-            <p class="text-gray-600 dark:text-gray-300 mb-4">
-                {{ getSupportMessage().description }}
-            </p>
-        }
+@if (donationSettings(); as donation) {
+  <div class="support-section">
+    @if (showTitle()) {
+      <h3 class="heading-3 support-title">{{ supportMessage().title }}</h3>
+      <p class="text-body support-description">{{ supportMessage().description }}</p>
+    }
 
-        @if (donationSettings.enabled) {
-            <a [href]="donationSettings.paypalLink" target="_blank" rel="noopener noreferrer"
-                [class]="buttonClass() || 'inline-flex items-center justify-center px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white font-medium rounded-lg transition-colors duration-200'">
-                <i class="fa-solid fa-heart mr-2"></i>
-                Donate Now
-            </a>
-        } @else {
-            <div class="text-gray-600 dark:text-gray-300">
-                <p>{{ contactMessage }}</p>
-                @if (context() !== 'contact') {
-                    <a routerLink="/contact" (click)="trackContactManagement()"
-                        class="text-orange-600 dark:text-orange-400 hover:underline mt-2 inline-block">
-                        Contact Management →
-                    </a>
-                }
-            </div>
-        }
-    </div>
+    @if (donation.enabled) {
+      <a
+        [href]="donation.paypalLink"
+        target="_blank"
+        rel="noopener noreferrer"
+        [class]="resolvedButtonClass()">
+        <i class="fa-solid fa-heart" aria-hidden="true"></i>
+        {{ 'donation.donateNow' | translate }}
+        <span class="sr-only">{{ 'a11y.opensInNewTab' | translate }}</span>
+      </a>
+    } @else {
+      <p class="text-body support-description">{{ 'donation.contactMessage' | translate }}</p>
+      @if (context() !== 'contact') {
+        <a
+          routerLink="/contact"
+          class="link-base"
+          (click)="trackContactManagement()">
+          {{ 'donation.contactManagement' | translate }}
+        </a>
+      }
+    }
+  </div>
 }

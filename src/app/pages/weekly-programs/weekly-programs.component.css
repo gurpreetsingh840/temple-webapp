@@ -2,23 +2,85 @@
   display: block;
 }
 
-.heading-2 {
-  color: var(--heading-color);
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 3vw, 2.4rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
+.programs-grid {
+  margin-block: 1.25rem;
 }
 
-.list-item {
-  align-items: flex-start;
-  line-height: 1.6;
+.programs-section-block {
+  margin-bottom: 0.5rem;
+}
+
+.programs-subheading {
+  margin: 0 0 0.85rem;
+}
+
+.programs-list-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.85rem;
+  color: var(--heading-color);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.programs-list-heading i {
+  color: var(--accent-saffron-strong);
+}
+
+.programs-note {
+  margin: 0;
+}
+
+.programs-contact-block + .programs-contact-block {
+  margin-top: 1rem;
+}
+
+.programs-contact-block p {
+  margin: 0;
+}
+
+.programs-contact-block i {
+  margin-right: 0.35rem;
+}
+
+.programs-contact-detail {
+  margin-top: 0.35rem !important;
+  padding-left: 1.35rem;
+}
+
+.programs-info {
+  margin-top: 1.25rem;
+}
+
+.programs-info p {
+  margin: 0;
+}
+
+.programs-register {
+  margin-top: 0.75rem;
 }
 
 .special-programs-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
+}
+
+.programs-special-heading {
+  margin: 0 0 0.35rem;
+}
+
+.programs-cta {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  text-align: center;
+}
+
+.programs-cta p {
+  margin: 0;
 }
 
 @media (max-width: 48rem) {

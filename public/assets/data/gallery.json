@@ -1,0 +1,124 @@
+{
+  "images": [
+    {
+      "id": 1,
+      "src": "assets/images/gallery/gallery-image-1.webp",
+      "titleKey": "gallery.imageTitles.darbarCanopy"
+    },
+    {
+      "id": 15,
+      "src": "assets/images/gallery/gallery-image-15.webp",
+      "titleKey": "gallery.imageTitles.darbarFlowers"
+    },
+    {
+      "id": 21,
+      "src": "assets/images/gallery/gallery-image-21.webp",
+      "titleKey": "gallery.imageTitles.congregationSunday"
+    },
+    {
+      "id": 23,
+      "src": "assets/images/gallery/gallery-image-23.webp",
+      "titleKey": "gallery.imageTitles.darbarSunday"
+    },
+    {
+      "id": 20,
+      "src": "assets/images/gallery/gallery-image-20.webp",
+      "titleKey": "gallery.imageTitles.sangatKirtan"
+    },
+    {
+      "id": 19,
+      "src": "assets/images/gallery/gallery-image-19.webp",
+      "titleKey": "gallery.imageTitles.sangatDarbar"
+    },
+    {
+      "id": 7,
+      "src": "assets/images/gallery/gallery-image-7.webp",
+      "titleKey": "gallery.imageTitles.roadsideSign"
+    },
+    {
+      "id": 5,
+      "src": "assets/images/gallery/gallery-image-5.webp",
+      "titleKey": "gallery.imageTitles.buildingNishan"
+    },
+    {
+      "id": 6,
+      "src": "assets/images/gallery/gallery-image-6.webp",
+      "titleKey": "gallery.imageTitles.nishanSahib"
+    },
+    {
+      "id": 3,
+      "src": "assets/images/gallery/gallery-image-3.webp",
+      "titleKey": "gallery.imageTitles.exterior"
+    },
+    {
+      "id": 9,
+      "src": "assets/images/gallery/gallery-image-9.webp",
+      "titleKey": "gallery.imageTitles.parkingGrounds"
+    },
+    {
+      "id": 17,
+      "src": "assets/images/gallery/gallery-image-17.webp",
+      "titleKey": "gallery.imageTitles.buildingClearDay"
+    },
+    {
+      "id": 14,
+      "src": "assets/images/gallery/gallery-image-14.webp",
+      "titleKey": "gallery.imageTitles.darbarProgram"
+    },
+    {
+      "id": 22,
+      "src": "assets/images/gallery/gallery-image-22.webp",
+      "titleKey": "gallery.imageTitles.darbarKirtan"
+    },
+    {
+      "id": 16,
+      "src": "assets/images/gallery/gallery-image-16.webp",
+      "titleKey": "gallery.imageTitles.darbarEmpty"
+    },
+    {
+      "id": 10,
+      "src": "assets/images/gallery/gallery-image-10.webp",
+      "titleKey": "gallery.imageTitles.westWing"
+    },
+    {
+      "id": 18,
+      "src": "assets/images/gallery/gallery-image-18.webp",
+      "titleKey": "gallery.imageTitles.hallwayDarbar"
+    },
+    {
+      "id": 12,
+      "src": "assets/images/gallery/gallery-image-12.webp",
+      "titleKey": "gallery.imageTitles.hallway"
+    },
+    {
+      "id": 13,
+      "src": "assets/images/gallery/gallery-image-13.webp",
+      "titleKey": "gallery.imageTitles.carpetedHallway"
+    },
+    {
+      "id": 2,
+      "src": "assets/images/gallery/gallery-image-2.webp",
+      "titleKey": "gallery.imageTitles.darbarDeewan"
+    },
+    {
+      "id": 24,
+      "src": "assets/images/gallery/gallery-image-24.webp",
+      "titleKey": "gallery.imageTitles.darbarScreens"
+    },
+    {
+      "id": 8,
+      "src": "assets/images/gallery/gallery-image-8.webp",
+      "titleKey": "gallery.imageTitles.entranceSign"
+    },
+    {
+      "id": 11,
+      "src": "assets/images/gallery/gallery-image-11.webp",
+      "titleKey": "gallery.imageTitles.blueDoors"
+    },
+    {
+      "id": 4,
+      "src": "assets/images/gallery/gallery-image-4.webp",
+      "titleKey": "gallery.imageTitles.parkingEntrance"
+    }
+  ]
+}

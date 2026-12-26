@@ -1,8 +1,1 @@
-export interface AppSettings {
-    donation: DonationSettings;
-}
-
-export interface DonationSettings {
-    enabled: boolean;
-    paypalLink: string;
-}
+export * from '../../core/models/app-settings.model';

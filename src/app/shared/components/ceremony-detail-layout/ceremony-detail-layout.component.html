@@ -1,0 +1,81 @@
+<app-page-hero
+  [title]="titleKey() | translate"
+  [description]="heroDescriptionKey() | translate"
+  [eyebrowKey]="eyebrowKey()"
+  [icon]="icon()" />
+
+<section
+  class="page-container ceremony-page"
+  [attr.aria-label]="sectionLabelKey() | translate">
+  <div class="service-detail-layout">
+    <article class="page-card service-detail-content">
+      <div class="card-gradient-header">
+        <span class="icon-badge" aria-hidden="true">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="1.8"
+              [attr.d]="icon()" />
+          </svg>
+        </span>
+        <h2 class="heading-2">{{ titleKey() | translate }}</h2>
+      </div>
+
+      <div class="card-body">
+        @if (quoteKey()) {
+          <blockquote class="callout-quote ceremony-quote">
+            {{ quoteKey() | translate }}
+          </blockquote>
+        }
+
+        <div class="ceremony-prose">
+          @for (paragraphKey of paragraphKeys(); track paragraphKey) {
+            <p class="text-body">{{ paragraphKey | translate }}</p>
+          }
+        </div>
+
+        <div class="grid-2-cols ceremony-lists">
+          <div class="card-list-container">
+            <h3 class="ceremony-list-heading">
+              <i class="fa-solid fa-clock" aria-hidden="true"></i>
+              {{ 'services.sectionDetails' | translate }}
+            </h3>
+            <ul class="feature-list">
+              @for (detailKey of detailsKeys(); track detailKey) {
+                <li class="feature-item">
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  <span>{{ detailKey | translate }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div class="card-list-container">
+            <h3 class="ceremony-list-heading">
+              <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+              {{ 'services.sectionBooking' | translate }}
+            </h3>
+            <ul class="feature-list">
+              @for (bookingKey of bookingKeys(); track bookingKey) {
+                <li class="feature-item">
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  <span>{{ bookingKey | translate }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <aside class="service-inquiry" aria-labelledby="service-inquiry-title">
+      <p class="section-eyebrow">{{ 'services.hereToHelp' | translate }}</p>
+      <h2 id="service-inquiry-title">{{ 'services.inquiryTitle' | translate }}</h2>
+      <p>{{ inquiryBodyText() }}</p>
+      <a routerLink="/contact" class="btn-primary">
+        {{ 'services.contactGurudwara' | translate }}
+      </a>
+    </aside>
+  </div>
+</section>

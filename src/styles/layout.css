@@ -1,0 +1,120 @@
+.page-container,
+.content-container,
+.section-container {
+  width: min(calc(100% - var(--content-gutter) * 2), var(--content-max-width));
+  margin-inline: auto;
+}
+
+.grid-2-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.grid-3-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.page-container {
+  display: grid;
+  gap: var(--content-gap);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.section-default {
+  padding-block: var(--section-padding);
+}
+
+.page-container > .max-w-7xl {
+  display: grid;
+  gap: var(--content-gap);
+  min-width: 0;
+  width: 100%;
+  margin-inline: 0;
+}
+
+.page-container > .max-w-7xl > .card,
+.page-container > .contact-form-card {
+  margin-bottom: 0;
+}
+
+.page-container > .service-detail-layout {
+  margin-block: 0;
+}
+
+.content-narrow {
+  width: min(calc(100% - var(--content-gutter) * 2), 48rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.service-detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+.service-detail-content {
+  min-width: 0;
+}
+
+.service-detail-content h1,
+.service-detail-content h2,
+.service-detail-content h3 {
+  color: var(--heading-color);
+}
+
+.service-inquiry {
+  position: sticky;
+  top: 6.5rem;
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--accent-saffron-bright);
+  border-radius: 1rem;
+  background: var(--bg-surface);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.service-inquiry h2 {
+  margin: 0;
+  color: var(--heading-color);
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+}
+
+.service-inquiry p:not(.section-eyebrow) {
+  margin-block: 0.8rem 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+}
+
+.service-inquiry .btn-primary {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 640px) {
+  .grid-2-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  .grid-3-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .service-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .service-inquiry {
+    position: static;
+    order: -1;
+  }
+}

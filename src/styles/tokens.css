@@ -1,0 +1,36 @@
+:root {
+  --font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: var(--font-family);
+  --font-display: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-gurmukhi: 'Noto Sans Gurmukhi', 'Inter', system-ui, sans-serif;
+
+  --content-max-width: 76rem;
+  --content-gutter: 1rem;
+  --content-gap: clamp(1.25rem, 3vw, 2rem);
+  --section-padding: clamp(3.5rem, 8vw, 6.5rem);
+
+  --radius-sm: 0.6rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.35rem;
+  --radius-xl: 1.9rem;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 6px 18px rgb(var(--shadow-color) / 0.06);
+  --shadow-soft: 0 14px 34px rgb(var(--shadow-color) / 0.07);
+  --shadow-lift: 0 24px 54px rgb(var(--shadow-color) / 0.13);
+
+  --z-banner: 30;
+  --z-scroll-top: 35;
+  --z-header: 40;
+  --z-modal: 60;
+  --z-skip-link: 100;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+@media (max-width: 640px) {
+  :root {
+    --content-gutter: 0.625rem;
+  }
+}

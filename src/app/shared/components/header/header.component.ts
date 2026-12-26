@@ -1,75 +1,93 @@
-// src/app/header/header.component.ts
-import { Component, HostListener, OnInit, inject, input, output, signal } from '@angular/core';
-import { Event, NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { filter } from 'rxjs/operators';
-import { Banner, BannerService } from '../../services/banner.service';
+import { CommonModule } from '@angular/common';
+import { Component, DestroyRef, ElementRef, OnDestroy, OnInit, ViewChild, inject, input, output, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { A11yModule } from '@angular/cdk/a11y';
+import { filter } from 'rxjs/operators';
+import { AppSettingsService } from '../../services/app-settings.service';
 import { TextSize, ThemeService } from '../../services/theme.service';
+import { TranslatePipe } from '../../pipes/translate.pipe';
 
 interface MenuItem {
   path: string;
-  label: string;
-  icon?: string;  // SVG path
+  labelKey: string;
   children?: MenuItem[];
 }
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [
-    RouterLink,
-    RouterLinkActive,
-    A11yModule
-  ],
+  imports: [CommonModule, RouterLink, RouterLinkActive, A11yModule, TranslatePipe],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+  styleUrls: ['./header.component.css'],
 })
-export class HeaderComponent implements OnInit {
-  // Modern Angular 21 input/output
+export class HeaderComponent implements OnInit, OnDestroy {
   darkMode = input<boolean>(false);
   toggleDarkMode = output<void>();
-  
-  // Inject dependencies using modern inject() function
-  private router = inject(Router);
-  private bannerService = inject(BannerService);
-  private themeService = inject(ThemeService);
-  // Use signals for reactive state
-  menuItems: MenuItem[] = [
-    {
-      path: '/',
-      label: 'Home'
-    },
+
+  @ViewChild('servicesToggle') private servicesToggle?: ElementRef<HTMLButtonElement>;
+  @ViewChild('servicesMenu') private servicesMenu?: ElementRef<HTMLElement>;
+  @ViewChild('mobileToggle') private mobileToggle?: ElementRef<HTMLButtonElement>;
+  @ViewChild('mobileClose') private mobileClose?: ElementRef<HTMLButtonElement>;
+
+  private readonly router = inject(Router);
+  private readonly themeService = inject(ThemeService);
+  private readonly destroyRef = inject(DestroyRef);
+  readonly settings = inject(AppSettingsService);
+
+  readonly menuItems: MenuItem[] = [
+    { path: '/', labelKey: 'nav.home' },
     {
       path: '/services/religious-services',
-      label: 'Services',
+      labelKey: 'nav.services',
       children: [
-        { path: '/services/religious-services', label: 'Services overview' },
-        { path: '/services/akhand-path', label: 'Akhand Path' },
-        { path: '/services/sehaj-path', label: 'Sehaj Path' },
-        { path: '/services/sukhmani-sahib', label: 'Sukhmani Sahib' },
-        { path: '/services/anand-karaj', label: 'Anand Karaj' },
-        { path: '/services/antim-ardas-ceremony', label: 'Antim Ardas' }
-      ]
+        { path: '/services/religious-services', labelKey: 'nav.servicesOverview' },
+        { path: '/services/akhand-path', labelKey: 'nav.akhandPath' },
+        { path: '/services/sehaj-path', labelKey: 'nav.sehajPath' },
+        { path: '/services/sukhmani-sahib', labelKey: 'nav.sukhmaniSahib' },
+        { path: '/services/anand-karaj', labelKey: 'nav.anandKaraj' },
+        { path: '/services/antim-ardas-ceremony', labelKey: 'nav.antimArdas' },
+      ],
     },
-    { path: '/services/weekly-programs', label: 'Programs' },
-    { path: '/events', label: 'Events' },
-    { path: '/gallery', label: 'Gallery' },
-    { path: '/about', label: 'About' },
-    { path: '/contact', label: 'Contact' }
+    { path: '/services/weekly-programs', labelKey: 'nav.programs' },
+    { path: '/events', labelKey: 'nav.events' },
+    { path: '/gallery', labelKey: 'nav.gallery' },
+    { path: '/about', labelKey: 'nav.about' },
+    { path: '/contact', labelKey: 'nav.contact' },
   ];
 
-  isMenuOpen = signal(false);
-  servicesMenuOpen = signal(false);
-  banners = signal<Banner[]>([]);
-  textSize = this.themeService.textSize;
+  readonly isMenuOpen = signal(false);
+  readonly servicesMenuOpen = signal(false);
+  readonly textSize = this.themeService.textSize;
   readonly textSizes: TextSize[] = ['small', 'normal', 'large'];
-  /** Page scroll progress from 0 to 1, used by the header progress hairline. */
-  scrollProgress = signal(0);
-  isScrolled = signal(false);
+  readonly scrollProgress = signal(0);
+  readonly isScrolled = signal(false);
   private scrollFrame = 0;
 
-  @HostListener('window:scroll', [])
-  onWindowScroll() {
+  constructor() {
+    this.router.events
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd),
+        takeUntilDestroyed(this.destroyRef)
+      )
+      .subscribe(() => {
+        window.scrollTo(0, 0);
+        this.closeMenusWithoutFocusRestore();
+      });
+  }
+
+  ngOnInit(): void {
+    this.onWindowScroll();
+  }
+
+  ngOnDestroy(): void {
+    if (this.scrollFrame) {
+      cancelAnimationFrame(this.scrollFrame);
+      this.scrollFrame = 0;
+    }
+  }
+
+  onWindowScroll(): void {
     if (this.scrollFrame) {
       return;
     }
@@ -83,42 +101,42 @@ export class HeaderComponent implements OnInit {
     });
   }
 
-  ngOnInit() {
-    this.onWindowScroll();
-    this.router.events.pipe(
-      filter((event: Event): event is NavigationEnd => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      window.scrollTo(0, 0);
-      this.isMenuOpen.set(false);
+  toggleMenu(): void {
+    const opening = !this.isMenuOpen();
+    this.isMenuOpen.set(opening);
+    if (opening) {
       this.servicesMenuOpen.set(false);
-    });
-
-    this.bannerService.getBanners().subscribe(banners => {
-      this.banners.set(banners);
-    });
+      setTimeout(() => this.mobileClose?.nativeElement.focus());
+    } else {
+      this.restoreMobileToggleFocus();
+    }
   }
 
-  toggleMenu() {
-    this.isMenuOpen.update(value => !value);
-  }
-
-  closeMenu() {
+  closeMenu(): void {
+    const wasOpen = this.isMenuOpen();
     this.isMenuOpen.set(false);
     this.servicesMenuOpen.set(false);
+    if (wasOpen) {
+      this.restoreMobileToggleFocus();
+    }
   }
 
-  openServicesMenu() {
+  openServicesMenu(): void {
     this.servicesMenuOpen.set(true);
   }
 
-  closeServicesMenuOnPointerLeave(event: MouseEvent) {
+  toggleServicesMenu(): void {
+    this.servicesMenuOpen.update(value => !value);
+  }
+
+  closeServicesMenuOnPointerLeave(event: MouseEvent): void {
     const dropdown = event.currentTarget;
     if (dropdown instanceof HTMLElement && !dropdown.contains(document.activeElement)) {
       this.servicesMenuOpen.set(false);
     }
   }
 
-  closeServicesMenuOnFocusLeave(event: FocusEvent) {
+  closeServicesMenuOnFocusLeave(event: FocusEvent): void {
     const dropdown = event.currentTarget;
     const nextTarget = event.relatedTarget;
     if (
@@ -129,39 +147,101 @@ export class HeaderComponent implements OnInit {
     }
   }
 
-  toggleServicesMenu() {
-    this.servicesMenuOpen.update(value => !value);
+  onServicesToggleKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && this.servicesMenuOpen()) {
+      event.preventDefault();
+      this.closeServicesMenu(true);
+      return;
+    }
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      this.servicesMenuOpen.set(true);
+      setTimeout(() => this.focusMenuItem(event.key === 'ArrowUp' ? 'last' : 'first'));
+    }
   }
 
-  setTextSize(size: TextSize) {
+  onServicesMenuKeydown(event: KeyboardEvent): void {
+    const menu = this.servicesMenu?.nativeElement;
+    if (!menu) {
+      return;
+    }
+
+    const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>('a'));
+    if (links.length === 0) {
+      return;
+    }
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.closeServicesMenu(true);
+      return;
+    }
+
+    const currentIndex = links.indexOf(document.activeElement as HTMLAnchorElement);
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowDown') {
+      nextIndex = currentIndex < 0 ? 0 : (currentIndex + 1) % links.length;
+    } else if (event.key === 'ArrowUp') {
+      nextIndex = currentIndex <= 0 ? links.length - 1 : currentIndex - 1;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = links.length - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      links[nextIndex].focus();
+    }
+  }
+
+  setTextSize(size: TextSize): void {
     this.themeService.setTextSize(size);
   }
 
-  onToggleDarkMode() {
-    this.toggleDarkMode.emit();
-    this.closeMenu();
+  textSizeAriaLabelKey(size: TextSize): string {
+    if (size === 'small') {
+      return 'a11y.textSizeSmall';
+    }
+    if (size === 'large') {
+      return 'a11y.textSizeLarge';
+    }
+    return 'a11y.textSizeNormal';
   }
 
-  navigateWithFragment(path: string) {
-    const [route, fragment] = path.split('#');
-    this.router.navigate([route], { fragment }).then(() => {
-      this.isMenuOpen.set(false);
+  textSizeSymbol(index: number): string {
+    return index === 0 ? 'A−' : index === 1 ? 'A' : 'A+';
+  }
 
-      if (this.router.url.startsWith(route) && fragment) {
-        setTimeout(() => {
-          const element = document.getElementById(fragment);
-          if (element) {
-            const headerOffset = 80; // Height of fixed header
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+  onToggleDarkMode(): void {
+    this.toggleDarkMode.emit();
+    this.closeMenusWithoutFocusRestore();
+  }
 
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: 'smooth'
-            });
-          }
-        }, 100);
-      }
-    });
+  private closeServicesMenu(restoreFocus: boolean): void {
+    this.servicesMenuOpen.set(false);
+    if (restoreFocus) {
+      this.servicesToggle?.nativeElement.focus();
+    }
+  }
+
+  private focusMenuItem(position: 'first' | 'last'): void {
+    const links = Array.from(
+      this.servicesMenu?.nativeElement.querySelectorAll<HTMLAnchorElement>('a') ?? []
+    );
+    if (links.length === 0) {
+      return;
+    }
+    links[position === 'last' ? links.length - 1 : 0].focus();
+  }
+
+  private restoreMobileToggleFocus(): void {
+    setTimeout(() => this.mobileToggle?.nativeElement.focus());
+  }
+
+  private closeMenusWithoutFocusRestore(): void {
+    this.isMenuOpen.set(false);
+    this.servicesMenuOpen.set(false);
   }
 }

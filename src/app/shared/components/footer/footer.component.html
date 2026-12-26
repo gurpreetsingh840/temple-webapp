@@ -1,55 +1,66 @@
 <footer class="site-footer">
   <div class="footer-main">
     <section class="footer-contact" aria-labelledby="footer-contact-title">
-      <a class="footer-brand" routerLink="/">
-        <img src="assets/khanda.svg" alt="" aria-hidden="true">
-        <span>Gurudwara Singh Sabha<small>Richmond, Virginia</small></span>
+      <a class="footer-brand" routerLink="/" [attr.aria-label]="'a11y.homeLink' | translate">
+        <img [src]="settings.temple().logoPath" alt="" aria-hidden="true">
+        <span>
+          {{ settings.temple().shortName }}
+          <small>{{ settings.temple().locationSubtitle }}</small>
+        </span>
       </a>
-      <h2 id="footer-contact-title">Visit our sangat</h2>
+      <h2 id="footer-contact-title">{{ 'footer.visitSangat' | translate }}</h2>
       <app-contact-info
-        [textClass]="'footer-contact-line'"
-        [directionsClass]="'footer-directions'" />
+        textClass="footer-contact-line"
+        directionsClass="footer-directions" />
 
       <div class="footer-hours">
-        <p class="footer-hours-title">Weekly rhythm</p>
-        <p><span>Sunday Deewan</span><strong>10:30 AM</strong></p>
-        <p><span>Guru ka Langar</span><strong>1:15 PM</strong></p>
-        <p><span>Khalsa School</span><strong>Sundays · 11 AM</strong></p>
+        <p class="footer-hours-title">{{ 'footer.weeklyRhythm' | translate }}</p>
+        @for (entry of settings.schedules().weeklyRhythm; track entry.id) {
+          <p>
+            <span>{{ entry.label }}</span>
+            <strong>{{ entry.time }}</strong>
+          </p>
+        }
       </div>
     </section>
 
-    <nav class="footer-column" aria-label="Explore">
-      <h2>Explore</h2>
-      <a routerLink="/about">About us</a>
-      <a routerLink="/events">Events & calendar</a>
-      <a routerLink="/gallery">Photo gallery</a>
-      <a routerLink="/contact">Contact</a>
+    <nav class="footer-column" [attr.aria-label]="'footer.exploreLabel' | translate">
+      <h2>{{ 'footer.explore' | translate }}</h2>
+      <a routerLink="/about">{{ 'footer.aboutUs' | translate }}</a>
+      <a routerLink="/events">{{ 'footer.eventsCalendar' | translate }}</a>
+      <a routerLink="/gallery">{{ 'footer.photoGallery' | translate }}</a>
+      <a routerLink="/contact">{{ 'footer.contact' | translate }}</a>
     </nav>
 
-    <nav class="footer-column" aria-label="Programs and services">
-      <h2>Programs & services</h2>
-      <a routerLink="/services/weekly-programs">Weekly programs</a>
-      <a routerLink="/services/religious-services">Religious services</a>
-      <a routerLink="/services/akhand-path">Akhand Path</a>
-      <a routerLink="/services/anand-karaj">Anand Karaj</a>
+    <nav class="footer-column" [attr.aria-label]="'footer.programsServicesLabel' | translate">
+      <h2>{{ 'footer.programsServices' | translate }}</h2>
+      <a routerLink="/services/weekly-programs">{{ 'footer.weeklyPrograms' | translate }}</a>
+      <a routerLink="/services/religious-services">{{ 'footer.religiousServices' | translate }}</a>
+      <a routerLink="/services/akhand-path">{{ 'nav.akhandPath' | translate }}</a>
+      <a routerLink="/services/anand-karaj">{{ 'nav.anandKaraj' | translate }}</a>
     </nav>
 
     <section class="footer-column footer-support" aria-labelledby="footer-support-title">
-      <h2 id="footer-support-title">Support the community</h2>
-      <p>Your contributions help us serve the community through worship, learning, and seva.</p>
+      <h2 id="footer-support-title">{{ 'footer.supportCommunity' | translate }}</h2>
+      <p>{{ 'footer.supportText' | translate }}</p>
       <app-donation-button
         buttonClass="footer-donate"
         [showTitle]="false"
         context="footer" />
       <a routerLink="/services/weekly-programs" class="footer-seva-link">
-        Explore seva opportunities <span aria-hidden="true">→</span>
+        {{ 'footer.exploreSeva' | translate }} <span aria-hidden="true">→</span>
       </a>
     </section>
   </div>
 
   <div class="footer-bottom">
-    <p>&copy; {{ currentYear }} Gurudwara Singh Sabha Richmond VA. All rights reserved.</p>
-    <p class="footer-blessing">Waheguru Ji Ka Khalsa, Waheguru Ji Ki Fateh</p>
+    <p>
+      {{
+        'footer.copyright'
+          | translate: { year: currentYear, temple: settings.temple().name }
+      }}
+    </p>
+    <p class="footer-blessing">{{ 'footer.blessing' | translate }}</p>
     <app-social-links location="footer" />
   </div>
 </footer>

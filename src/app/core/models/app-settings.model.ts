@@ -7,6 +7,14 @@ export interface TempleSettings {
   logoPath: string;
 }
 
+export interface SeoSettings {
+  siteUrl: string;
+  alternateNames: string[];
+  defaultImagePath: string;
+  defaultImageWidth: number;
+  defaultImageHeight: number;
+}
+
 export interface ContactSettings {
   street: string;
   city: string;
@@ -72,6 +80,7 @@ export interface SocialLinksSettings {
 
 export interface AppSettings {
   temple: TempleSettings;
+  seo: SeoSettings;
   contact: ContactSettings;
   management: ManagementMember[];
   schedules: ScheduleSettings;
@@ -90,6 +99,17 @@ export const DEFAULT_APP_SETTINGS: AppSettings = {
     shortName: 'Gurudwara Singh Sabha',
     locationSubtitle: 'Richmond, Virginia',
     logoPath: 'assets/khanda.svg',
+  },
+  seo: {
+    siteUrl: 'https://ricgurudwara.org',
+    alternateNames: [
+      'Gurdwara Singh Sabha Richmond',
+      'Richmond Gurdwara',
+      'Sikh Temple Richmond VA',
+    ],
+    defaultImagePath: 'assets/golden-temple-dawn.jpg',
+    defaultImageWidth: 2880,
+    defaultImageHeight: 1920,
   },
   contact: {
     street: '6611 Elkhart Road',

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { AppComponent } from './app.component';
@@ -24,9 +24,9 @@ const localeLoader: LocaleLoader = {
       preparingSangat: 'Preparing the sangat',
     },
     meta: {
-      home: { title: '{{temple}}' },
-      about: { title: 'About Us' },
-      notFound: { title: 'Page Not Found' },
+      home: { title: '{{temple}}', description: 'Welcome to {{temple}}.' },
+      about: { title: 'About Us', description: 'About {{temple}}.' },
+      notFound: { title: 'Page Not Found', description: 'Not found on {{temple}}.' },
     },
     nav: {
       home: 'Home',
@@ -64,9 +64,26 @@ describe('AppComponent', () => {
           {
             path: '',
             component: StubPageComponent,
-            data: { titleKey: 'meta.home.title', homeTitle: true },
+            data: {
+              titleKey: 'meta.home.title',
+              descriptionKey: 'meta.home.description',
+              homeTitle: true,
+            },
           },
-          { path: 'about', component: StubPageComponent, data: { titleKey: 'meta.about.title' } },
+          {
+            path: 'about',
+            component: StubPageComponent,
+            data: { titleKey: 'meta.about.title', descriptionKey: 'meta.about.description' },
+          },
+          {
+            path: '**',
+            component: StubPageComponent,
+            data: {
+              titleKey: 'meta.notFound.title',
+              descriptionKey: 'meta.notFound.description',
+              noIndex: true,
+            },
+          },
         ]),
         { provide: BannerService, useValue: { getBanners: () => of([]) } },
         { provide: AnalyticsService, useValue: analytics },
@@ -124,20 +141,40 @@ describe('AppComponent', () => {
     expect(scrollTop.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
   });
 
-  it('updates the document title from localized route data', async () => {
+  it('updates the document title and SEO metadata from localized route data', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const router = TestBed.inject(Router);
     const title = TestBed.inject(Title);
+    const meta = TestBed.inject(Meta);
 
     await router.navigateByUrl('/about');
     fixture.detectChanges();
 
     expect(title.getTitle()).toBe('About Us - Gurudwara Singh Sabha Richmond VA');
+    expect(meta.getTag('name="description"')?.content).toBe(
+      'About Gurudwara Singh Sabha Richmond VA.'
+    );
+    expect(meta.getTag('name="robots"')?.content).toBe('index, follow');
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://ricgurudwara.org/about'
+    );
     expect(analytics.trackPageView).toHaveBeenCalledWith(
       '/about',
       'About Us - Gurudwara Singh Sabha Richmond VA'
     );
+  });
+
+  it('sets noindex metadata when navigating to an unknown route', async () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const router = TestBed.inject(Router);
+    const meta = TestBed.inject(Meta);
+
+    await router.navigateByUrl('/does-not-exist');
+    fixture.detectChanges();
+
+    expect(meta.getTag('name="robots"')?.content).toBe('noindex, nofollow');
   });
 
   it('uses settings-driven reduced-motion-safe theme and scroll behavior', () => {

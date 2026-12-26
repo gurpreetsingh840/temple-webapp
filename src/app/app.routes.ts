@@ -9,22 +9,26 @@ export const routes: Routes = [
   {
     path: '',
     component: HomeComponent,
-    data: { titleKey: 'meta.home.title', homeTitle: true },
+    data: {
+      titleKey: 'meta.home.title',
+      descriptionKey: 'meta.home.description',
+      homeTitle: true,
+    },
   },
   {
     path: 'about',
     component: AboutComponent,
-    data: { titleKey: 'meta.about.title' },
+    data: { titleKey: 'meta.about.title', descriptionKey: 'meta.about.description' },
   },
   {
     path: 'gallery',
     component: ImageGalleryComponent,
-    data: { titleKey: 'meta.gallery.title' },
+    data: { titleKey: 'meta.gallery.title', descriptionKey: 'meta.gallery.description' },
   },
   {
     path: 'events',
     component: EventsComponent,
-    data: { titleKey: 'meta.events.title' },
+    data: { titleKey: 'meta.events.title', descriptionKey: 'meta.events.description' },
   },
   {
     path: 'services',
@@ -35,7 +39,10 @@ export const routes: Routes = [
           import('./pages/weekly-programs/weekly-programs.component').then(
             m => m.WeeklyProgramsComponent
           ),
-        data: { titleKey: 'meta.weeklyPrograms.title' },
+        data: {
+          titleKey: 'meta.weeklyPrograms.title',
+          descriptionKey: 'meta.weeklyPrograms.description',
+        },
       },
       {
         path: 'religious-services',
@@ -43,7 +50,10 @@ export const routes: Routes = [
           import('./pages/religious-services/religious-services.component').then(
             m => m.ReligiousServicesComponent
           ),
-        data: { titleKey: 'meta.religiousServices.title' },
+        data: {
+          titleKey: 'meta.religiousServices.title',
+          descriptionKey: 'meta.religiousServices.description',
+        },
       },
       {
         path: 'akhand-path',
@@ -51,7 +61,10 @@ export const routes: Routes = [
           import('./pages/akhand-path/akhand-path.component').then(
             m => m.AkhandPathComponent
           ),
-        data: { titleKey: 'meta.akhandPath.title' },
+        data: {
+          titleKey: 'meta.akhandPath.title',
+          descriptionKey: 'meta.akhandPath.description',
+        },
       },
       {
         path: 'sehaj-path',
@@ -59,7 +72,10 @@ export const routes: Routes = [
           import('./pages/sehaj-path/sehaj-path.component').then(
             m => m.SehajPathComponent
           ),
-        data: { titleKey: 'meta.sehajPath.title' },
+        data: {
+          titleKey: 'meta.sehajPath.title',
+          descriptionKey: 'meta.sehajPath.description',
+        },
       },
       {
         path: 'sukhmani-sahib',
@@ -67,7 +83,10 @@ export const routes: Routes = [
           import('./pages/sukhmani-sahib/sukhmani-sahib.component').then(
             m => m.SukhmaniSahibComponent
           ),
-        data: { titleKey: 'meta.sukhmaniSahib.title' },
+        data: {
+          titleKey: 'meta.sukhmaniSahib.title',
+          descriptionKey: 'meta.sukhmaniSahib.description',
+        },
       },
       {
         path: 'anand-karaj',
@@ -75,7 +94,10 @@ export const routes: Routes = [
           import('./pages/anand-karaj/anand-karaj.component').then(
             m => m.AnandKarajComponent
           ),
-        data: { titleKey: 'meta.anandKaraj.title' },
+        data: {
+          titleKey: 'meta.anandKaraj.title',
+          descriptionKey: 'meta.anandKaraj.description',
+        },
       },
       {
         path: 'antim-ardas-ceremony',
@@ -83,7 +105,10 @@ export const routes: Routes = [
           import('./pages/antim-ardas-ceremony/antim-ardas-ceremony.component').then(
             m => m.AntimArdasCeremonyComponent
           ),
-        data: { titleKey: 'meta.antimArdas.title' },
+        data: {
+          titleKey: 'meta.antimArdas.title',
+          descriptionKey: 'meta.antimArdas.description',
+        },
       },
     ],
   },
@@ -91,11 +116,15 @@ export const routes: Routes = [
     path: 'contact',
     loadComponent: () =>
       import('./pages/contact/contact.component').then(m => m.ContactComponent),
-    data: { titleKey: 'meta.contact.title' },
+    data: { titleKey: 'meta.contact.title', descriptionKey: 'meta.contact.description' },
   },
   {
     path: '**',
     component: NotFoundComponent,
-    data: { titleKey: 'meta.notFound.title' },
+    data: {
+      titleKey: 'meta.notFound.title',
+      descriptionKey: 'meta.notFound.description',
+      noIndex: true,
+    },
   },
 ];

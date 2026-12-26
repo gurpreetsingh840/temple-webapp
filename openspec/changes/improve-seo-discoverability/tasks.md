@@ -1,0 +1,11 @@
+# Tasks: Improve SEO Discoverability and Canonical Metadata
+
+- [x] 1. Validate OpenSpec change (`openspec validate improve-seo-discoverability`) before editing `src/`.
+- [x] 2. Update `AppSettings` schema, defaults, and JSON configs (`src/app/core/models/app-settings.model.ts`, `src/app/core/config/app-settings.service.ts`, `public/assets/config/app-settings.json`, `public/assets/config/app-settings.local.json`) with typed `seo` settings centered on `https://ricgurudwara.org`.
+- [x] 3. Add localized `meta.<route>.description` keys to `public/assets/i18n/en.json` (zero em dashes, natural `Gurdwara` / `Gurudwara` terminology) and confirm existing `meta.<route>.title` keys remain intact.
+- [x] 4. Fix `src/robots.txt`, `src/sitemap.xml`, and `src/index.html` (standardize on `https://ricgurudwara.org/`, remove duplicate canonical and invalid `hreflang`, use absolute `og:image`/`twitter:image` URLs with accurate dimensions, and add baseline `#temple-structured-data` JSON-LD with `WebSite` and `PlaceOfWorship`).
+- [x] 5. Implement `src/app/core/services/seo.service.ts` to update `<title>`, `<meta name="description">`, `<meta name="robots">`, `<link rel="canonical">`, Open Graph/Twitter tags, and runtime `#temple-structured-data` JSON-LD (`WebSite`, `PlaceOfWorship`, `BreadcrumbList`) from `AppSettingsService` and `LocaleService`.
+- [x] 6. Wire `descriptionKey` and `noIndex` route metadata in `src/app/app.routes.ts` and delegate `NavigationEnd` SEO updates in `src/app/app.component.ts` to `SeoService`.
+- [x] 7. Add `scripts/generate-seo-pages.js` and invoke it from `scripts/postbuild.js` to generate route-specific static HTML metadata under `docs/<route>/index.html` without adding dependencies.
+- [x] 8. Add/update unit tests (`src/app/core/services/seo.service.spec.ts`, `src/app/app.component.spec.ts`, `src/app/core/config/app-settings.service.spec.ts`).
+- [ ] 9. Verify ADA/punctuation rules (no em dashes, no hardcoded CSS/colors, settings/i18n compliance) and run `npm run lint`, `npm run build`, `npm run build:prod`, unit tests, and `openspec validate improve-seo-discoverability`. (Build, postbuild, JSON-LD, punctuation, and OpenSpec passed; test bundle compiled but Karma could not launch due to no Chrome binary; `npm run lint` failed due to pre-existing ESLint v10 vs `.eslintrc.json` config mismatch.)

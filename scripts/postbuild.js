@@ -1,5 +1,6 @@
 const fs = require('fs');
 const path = require('path');
+const { generateSeoPages } = require('./generate-seo-pages');
 
 try {
   // Update version info
@@ -47,6 +48,9 @@ try {
     path.join(docsPath, '404.html')
   );
   console.log('✓ 404.html created');
+
+  // Generate route-specific SEO HTML pages for crawlers
+  generateSeoPages(docsPath);
 
   console.log('✨ Post-build operations completed successfully!');
 } catch (error) {

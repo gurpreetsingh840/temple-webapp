@@ -10,7 +10,6 @@ import {
   signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Title } from '@angular/platform-browser';
 import {
   ActivatedRouteSnapshot,
   NavigationEnd,
@@ -18,8 +17,7 @@ import {
   RouterOutlet,
 } from '@angular/router';
 import { filter } from 'rxjs';
-import { AppSettingsService } from './core/config/app-settings.service';
-import { LocaleService } from './core/i18n/locale.service';
+import { SeoService } from './core/services/seo.service';
 import { BannerComponent } from './shared/components/banner/banner.component';
 import { FooterComponent } from './shared/components/footer/footer.component';
 import { HeaderComponent } from './shared/components/header/header.component';
@@ -28,9 +26,11 @@ import { TranslatePipe } from './shared/pipes/translate.pipe';
 import { AnalyticsService } from './shared/services/analytics.service';
 import { ThemeService } from './shared/services/theme.service';
 
-interface RouteTitleInfo {
+interface RouteSeoInfo {
   titleKey?: string;
+  descriptionKey?: string;
   homeTitle: boolean;
+  noIndex: boolean;
 }
 
 @Component({
@@ -168,11 +168,9 @@ interface RouteTitleInfo {
 })
 export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   private readonly router = inject(Router);
-  private readonly titleService = inject(Title);
+  private readonly seoService = inject(SeoService);
   private readonly analytics = inject(AnalyticsService);
   private readonly themeService = inject(ThemeService);
-  private readonly locale = inject(LocaleService);
-  private readonly settings = inject(AppSettingsService);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly routeEntering = signal(false);
@@ -270,29 +268,32 @@ export class AppComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private updateDocumentTitle(url: string): void {
-    const info = this.resolveTitleInfo(this.router.routerState.root.snapshot);
-    const temple = this.settings.temple().name;
-    const resolved = info.titleKey
-      ? this.locale.instant(info.titleKey, { temple })
-      : temple;
-    const finalTitle = info.homeTitle || !info.titleKey ? resolved : `${resolved} - ${temple}`;
-
-    this.titleService.setTitle(finalTitle);
+    const info = this.resolveSeoInfo(this.router.routerState.root.snapshot);
+    const finalTitle = this.seoService.updateRouteSeo({
+      url,
+      titleKey: info.titleKey,
+      descriptionKey: info.descriptionKey,
+      homeTitle: info.homeTitle,
+      noIndex: info.noIndex,
+    });
     this.analytics.trackPageView(url, finalTitle);
   }
 
-  private resolveTitleInfo(route: ActivatedRouteSnapshot): RouteTitleInfo {
-    let info: RouteTitleInfo = { homeTitle: false };
+  private resolveSeoInfo(route: ActivatedRouteSnapshot): RouteSeoInfo {
+    let info: RouteSeoInfo = { homeTitle: false, noIndex: false };
 
     for (const child of route.children) {
       const data = child.data;
       if (typeof data['titleKey'] === 'string') {
         info = {
           titleKey: data['titleKey'],
+          descriptionKey:
+            typeof data['descriptionKey'] === 'string' ? data['descriptionKey'] : undefined,
           homeTitle: data['homeTitle'] === true,
+          noIndex: data['noIndex'] === true,
         };
       } else {
-        const childInfo = this.resolveTitleInfo(child);
+        const childInfo = this.resolveSeoInfo(child);
         if (childInfo.titleKey) {
           info = childInfo;
         }

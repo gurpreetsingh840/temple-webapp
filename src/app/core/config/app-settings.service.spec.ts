@@ -166,4 +166,26 @@ describe('AppSettingsService', () => {
     expect(service.schedules().khalsaSchool.length).toBeGreaterThan(0);
   });
 
+  it('exposes seo defaults and merges partial seo overrides', async () => {
+    const dataSource: SettingsDataSource = {
+      loadSettings: jasmine.createSpy('loadSettings').and.resolveTo({
+        seo: { siteUrl: 'https://custom-gurudwara.org' },
+      }),
+    };
+
+    TestBed.configureTestingModule({
+      providers: [{ provide: SETTINGS_DATA_SOURCE, useValue: dataSource }],
+    });
+
+    const service = TestBed.inject(AppSettingsService);
+    expect(service.seo().siteUrl).toBe('https://ricgurudwara.org');
+
+    await service.loadSettings();
+
+    expect(service.seo().siteUrl).toBe('https://custom-gurudwara.org');
+    expect(service.seo().alternateNames).toEqual(DEFAULT_APP_SETTINGS.seo.alternateNames);
+    expect(service.seo().defaultImageWidth).toBe(2880);
+    expect(service.seo().defaultImageHeight).toBe(1920);
+  });
+
 });

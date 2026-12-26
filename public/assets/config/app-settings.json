@@ -5,6 +5,17 @@
     "locationSubtitle": "Richmond, Virginia",
     "logoPath": "assets/khanda.svg"
   },
+  "seo": {
+    "siteUrl": "https://ricgurudwara.org",
+    "alternateNames": [
+      "Gurdwara Singh Sabha Richmond",
+      "Richmond Gurdwara",
+      "Sikh Temple Richmond VA"
+    ],
+    "defaultImagePath": "assets/golden-temple-dawn.jpg",
+    "defaultImageWidth": 2880,
+    "defaultImageHeight": 1920
+  },
   "contact": {
     "street": "6611 Elkhart Road",
     "city": "N. Chesterfield",

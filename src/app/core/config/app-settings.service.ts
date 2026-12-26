@@ -11,6 +11,7 @@ import {
   ManagementMember,
   ScheduleSettings,
   SocialLinksSettings,
+  SeoSettings,
   TempleSettings,
   VolunteerSettings,
 } from '../models/app-settings.model';
@@ -28,6 +29,7 @@ export class AppSettingsService {
   readonly loadError = signal<unknown>(null);
 
   readonly temple = computed<TempleSettings>(() => this.settingsSignal().temple);
+  readonly seo = computed<SeoSettings>(() => this.settingsSignal().seo);
   readonly contact = computed<ContactSettings>(() => this.settingsSignal().contact);
   readonly management = computed<ManagementMember[]>(() => this.settingsSignal().management);
   readonly schedules = computed<ScheduleSettings>(() => this.settingsSignal().schedules);

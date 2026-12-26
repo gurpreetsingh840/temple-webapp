@@ -1,18 +1,57 @@
 {
   "meta": {
-    "home": { "title": "{{temple}}" },
-    "about": { "title": "About Us" },
-    "gallery": { "title": "Photo Gallery" },
-    "events": { "title": "Events & Programs" },
-    "contact": { "title": "Contact Us" },
-    "weeklyPrograms": { "title": "Weekly Programs" },
-    "religiousServices": { "title": "Religious Services" },
-    "akhandPath": { "title": "Akhand Path" },
-    "sehajPath": { "title": "Sehaj Path" },
-    "sukhmaniSahib": { "title": "Sukhmani Sahib" },
-    "anandKaraj": { "title": "Anand Karaj" },
-    "antimArdas": { "title": "Antim Ardas Ceremony" },
-    "notFound": { "title": "Page Not Found" }
+    "home": {
+      "title": "{{temple}}",
+      "description": "Welcome to {{temple}} (also spelled Gurdwara). Join our Sikh community at 6611 Elkhart Road for Sunday Diwan, Kirtan, Guru ka Langar, Khalsa School, and teachings from Sri Guru Granth Sahib Ji."
+    },
+    "about": {
+      "title": "About Us",
+      "description": "Learn about {{temple}} (Richmond Gurdwara), our Sikh community heritage, visitor guidelines, leadership, and welcoming congregation in Richmond, Virginia."
+    },
+    "gallery": {
+      "title": "Photo Gallery",
+      "description": "Browse photos from Sunday Diwan, Gurpurab celebrations, Langar, Khalsa School, and community gatherings at {{temple}}."
+    },
+    "events": {
+      "title": "Events & Programs",
+      "description": "View upcoming Sikh calendar events, Gurpurabs, Sangrand, Masya, and community programs hosted at {{temple}}."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Find directions, address, phone number, email, and visitor details for {{temple}} at 6611 Elkhart Road, N. Chesterfield, VA 23235."
+    },
+    "weeklyPrograms": {
+      "title": "Weekly Programs",
+      "description": "See Sunday Diwan timings, Paath Sri Sukhmani Sahib, Kirtan, Ardas, Guru ka Langar, Khalsa School, and Gurmat Music classes at {{temple}}."
+    },
+    "religiousServices": {
+      "title": "Religious Services",
+      "description": "Explore Sikh religious ceremonies at {{temple}}, including Akhand Path, Sehaj Path, Sukhmani Sahib, Anand Karaj weddings, and Antim Ardas."
+    },
+    "akhandPath": {
+      "title": "Akhand Path",
+      "description": "Learn about scheduling a continuous 48-hour Akhand Path Sahib reading of Sri Guru Granth Sahib Ji at {{temple}}."
+    },
+    "sehajPath": {
+      "title": "Sehaj Path",
+      "description": "Learn about arranging a Sehaj Path Sahib reading at {{temple}} for family milestones, prayers, and spiritual reflection."
+    },
+    "sukhmaniSahib": {
+      "title": "Sukhmani Sahib",
+      "description": "Learn about hosting a Sri Sukhmani Sahib Paath gathering with Kirtan and Ardas at {{temple}}."
+    },
+    "anandKaraj": {
+      "title": "Anand Karaj",
+      "description": "Plan an Anand Karaj Sikh wedding ceremony with guidance and arrangements at {{temple}}."
+    },
+    "antimArdas": {
+      "title": "Antim Ardas Ceremony",
+      "description": "Information and compassionate support for arranging an Antim Ardas memorial prayer service at {{temple}}."
+    },
+    "notFound": {
+      "title": "Page Not Found",
+      "description": "The requested page could not be found on {{temple}}. Return home or contact the Gurudwara for assistance."
+    }
   },
   "a11y": {
     "skipToContent": "Skip to Main Content",

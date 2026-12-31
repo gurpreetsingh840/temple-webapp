@@ -75,13 +75,13 @@
     "esbuild": "0.28.1",
     "firebase-tools": {
       "archiver": "8.0.0",
-      "glob": "14.0.7",
+      "glob": "14.0.9",
       "readdir-glob": "4.0.0"
     },
     "@grpc/grpc-js": "1.14.7",
     "follow-redirects": "1.16.3",
     "http-proxy-middleware@4.2.1": "4.2.2",
-    "tar": "8.0.4",
+    "tar": "8.2.3",
     "terser": "5.51.4",
     "webpack-dev-server": "5.2.7",
     "gaxios": "7.1.5",
